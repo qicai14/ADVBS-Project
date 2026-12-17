@@ -66,7 +66,8 @@ IF COL_LENGTH('dbo.STAY', 'hotel_id') IS NULL
 GO
 
 IF OBJECT_ID('FK_STAY_HOTEL', 'F') IS NULL
-    ALTER TABLE STAY ADD CONSTRAINT FK_STAY_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id);
+    ALTER TABLE STAY ADD CONSTRAINT FK_STAY_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id)
+        ON DELETE NO ACTION ON UPDATE NO ACTION;  -- copy of ROOM.hotel_id, kept in sync by trg_Stay_SyncHotel; history is protected
 GO
 
 -- Backfill existing stays.
