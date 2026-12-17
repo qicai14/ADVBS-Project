@@ -2,6 +2,8 @@
    M5_tests.todo.sql  -  starter acceptance tests for M5 (written first)
    Owner: M5 Shawn - Billing, payments and maintenance
    Spec: docs/plans/tickets/M5-spec.md (object names, inputs, messages).
+   The maintenance trigger has no GETDATE(): it compares the job's own dates
+   with the stay's dates (agrees with M1 fn_AvailableRooms at @as_of 2026-10-19).
 
    These tests FAIL (or the batch errors) until M5_objects.sql exists.
    scripts/verify.sh only runs files named *_tests.sql, so this .todo
@@ -257,23 +259,40 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
-/* ---------- Test 14: overdue open maintenance blocks the room with no end ----------
+/* ---------- Test 14: an open job blocks its room until its expected end ----------
    Room 202 KL (room_id 4): open since 10 Oct 2026, expected end 30 Oct
-   2026 has passed with no actual end, so March 2027 is blocked too. */
+   2026, no actual end. A stay on 20-22 Oct 2026 is inside the job and is
+   rejected. The trigger uses the job's own dates only (no GETDATE), the
+   same window M1's fn_AvailableRooms gives with @as_of = 2026-10-19. */
 BEGIN TRANSACTION;
 BEGIN TRY
-    UPDATE STAY SET room_id = 4 WHERE stay_id = 5023;
-    PRINT 'FAIL 14 room with overdue maintenance was assigned';
+    INSERT INTO STAY (reservation_id, room_id, category_id, scheduled_checkin, scheduled_checkout)
+    VALUES (1021, 4, 2, '2026-10-20 14:00', '2026-10-22 12:00');
+    PRINT 'FAIL 14 stay inside room 202 open maintenance accepted';
 END TRY
 BEGIN CATCH
     IF ERROR_MESSAGE() LIKE '%maintenance%'
-        PRINT 'PASS 14 overdue open maintenance blocks the room';
+        PRINT 'PASS 14 open maintenance blocks room 202 until its expected end';
     ELSE
         PRINT 'FAIL 14 unexpected: ' + ERROR_MESSAGE();
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
-/* Test 15 (PAYMENT partitioned) moved to M5_optimisation.sql: the
-   partitioning is simulated in GSHG_OPT only (D13); base PAYMENT keeps its
-   clustered primary key. */
+/* ---------- Test 15: after the expected end the room is accepted (no clock, no open-ended block) ----------
+   Stay 5023 (1-4 Mar 2027) moves to room 202, after the 30 Oct 2026
+   expected end. M1's fn_AvailableRooms at @as_of 2026-10-19 also lists it
+   free then, so trigger and function agree whatever day the demo runs. */
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET room_id = 4 WHERE stay_id = 5023;
+    PRINT 'PASS 15 room 202 accepted after its expected end date';
+END TRY
+BEGIN CATCH
+    PRINT 'FAIL 15 rejected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* The partition check (PAYMENT split into year tables, Lab 9 style) is in
+   M5_optimisation.sql and runs in GSHG_OPT (D13); base PAYMENT is unchanged. */

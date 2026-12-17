@@ -19,7 +19,7 @@ Tables: `BILL` (snapshot at check-out), `PAYMENT` (`pay_type` Payment or Refund)
 
 Additional charges and discounts must be in it. A negative balance is a deposit held. Seed checks: 1002 owes 200.00, 1017 owes 146.00, 1019 holds a 200.00 deposit (-200.00).
 
-**Blocked room** (GLOSSARY, same as M1): a maintenance job blocks its room from `start_date` to `actual_end_date` if finished, else `expected_end_date`; an open job whose `expected_end_date` has passed blocks the room with no end.
+**Blocked room** (GLOSSARY, same as M1): a maintenance job blocks its room from `start_date` to `actual_end_date` if finished, else `expected_end_date`. M1's `fn_AvailableRooms` adds one extra step for reports: with a fixed `@as_of`, an open job whose `expected_end_date` is before `@as_of` blocks with no end. **The M5 trigger has no clock**: it uses only the job's own dates (see 2.4), so it and M1 give the same answer whenever M1 is run with the demo `@as_of = 2026-10-19`.
 
 ## 2. Objects
 
@@ -46,20 +46,23 @@ All in `M5_objects.sql`, rerunnable, each with a header comment: owner slot, bus
 
 ### 2.4 Trigger (W6): `trg_Stay_BlockMaintenance` (AFTER INSERT, UPDATE on `STAY`)
 - Acts only when `room_id`, `scheduled_checkin` or `scheduled_checkout` is set or changed (`IF UPDATE(...)`; M1's `trg_Stay_SyncHotel` also updates STAY).
-- Rejects (rollback, then error with **`maintenance`** in the message, naming room, hotel and the job's dates) when an active stay (reservation not `Cancelled`/`NoShow`) in `inserted` has a room with a maintenance job overlapping its nights: `m.start_date < CAST(s.scheduled_checkout AS DATE) AND effective_end >= CAST(s.scheduled_checkin AS DATE)`, where `effective_end = COALESCE(actual_end_date, CASE WHEN expected_end_date < CAST(GETDATE() AS DATE) THEN '9999-12-31' ELSE expected_end_date END)` (same rule as M1's `fn_AvailableRooms`, with today instead of `@as_of` because a trigger guards live data).
+- Rejects (rollback, then error with **`maintenance`** in the message, naming room, hotel and the job's dates) when an active stay (reservation not `Cancelled`/`NoShow`) in `inserted` has a room with a maintenance job overlapping its nights: `m.start_date < CAST(s.scheduled_checkout AS DATE) AND COALESCE(m.actual_end_date, m.expected_end_date) >= CAST(s.scheduled_checkin AS DATE)`.
+- **No `GETDATE()` / `SYSDATETIME()` in the trigger.** The rule compares the job's own date range with the stay's own dates, so the result does not change with the day the demo is run. A job that overruns is handled by data, not by the clock: staff set `actual_end_date` when it finishes, or push `expected_end_date` out while it is still open (seed job 2: expected 15 Jan, actual 18 Jan, blocks to 18 Jan).
+- **Agreement with M1.** M1's `fn_AvailableRooms(..., @as_of)` uses the same window, plus "open and `expected_end_date < @as_of` blocks with no end". With `@as_of = '2026-10-19'` (every M1/M5 query and the demo) no seed job is overdue, so both give identical answers. The two only differ if someone passes a later `@as_of` (for example `GETDATE()` in January) for a job still open past its expected end; do not do that in the demo, and say in the viva that the trigger deliberately has no clock (a trigger that changes its answer with the date makes tests and the demo unrepeatable).
+- **Room 202 story (seed job 1, room_id 4, KL):** open from 10 Oct 2026, expected end 30 Oct 2026, no actual end. Stays on 10-30 Oct 2026 are rejected (trigger) and the room is not listed free (M1, `@as_of` 19 Oct). From 31 Oct 2026 both treat it as free. Needs base change (Lim): none; `02_data.sql` stays as it is.
 - Multi-row safe; rollback before the error.
 - Not covered (say so in the viva): adding a MAINTENANCE row over a room that already has bookings, and re-activating a cancelled reservation into a maintenance window (M1 notes the latter as M5's rule). Optional extension: a second trigger on MAINTENANCE.
 
 ### 2.5 Optimisation strategy (W10): horizontal partitioning of `PAYMENT` by year, simulated in `GSHG_OPT`
-- Where: the separate optimisation database `GSHG_OPT` only (D13; lecture 29 Oct: "use a separate database to simulate"). **Do not re-key `PAYMENT` in the base `GSHG`**: base `PAYMENT` keeps its clustered `PK_PAYMENT`. File `M5_Billing_Payments_Maintenance/M5_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M5_objects.sql` holds no optimisation DDL.
-- W10 s18-19: split a relation's rows into partitions. Payment reports (query xxxiii, monthly; xxxiv, quarterly) touch one period, so SQL Server reads only that year's partition (partition elimination).
-- Apply step (SQL Server Standard, Express and Developer support partitioning since 2016 SP1):
-  - `CREATE PARTITION FUNCTION pf_PaymentYear (DATETIME2(0)) AS RANGE RIGHT FOR VALUES ('2025-01-01', '2026-01-01', '2027-01-01');`
-  - `CREATE PARTITION SCHEME ps_PaymentYear AS PARTITION pf_PaymentYear ALL TO ([PRIMARY]);`
-  - Re-key `PAYMENT` in `GSHG_OPT`: drop `PK_PAYMENT` (clustered), re-add it `PRIMARY KEY NONCLUSTERED (payment_id)`, then `CREATE CLUSTERED INDEX CX_PAYMENT_paid_at ON PAYMENT (paid_at) ON ps_PaymentYear (paid_at);`. The undo step reverses this so the file reruns.
-  - Lab 9 shows vertical partitioning with separate tables; the report should name horizontal partitioning, show the four year ranges, and note the manual alternative (one table per year plus a `UNION ALL` view).
-- Evidence (`results/optimisation_query_xxxiii.txt`, the output of `M5_optimisation.sql`): run query xxxiii for a 2025 month (`GSHG_OPT` has about 1,950 generated payments in 2024-2025) before and after, with `SET STATISTICS IO, TIME ON` and the actual execution plan; record logical reads and the plan's "Actual Partition Count" (1 after). Be ready to say how much of the gain comes from clustering on `paid_at` and how much from partition elimination. PASS checks: same rows before/after; `PAYMENT` has at least 3 partitions (moved here from the base tests).
-- Trade-off to write up (9 Dec lecture): gain = fewer pages read per period report; loss = a non-clustered PK (lookups by `payment_id` cost one more step), boundaries to maintain each year.
+- Where: the separate optimisation database `GSHG_OPT` only (D13; lecture 29 Oct: "use a separate database to simulate"). The base `GSHG` `PAYMENT` is not touched. File `M5_Billing_Payments_Maintenance/M5_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M5_objects.sql` holds no optimisation DDL.
+- **Technique = what the course teaches.** W10 slides 18-19 (`lectures/W10 Optimization Strategy.md:105-112`): "decompose them into a number of smaller and more manageable partitions", horizontal (subsets of rows, same columns) or vertical. Lab 9 (`lectures/labs/Lab_Exercise_9.md:1-3`, `:101-131`) does it with **separate tables**, each keeping the primary key, rows copied across with `INSERT ... SELECT`, then the same query re-run against the partition and compared with `SET STATISTICS IO/TIME ON` and the execution plan (`:80-99`, `:157-175`). Do the same, horizontally. Do **not** use `CREATE PARTITION FUNCTION/SCHEME` or re-key `PAYMENT`: none of that is in the lectures or labs, and a clustered index on `paid_at` is Lab 10 (`Lab_Exercise_10.md:94-96`), a different strategy that would mix its gain into yours.
+- Apply step (all in `GSHG_OPT`):
+  - Three tables with the same columns as `PAYMENT`, each `CONSTRAINT PK_PAYMENT_2024 PRIMARY KEY CLUSTERED (payment_id)` (Lab 9 `:111`, `:122`) and a `CHECK (paid_at >= '2024-01-01' AND paid_at < '2025-01-01')`: `PAYMENT_2024`, `PAYMENT_2025`, and `PAYMENT_2026_on` (paid_at from 2026-01-01; holds the base seed and the future). Keep the FK to `RESERVATION`.
+  - Copy: `INSERT INTO PAYMENT_2025 (...) SELECT ... FROM PAYMENT WHERE paid_at >= '2025-01-01' AND paid_at < '2026-01-01'`, and likewise for the others (needs `SET IDENTITY_INSERT ... ON` to keep `payment_id`, or make the partition key a plain `INT`, not `IDENTITY`).
+  - View `vw_PaymentAll` = the three tables joined with `UNION ALL`, for queries that span years (and for the application to keep one name). The CHECK constraints let SQL Server skip the tables a date filter cannot match.
+  - The original `PAYMENT` stays in `GSHG_OPT` as the BEFORE baseline; say in the report that a live system would then retire it (rename or drop) and point the application at the view.
+- Evidence (`results/optimisation_query_xxxiii.txt`, the output of `M5_optimisation.sql`): run query xxxiii for one 2025 month (`GSHG_OPT` has about 1,950 generated payments in 2024-2025) BEFORE on `PAYMENT` and AFTER on `PAYMENT_2025` (and once through `vw_PaymentAll` to show the table elimination in the plan), each with `SET STATISTICS IO ON; SET STATISTICS TIME ON;` as in Lab 9, plus the actual execution plan. Record logical reads (before: the whole table; after: one year's table) and the plan operators. Because `PAYMENT` and every partition are clustered on `payment_id` only, the saving is purely the smaller table: no index effect is mixed in. PASS checks: same rows before/after; the three tables' row counts add up to `PAYMENT`'s count and none overlaps a boundary.
+- Trade-off to write up (W10 s20 disadvantages, 9 Dec lecture): gain = fewer pages read per period report and smaller, easier-to-maintain tables; loss = a query across years needs the view and `UNION ALL`, inserts must be routed to the right table (or the view needs an `INSTEAD OF` trigger), a new table each year, FKs and the primary key are per table, and updates that change `paid_at` across a boundary must move the row.
 - Distinct from M1 (FK copy), M2 (non-key copy) and M4 (combining 1:1).
 
 ## 3. Queries xxix-xxxv (`M5_queries.sql`)
@@ -79,7 +82,7 @@ Plain SELECT and JOIN (ROLLUP/CUBE in xxxiii); window functions allowed but not 
 
 ## 4. Tests (written first)
 
-`M5_Billing_Payments_Maintenance/M5_tests.todo.sql` holds 15 acceptance tests in M1's format. They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M5_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
+`M5_Billing_Payments_Maintenance/M5_tests.todo.sql` holds 15 acceptance tests in M1's format (tests 1-15; the partition check lives in `M5_optimisation.sql`). They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M5_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
 
 | Test | Object | Case |
 |---|---|---|
@@ -91,9 +94,10 @@ Plain SELECT and JOIN (ROLLUP/CUBE in xxxiii); window functions allowed but not 
 | 10, 12 | trigger | planned maintenance blocks UPDATE and INSERT |
 | 11 | trigger | room without maintenance accepted |
 | 13 | trigger | an overrun job blocks to its actual end date |
-| 14 | trigger | an overdue open job blocks with no end |
+| 14 | trigger | room 202's open job blocks a stay inside 10-30 Oct 2026 |
+| 15 | trigger | the same room is accepted for a stay after the expected end (1-4 Mar 2027): the trigger has no clock and no open-ended block |
 
-The optimisation check (PAYMENT partitioned, former test 15) is in `M5_optimisation.sql` and runs in `GSHG_OPT`, not in the tests file.
+The optimisation check (PAYMENT split into year tables) is in `M5_optimisation.sql` and runs in `GSHG_OPT`, not in the tests file.
 
 ## 5. Viva questions you should be able to answer
 1. Write the outstanding-balance formula. Why are refunds added, and what does a negative balance mean?
@@ -101,24 +105,24 @@ The optimisation check (PAYMENT partitioned, former test 15) is in `M5_optimisat
 3. Why `amount > 0` plus `pay_type`, instead of negative amounts for refunds?
 4. Walk through `usp_CheckOutAndBill` for 1009: which tables, in which order, inside one transaction; what if the BILL insert fails?
 5. Why is the maintenance rule a trigger and not a CHECK? Why does it ignore cancelled stays?
-6. How does the trigger decide that an open job whose expected end has passed still blocks the room?
+6. Why does the trigger not use today's date? How does it treat a job that is still open after its expected end, and how does that compare with M1's `fn_AvailableRooms` and its `@as_of`?
 7. Why `fn_OutstandingBalance` as a function and not a procedure?
 8. In xxx, what goes wrong if you join BILL and PAYMENT directly and SUM?
-9. What does partition elimination mean, and how does your evidence show it? Which part of the gain is the clustered index?
+9. Why split `PAYMENT` into year tables (Lab 9 style, horizontal)? What do your logical reads show before and after, and what do you lose (cross-year queries, routing inserts)?
 10. In xxxiii, what are the ROLLUP NULL rows and how do you label them?
-11. Why is the partitioning in `GSHG_OPT` and not in the demo database? What would it cost to apply it to `GSHG`?
+11. Why is the partitioning in `GSHG_OPT` and not in the demo database? What would it cost to apply it to `GSHG` (keys, FKs, queries, the view)?
 
 ### Live-modify drills (the lecturer may ask you to change code in the demo; 22 Oct 0:18, 24 Nov 1:13)
 Rehearse each on your own laptop with the full script set loaded; know the exact line and rerun the relevant test.
 1. "Do not count refunds in the balance": edit `fn_OutstandingBalance`; rerun test 5 and say which seed balances change.
 2. "Allow check-out of a reservation that is only Confirmed": edit the procedure's status check; explain why that is wrong.
-3. "Let a finished maintenance job stop blocking one day earlier": change `>=` to `>` on the end date in the trigger; rerun tests 13-14.
+3. "Let a finished maintenance job stop blocking one day earlier": change `>=` to `>` on the end date in the trigger; rerun tests 13-14 and say which of them change.
 4. "Show CUBE instead of ROLLUP in xxxiii" or "only Credit Card": edit the GROUP BY or WHERE and explain the new rows.
-5. "Add a partition boundary for 2028" (in `GSHG_OPT`): `ALTER PARTITION FUNCTION ... SPLIT RANGE ('2028-01-01')` after `ALTER PARTITION SCHEME ... NEXT USED`.
+5. "Add a partition for 2027" (in `GSHG_OPT`): create `PAYMENT_2027` with its CHECK, narrow the `PAYMENT_2026_on` CHECK, add it to `vw_PaymentAll`; rerun the PASS checks.
 
 ## 6. Definition of done
-- [ ] `M5_objects.sql`: both CHECK constraints, fn_OutstandingBalance, usp_CheckOutAndBill, trg_Stay_BlockMaintenance; rerunnable; header comments; no optimisation DDL (base `PAYMENT` unchanged).
-- [ ] `M5_optimisation.sql` (`USE GSHG_OPT`): PAYMENT partitioning, before/after query xxxiii, PASS checks; verify runs it.
+- [ ] `M5_objects.sql`: both CHECK constraints, fn_OutstandingBalance, usp_CheckOutAndBill, trg_Stay_BlockMaintenance (no `GETDATE()`); rerunnable; header comments; no optimisation DDL (base `PAYMENT` unchanged).
+- [ ] `M5_optimisation.sql` (`USE GSHG_OPT`): PAYMENT split into year tables plus `vw_PaymentAll`, before/after query xxxiii with STATISTICS IO/TIME and plan, PASS checks; verify runs it.
 - [ ] `M5_tests.todo.sql` renamed to `M5_tests.sql`; every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
 - [ ] Optimisation evidence saved in `M5_Billing_Payments_Maintenance/results/`.
 - [ ] Queries xxix-xxxv run on base data and **each returns rows**; results saved; none calls a procedure or trigger.
@@ -130,4 +134,6 @@ Rehearse each on your own laptop with the full script set loaded; know the exact
 ## 7. Open points for Lim
 - Confirm "completed stay" in `GLOSSARY.md` (xxxii, xxxiv; M2 viii uses it too).
 - Move the outstanding-balance formula from `design/erd.md` assumption 8 into `GLOSSARY.md` (the glossary entry is still TODO).
-- Resolved by D13: the partitioning re-keys `PAYMENT` only in `GSHG_OPT`; the base table is not touched.
+- Resolved by D13: the partitioning happens only in `GSHG_OPT`; the base table is not touched. Technique changed 18 Dec to Lab 9 style (year tables plus a `UNION ALL` view) because partition functions and schemes are not taught (judge section C, M5 row).
+- GLOSSARY "Blocked room": reword so the "blocked indefinitely when overdue" part is M1's `@as_of` report rule only; the trigger blocks to `actual_end_date` or else `expected_end_date`.
+- Needs base change (Lim): none. Room 202 stays as seeded (10-30 Oct 2026, open); the demo must pass `@as_of = '2026-10-19'` to `fn_AvailableRooms`, never `GETDATE()`.

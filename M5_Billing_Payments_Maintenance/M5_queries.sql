@@ -2,6 +2,7 @@
    M5_queries.sql  -  Billing, payments and maintenance
    Owner: M5 <name> (<TP number>) - Billing, payments and maintenance
    Run after sql/01_tables.sql and sql/02_data.sql.
+   Spec: docs/plans/tickets/M5-spec.md (v2 design). Stub only: not implemented yet.
    One block per query; put parameters in DECLARE at the top of each block.
    ===================================================================== */
 

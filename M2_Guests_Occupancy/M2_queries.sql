@@ -2,6 +2,7 @@
    M2_queries.sql  -  Guests and room occupancy
    Owner: M2 <name> (<TP number>) - Guests and room occupancy
    Run after sql/01_tables.sql and sql/02_data.sql.
+   Spec: docs/plans/tickets/M2-spec.md (v2 design). Stub only: not implemented yet.
    One block per query; put parameters in DECLARE at the top of each block.
    ===================================================================== */
 
