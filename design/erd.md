@@ -1,6 +1,6 @@
 # GSHG ERD (v2)
 
-Source of truth for the design. `sql/01_tables.sql` implements section 3 exactly; if the two disagree, fix one of them.
+Source of truth for the design. `sql/01_tables.sql` implements section 3 exactly, except STAY.hotel_id, which `M1_objects.sql` adds (copy of RESERVATION.hotel_id, kept in sync by triggers); if the two disagree, fix one of them.
 Export for the report: paste a block into https://mermaid.live, or run `npx -y @mermaid-js/mermaid-cli -i erd.md -o erd.svg`.
 SVG exports of the four figures: `design/erd-v2-*.svg` (regenerate after any edit). The October v1 exports are in `design/legacy/`.
 
