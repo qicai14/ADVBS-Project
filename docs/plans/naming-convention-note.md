@@ -13,7 +13,7 @@ The marking scheme does not mention naming, and the current names are consistent
 | Columns | about 80 distinct lower_snake names in `sql/01_tables.sql`, plus `STAY.hotel_id` (M1) |
 | Named constraints and indexes | every `PK_`, `FK_`, `UQ_`, `CK_`, `DF_`, `IX_` name embeds a table name (about 90); test scripts match error text on several of them (`CK_STAY_dates`, `FK_NO_SHOW_RESERVATION`, `FK_RESERVATION_SERVICE_STAY`, ...) |
 | Views, functions, triggers, types | `vw_StayNightCharge`, `fn_AvailableRooms`, `trg_*` (7), `usp_CreateReservation`, type `dbo.StayRequest` (names already PascalCase after the prefix) |
-| SQL scripts | `sql/01_tables.sql`, `02_data.sql`, `03_volume_data.sql`, `04_base_tests.sql`; `M1_objects.sql`, `M1_tests.sql`, `M1_queries.sql`; the M2/M4/M5 stubs (comments only so far) |
+| SQL scripts | `sql/01_tables.sql`, `02_data.sql`, `04_base_tests.sql`, `opt/00_create_opt_db.sql`, `opt/01_volume_data.sql`; `M1_objects.sql`, `M1_tests.sql`, `M1_queries.sql`; the M2/M4/M5 stubs (comments only so far) |
 | Design docs | `design/erd.md` (all four diagrams) and the `design/erd-v2-*.svg` exports; `design/design-review.md` |
 | Rules docs | `docs/sql-conventions.md` (the naming rule itself), `docs/status.md`, `README.md` |
 | Report | `M1_report.md` (SQL listings, table names in prose, result headers), `M1_reflection.md`, the OneDrive `.docx` and every screenshot showing a column header |

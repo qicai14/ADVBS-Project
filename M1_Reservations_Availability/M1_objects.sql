@@ -37,6 +37,10 @@ GO
    Cost: the copy must be kept equal to RESERVATION.hotel_id, which the
    two triggers below do. hotel_id stays nullable because an AFTER trigger
    fills it just after each insert.
+   In the base GSHG the column is also the direct STAY-HOTEL relationship
+   that removes the chasm trap (design/erd.md), and M2/M4/M5 use it. The
+   before/after performance evidence is simulated in the separate
+   database GSHG_OPT (D13): see M1_optimisation.sql.
    ===================================================================== */
 
 IF COL_LENGTH('dbo.STAY', 'hotel_id') IS NULL

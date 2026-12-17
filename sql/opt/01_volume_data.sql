@@ -1,7 +1,8 @@
 /* =====================================================================
-   03_volume_data.sql  -  GSHG generated booking history (volume data)
+   opt/01_volume_data.sql  -  generated booking history for GSHG_OPT
    Owner: Lim Qi Cai (shared base script, group work; only Lim edits it)
-   Run after 02_data.sql.
+   Run after sql/opt/00_create_opt_db.sql. Loads GSHG_OPT only (D13);
+   the base GSHG keeps the 10-20 row demo data the lecturer asked for.
 
    Why: the scenario data in 02_data.sql has 25 stays, too few to show
    any difference in an optimisation before/after comparison (W10,
@@ -33,7 +34,7 @@
    IDs: guests 101+, reservations 2001+, stays 10001+.
    ===================================================================== */
 
-USE GSHG;
+USE GSHG_OPT;
 GO
 SET NOCOUNT ON;
 

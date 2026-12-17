@@ -12,7 +12,7 @@ Lecture basis:
 
 ## 1. Conceptual ERD (entities and relationships)
 
-Entities and relationships only, no attributes. Three-way pricing (hotel x category x date) is held in ROOM_RATE. The M:N relationships are resolved in section 3.
+Entities and relationships only, no attributes. Three-way pricing (hotel x category x date) is held in ROOM_RATE. Every M:N relationship is drawn through its bridge (associative) entity, which sits in the middle and is on the many side of both lines: the lecturer called bare M:N lines "fine but not good" (24 Sep 1:13-1:16). Bridge entities are marked "(bridge)" in the table below the figure.
 
 ```mermaid
 erDiagram
@@ -27,14 +27,19 @@ erDiagram
     RESERVATION ||--|{ STAY : "reserves rooms as"
     ROOM_CATEGORY ||--o{ STAY : "is requested by"
     ROOM |o--o{ STAY : "is assigned to"
-    STAY }o--|{ ROOM_RATE : "is priced per night by"
-    GUEST }o--o{ STAY : occupies
+    STAY ||--|{ STAY_NIGHT : "is priced per"
+    ROOM_RATE ||--o{ STAY_NIGHT : "prices"
+    STAY ||--o{ STAY_OCCUPANT : houses
+    GUEST ||--o{ STAY_OCCUPANT : "stays as"
     HOTEL ||--o{ EXTRA_ITEM : stocks
-    STAY }o--o{ EXTRA_ITEM : uses
+    STAY ||--o{ STAY_EXTRA : adds
+    EXTRA_ITEM ||--o{ STAY_EXTRA : "is used in"
     SERVICE_TYPE ||--o{ SERVICE : categorises
     HOTEL ||--o{ SERVICE : offers
-    RESERVATION }o--o{ SERVICE : orders
-    RESERVATION }o--o{ DISCOUNT : receives
+    RESERVATION ||--o{ RESERVATION_SERVICE : orders
+    SERVICE ||--o{ RESERVATION_SERVICE : "is ordered in"
+    RESERVATION ||--o{ RESERVATION_DISCOUNT : receives
+    DISCOUNT ||--o{ RESERVATION_DISCOUNT : "is given in"
     RESERVATION ||--o{ ADDITIONAL_CHARGE : incurs
     STAY ||--o{ RESERVATION_CHANGE : "is changed by"
     RESERVATION ||--o| CANCELLATION : "ends as"
@@ -44,9 +49,9 @@ erDiagram
     ROOM ||--o{ MAINTENANCE : undergoes
 ```
 
-STAY is one room booked under a reservation ("Guests can book one or more rooms under a single reservation"). The five M:N relationships and the link entities that replace them:
+STAY is one room booked under a reservation ("Guests can book one or more rooms under a single reservation"). The five M:N relationships of the business and the bridge entity that resolves each one (in the logical ERD, STAY_NIGHT records the rate charged per night rather than an FK to ROOM_RATE, because the price must survive a later rate change):
 
-| M:N (conceptual) | Link entity (logical) | Why it is M:N |
+| M:N (business) | Bridge entity | Why it is M:N |
 |---|---|---|
 | GUEST occupies STAY | STAY_OCCUPANT | A room holds several people; a guest stays many times. |
 | STAY priced by ROOM_RATE | STAY_NIGHT | A stay across a rate change uses two rates; a rate prices many stays. One row per night keeps the price charged. |
@@ -328,11 +333,61 @@ erDiagram
 
 **Normal form.** Every non-key attribute depends on the whole key and nothing else, so the tables are in 3NF, except where a value is deliberately stored twice:
 
-- **`STAY.hotel_id`** (denormalisation, W10 "duplicating FK attributes in 1:\*", M1): a copy of `RESERVATION.hotel_id`, so queries that filter stays by hotel read STAY without joining RESERVATION; triggers keep it equal (`M1_objects.sql`).
+- **`STAY.hotel_id`** (denormalisation, W10 "duplicating FK attributes in 1:\*", M1): a copy of `RESERVATION.hotel_id`, so queries that filter stays by hotel read STAY without joining RESERVATION; triggers keep it equal (`M1_objects.sql`). It is also the direct STAY-HOTEL relationship the lecturer recommends against a chasm trap (1 Oct). Its performance gain is simulated in the separate database `GSHG_OPT` (`M1_optimisation.sql`, D13).
 - `BILL` totals: a snapshot taken at check-out, so the issued bill does not change if a detail row is edited later.
 - `STAY_NIGHT.rate_charged`, `RESERVATION_SERVICE.charge_amount`, `RESERVATION_DISCOUNT.discount_amount`: prices at the time of sale, not copies, because they cannot be derived again once rates change.
 
 Composite FKs: `RESERVATION_SERVICE (stay_id, reservation_id)` and `ADDITIONAL_CHARGE (stay_id, reservation_id)` reference `STAY (stay_id, reservation_id)`, so a charge can only be put on a room of its own reservation.
+
+**Referential actions (ON DELETE / ON UPDATE).** Every FK in `sql/01_tables.sql` states its action (lecture 22 Oct 0:43, 29 Oct 0:02). ON UPDATE is NO ACTION everywhere because every key is an IDENTITY surrogate that never changes. ON DELETE:
+
+| FK (child -> parent) | ON DELETE | Why |
+|---|---|---|
+| STAY -> RESERVATION | CASCADE | A stay is one room of the booking and means nothing without it. |
+| STAY_NIGHT -> STAY | CASCADE | Nightly prices belong to the stay. |
+| STAY_OCCUPANT -> STAY | CASCADE | Who sleeps in the room belongs to the stay. |
+| STAY_EXTRA -> STAY | CASCADE | Beds and cots booked for the stay. |
+| RESERVATION_SERVICE -> RESERVATION | CASCADE | Services ordered under the booking. |
+| RESERVATION_DISCOUNT -> RESERVATION | CASCADE | Discounts given to the booking. |
+| ROOM_RATE -> RATE_PLAN | CASCADE | A plan's prices are part of the plan (a plan already used by a reservation is still protected by RESERVATION -> RATE_PLAN). |
+| BILL, PAYMENT, ADDITIONAL_CHARGE -> RESERVATION | NO ACTION | Money: a billed or paid booking must never disappear. |
+| CANCELLATION, NO_SHOW -> RESERVATION | NO ACTION | The outcome is history; the composite FK on `status` also stops the status changing under the subtype row. |
+| RESERVATION_CHANGE -> STAY | NO ACTION | Audit history of changes. |
+| RESERVATION_SERVICE -> STAY, ADDITIONAL_CHARGE -> STAY (composite) | NO ACTION | SQL Server allows only one cascade path to a table; the RESERVATION path already cascades. |
+| All lookups: ROOM, ROOM_RATE, RESERVATION, EXTRA_ITEM, SERVICE -> HOTEL; -> ROOM_CATEGORY, GUEST, SERVICE_TYPE, SERVICE, EXTRA_ITEM, DISCOUNT, ROOM; MAINTENANCE -> ROOM | NO ACTION | Reference data in use by bookings or history cannot be deleted; retire it instead. |
+
+So a pending booking with no money and no outcome can be deleted with all its rooms, nights and services in one statement, while any booking with a bill, payment, cancellation or no-show is protected (base test B8). No FK uses SET NULL: the nullable FKs (`STAY.room_id`, `RESERVATION_SERVICE.stay_id`, `ADDITIONAL_CHARGE.stay_id`) are history, so a row must not silently lose its room. A CASCADE target table cannot also have an INSTEAD OF DELETE trigger (SQL Server rule), which members must keep in mind.
+
+## 3a. Why each table exists (viva prep)
+
+The lecturer asks "why a table, why a column, is it necessary?" (24 Nov 1:10; 9 Dec 0:05). One line each:
+
+| Table | Why it is a table and not a column |
+|---|---|
+| HOTEL | Four hotels, each with its own rooms, rates, services, stock and check-in deadline. |
+| ROOM_CATEGORY | Categories (Standard, Deluxe, Suite...) are shared by all hotels and requested before a room is known. |
+| ROOM | Each physical room has its own number, capacity, accessibility and maintenance. |
+| RATE_PLAN | Plans (flexible, non-refundable...) carry their own no-show charge % and apply across hotels. |
+| ROOM_RATE | A rate depends on hotel x category x plan x date period, so it cannot be a column of any one of them. |
+| GUEST | Bookers and occupants are the same people; age (from dob) drives child and adult rules. |
+| RESERVATION | One booking with one or more rooms, one booker, one plan and one status. |
+| STAY | One room within a reservation, with its own dates and assigned room ("one or more rooms under a single reservation"). |
+| STAY_NIGHT | Bridge STAY-ROOM_RATE: keeps the price charged each night, so a later rate change does not alter old bills. |
+| STAY_OCCUPANT | Bridge GUEST-STAY: who is in each room (occupancy limit, adult rule, child rate). |
+| EXTRA_ITEM | Extra beds and cots have a stock per hotel ("subject to availability"). |
+| STAY_EXTRA | Bridge STAY-EXTRA_ITEM: which stay uses how many, checked against stock. |
+| SERVICE_TYPE | Groups services (airport transfer, breakfast, parking, spa) for reporting across hotels. |
+| SERVICE | Each hotel's priced service with its charge basis (per person, room or reservation). |
+| RESERVATION_SERVICE | Bridge RESERVATION-SERVICE: what was ordered, when, how many, at what charge. |
+| DISCOUNT | Named promotions with a type and value, reused across bookings. |
+| RESERVATION_DISCOUNT | Bridge RESERVATION-DISCOUNT: the RM amount given, fixed when applied. |
+| ADDITIONAL_CHARGE | Ad-hoc charges (minibar, laundry) that are not catalogue services but must reach the bill. |
+| RESERVATION_CHANGE | The brief requires changes to dates or category to be tracked with the price difference; a column would keep only the latest. |
+| CANCELLATION | EER subtype: only cancelled bookings have a cancel time and charge (avoids NULL columns on RESERVATION). |
+| NO_SHOW | EER subtype: only no-shows have a recorded time and rate-plan charge. |
+| BILL | The final bill issued at check-out, a snapshot that does not change if detail rows are edited later. |
+| PAYMENT | A booking can be paid in several parts and refunded, so payments are many per reservation. |
+| MAINTENANCE | A room can be out of service many times; each period blocks assignment. |
 
 ## 4. Connection traps (W2 s6-15)
 

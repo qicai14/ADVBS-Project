@@ -20,10 +20,26 @@
    - vw_StayNightCharge: the child rate rule (child 2-11 pays
      child_rate_pct of the nightly rate; infant under 2 is free).
    - Supporting non-clustered indexes (SQL Server does not index FKs).
+   - Every FK states its referential action (lecture 22 Oct, 29 Oct):
+     ON DELETE CASCADE only where the child is owned by its parent and
+     means nothing alone (a pending booking's stays, nights, occupants,
+     extras, services and discounts; a rate plan's rates). ON DELETE NO
+     ACTION everywhere history or money must be protected (bills,
+     payments, cancellations, no-shows, changes, additional charges) and
+     on every lookup (hotel, room, category, guest, service, discount):
+     a reservation that has been billed, paid or given an outcome cannot
+     be deleted. ON UPDATE NO ACTION throughout: every key is an IDENTITY
+     surrogate and never changes. No SET NULL: the only nullable FKs
+     (STAY.room_id, RESERVATION_SERVICE.stay_id, ADDITIONAL_CHARGE.stay_id)
+     record history, so the row must not silently lose its room.
+     FK_RESERVATION_SERVICE_STAY and FK_ADDITIONAL_CHARGE_STAY stay NO
+     ACTION because SQL Server allows only one cascade path to a table.
 
    NOT here: each member's constraint, denormalisation, procedure,
    function and trigger (M1_.. to M5_.. folders). M1_objects.sql adds
-   STAY.hotel_id (M1's W10 strategy).
+   STAY.hotel_id (M1's W10 strategy). No volume data and no optimisation
+   experiments here: those run in the separate database GSHG_OPT
+   (sql/opt/, decision D13).
    ===================================================================== */
 
 USE master;
@@ -70,8 +86,8 @@ CREATE TABLE ROOM (
     is_accessible  BIT               NOT NULL CONSTRAINT DF_ROOM_is_accessible DEFAULT 0,
     CONSTRAINT PK_ROOM PRIMARY KEY (room_id),
     CONSTRAINT UQ_ROOM_hotel_room_no UNIQUE (hotel_id, room_no),
-    CONSTRAINT FK_ROOM_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id),
-    CONSTRAINT FK_ROOM_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id),
+    CONSTRAINT FK_ROOM_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_ROOM_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_ROOM_max_occupancy CHECK (max_occupancy BETWEEN 1 AND 10)
 );
 
@@ -94,9 +110,9 @@ CREATE TABLE ROOM_RATE (
     nightly_rate    DECIMAL(10,2)     NOT NULL,   -- per room per night; covers occupants aged 12+
     child_rate_pct  DECIMAL(5,2)      NOT NULL,   -- each child aged 2-11 adds this % of nightly_rate
     CONSTRAINT PK_ROOM_RATE PRIMARY KEY (rate_id),
-    CONSTRAINT FK_ROOM_RATE_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id),
-    CONSTRAINT FK_ROOM_RATE_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id),
-    CONSTRAINT FK_ROOM_RATE_RATE_PLAN FOREIGN KEY (rate_plan_id) REFERENCES RATE_PLAN (rate_plan_id),
+    CONSTRAINT FK_ROOM_RATE_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_ROOM_RATE_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_ROOM_RATE_RATE_PLAN FOREIGN KEY (rate_plan_id) REFERENCES RATE_PLAN (rate_plan_id) ON DELETE CASCADE ON UPDATE NO ACTION,
     CONSTRAINT CK_ROOM_RATE_dates CHECK (end_date >= start_date),
     CONSTRAINT CK_ROOM_RATE_amounts CHECK (nightly_rate >= 0 AND child_rate_pct BETWEEN 0 AND 100)
 );
@@ -124,9 +140,9 @@ CREATE TABLE RESERVATION (
     CONSTRAINT PK_RESERVATION PRIMARY KEY (reservation_id),
     -- target of the subtype FKs: a subtype row needs the matching status
     CONSTRAINT UQ_RESERVATION_id_status UNIQUE (reservation_id, status),
-    CONSTRAINT FK_RESERVATION_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id),
-    CONSTRAINT FK_RESERVATION_GUEST FOREIGN KEY (booker_id) REFERENCES GUEST (guest_id),
-    CONSTRAINT FK_RESERVATION_RATE_PLAN FOREIGN KEY (rate_plan_id) REFERENCES RATE_PLAN (rate_plan_id)
+    CONSTRAINT FK_RESERVATION_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_GUEST FOREIGN KEY (booker_id) REFERENCES GUEST (guest_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_RATE_PLAN FOREIGN KEY (rate_plan_id) REFERENCES RATE_PLAN (rate_plan_id) ON DELETE NO ACTION ON UPDATE NO ACTION
 );
 
 CREATE TABLE STAY (
@@ -142,9 +158,9 @@ CREATE TABLE STAY (
     CONSTRAINT PK_STAY PRIMARY KEY (stay_id),
     -- target of the composite FKs from RESERVATION_SERVICE and ADDITIONAL_CHARGE
     CONSTRAINT UQ_STAY_stay_reservation UNIQUE (stay_id, reservation_id),
-    CONSTRAINT FK_STAY_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id),
-    CONSTRAINT FK_STAY_ROOM FOREIGN KEY (room_id) REFERENCES ROOM (room_id),
-    CONSTRAINT FK_STAY_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id),
+    CONSTRAINT FK_STAY_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE CASCADE ON UPDATE NO ACTION,
+    CONSTRAINT FK_STAY_ROOM FOREIGN KEY (room_id) REFERENCES ROOM (room_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_STAY_ROOM_CATEGORY FOREIGN KEY (category_id) REFERENCES ROOM_CATEGORY (category_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     -- check-out needs a check-in, and comes after it (scheduled dates are M1's CK_STAY_dates)
     CONSTRAINT CK_STAY_actual_dates CHECK (actual_checkout IS NULL
                                            OR (actual_checkin IS NOT NULL AND actual_checkout > actual_checkin))
@@ -155,7 +171,7 @@ CREATE TABLE STAY_NIGHT (
     night_date    DATE           NOT NULL,
     rate_charged  DECIMAL(10,2)  NOT NULL,   -- room rate at time of booking
     CONSTRAINT PK_STAY_NIGHT PRIMARY KEY (stay_id, night_date),
-    CONSTRAINT FK_STAY_NIGHT_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id),
+    CONSTRAINT FK_STAY_NIGHT_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id) ON DELETE CASCADE ON UPDATE NO ACTION,
     CONSTRAINT CK_STAY_NIGHT_rate CHECK (rate_charged >= 0)
 );
 
@@ -163,8 +179,8 @@ CREATE TABLE STAY_OCCUPANT (
     stay_id   INT NOT NULL,
     guest_id  INT NOT NULL,
     CONSTRAINT PK_STAY_OCCUPANT PRIMARY KEY (stay_id, guest_id),
-    CONSTRAINT FK_STAY_OCCUPANT_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id),
-    CONSTRAINT FK_STAY_OCCUPANT_GUEST FOREIGN KEY (guest_id) REFERENCES GUEST (guest_id)
+    CONSTRAINT FK_STAY_OCCUPANT_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id) ON DELETE CASCADE ON UPDATE NO ACTION,
+    CONSTRAINT FK_STAY_OCCUPANT_GUEST FOREIGN KEY (guest_id) REFERENCES GUEST (guest_id) ON DELETE NO ACTION ON UPDATE NO ACTION
 );
 
 /* ---------- Extra beds and baby cots ---------- */
@@ -176,7 +192,7 @@ CREATE TABLE EXTRA_ITEM (
     daily_charge  DECIMAL(10,2)     NOT NULL,
     total_stock   INT               NOT NULL,
     CONSTRAINT PK_EXTRA_ITEM PRIMARY KEY (item_id),
-    CONSTRAINT FK_EXTRA_ITEM_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id),
+    CONSTRAINT FK_EXTRA_ITEM_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_EXTRA_ITEM_amounts CHECK (daily_charge >= 0 AND total_stock >= 0)
 );
 
@@ -187,8 +203,8 @@ CREATE TABLE STAY_EXTRA (
     quantity       INT               NOT NULL,
     charge_amount  DECIMAL(10,2)     NOT NULL,
     CONSTRAINT PK_STAY_EXTRA PRIMARY KEY (stay_extra_id),
-    CONSTRAINT FK_STAY_EXTRA_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id),
-    CONSTRAINT FK_STAY_EXTRA_EXTRA_ITEM FOREIGN KEY (item_id) REFERENCES EXTRA_ITEM (item_id),
+    CONSTRAINT FK_STAY_EXTRA_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id) ON DELETE CASCADE ON UPDATE NO ACTION,
+    CONSTRAINT FK_STAY_EXTRA_EXTRA_ITEM FOREIGN KEY (item_id) REFERENCES EXTRA_ITEM (item_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_STAY_EXTRA_amounts CHECK (quantity > 0 AND charge_amount >= 0)
 );
 
@@ -209,8 +225,8 @@ CREATE TABLE SERVICE (
     charge_basis     NVARCHAR(20)      NOT NULL,
     unit_price       DECIMAL(10,2)     NOT NULL,
     CONSTRAINT PK_SERVICE PRIMARY KEY (service_id),
-    CONSTRAINT FK_SERVICE_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id),
-    CONSTRAINT FK_SERVICE_SERVICE_TYPE FOREIGN KEY (service_type_id) REFERENCES SERVICE_TYPE (service_type_id),
+    CONSTRAINT FK_SERVICE_HOTEL FOREIGN KEY (hotel_id) REFERENCES HOTEL (hotel_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_SERVICE_SERVICE_TYPE FOREIGN KEY (service_type_id) REFERENCES SERVICE_TYPE (service_type_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_SERVICE_charge_basis CHECK (charge_basis IN (N'Per person', N'Per room', N'Per reservation')),
     CONSTRAINT CK_SERVICE_unit_price CHECK (unit_price >= 0)
 );
@@ -224,10 +240,10 @@ CREATE TABLE RESERVATION_SERVICE (
     quantity        INT               NOT NULL,
     charge_amount   DECIMAL(10,2)     NOT NULL CONSTRAINT DF_RESERVATION_SERVICE_charge DEFAULT 0,  -- set by trg_ReservationService_Charge
     CONSTRAINT PK_RESERVATION_SERVICE PRIMARY KEY (res_service_id),
-    CONSTRAINT FK_RESERVATION_SERVICE_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id),
-    CONSTRAINT FK_RESERVATION_SERVICE_SERVICE FOREIGN KEY (service_id) REFERENCES SERVICE (service_id),
+    CONSTRAINT FK_RESERVATION_SERVICE_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE CASCADE ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_SERVICE_SERVICE FOREIGN KEY (service_id) REFERENCES SERVICE (service_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     -- composite FK: the room charged must be a room of the same reservation
-    CONSTRAINT FK_RESERVATION_SERVICE_STAY FOREIGN KEY (stay_id, reservation_id) REFERENCES STAY (stay_id, reservation_id),
+    CONSTRAINT FK_RESERVATION_SERVICE_STAY FOREIGN KEY (stay_id, reservation_id) REFERENCES STAY (stay_id, reservation_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_RESERVATION_SERVICE_amounts CHECK (quantity > 0 AND charge_amount >= 0)
 );
 
@@ -245,9 +261,9 @@ CREATE TABLE RESERVATION_CHANGE (
     price_difference  DECIMAL(10,2)     NOT NULL,   -- new price - old price (negative = cheaper)
     changed_at        DATETIME2(0)      NOT NULL CONSTRAINT DF_RESERVATION_CHANGE_changed_at DEFAULT SYSDATETIME(),
     CONSTRAINT PK_RESERVATION_CHANGE PRIMARY KEY (change_id),
-    CONSTRAINT FK_RESERVATION_CHANGE_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id),
-    CONSTRAINT FK_RESERVATION_CHANGE_ROOM_CATEGORY_old FOREIGN KEY (old_category_id) REFERENCES ROOM_CATEGORY (category_id),
-    CONSTRAINT FK_RESERVATION_CHANGE_ROOM_CATEGORY_new FOREIGN KEY (new_category_id) REFERENCES ROOM_CATEGORY (category_id)
+    CONSTRAINT FK_RESERVATION_CHANGE_STAY FOREIGN KEY (stay_id) REFERENCES STAY (stay_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_CHANGE_ROOM_CATEGORY_old FOREIGN KEY (old_category_id) REFERENCES ROOM_CATEGORY (category_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_CHANGE_ROOM_CATEGORY_new FOREIGN KEY (new_category_id) REFERENCES ROOM_CATEGORY (category_id) ON DELETE NO ACTION ON UPDATE NO ACTION
 );
 
 /* ---------- Reservation outcome: EER subtypes (disjoint, partial) ----------
@@ -269,7 +285,7 @@ CREATE TABLE CANCELLATION (
     charge_amount    DECIMAL(10,2) NOT NULL CONSTRAINT DF_CANCELLATION_charge_amount DEFAULT 0,
     CONSTRAINT PK_CANCELLATION PRIMARY KEY (reservation_id),
     CONSTRAINT FK_CANCELLATION_RESERVATION FOREIGN KEY (reservation_id, status)
-        REFERENCES RESERVATION (reservation_id, status),
+        REFERENCES RESERVATION (reservation_id, status) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_CANCELLATION_charge CHECK (charge_amount >= 0)
 );
 
@@ -280,7 +296,7 @@ CREATE TABLE NO_SHOW (
     charge_amount   DECIMAL(10,2) NOT NULL,
     CONSTRAINT PK_NO_SHOW PRIMARY KEY (reservation_id),
     CONSTRAINT FK_NO_SHOW_RESERVATION FOREIGN KEY (reservation_id, status)
-        REFERENCES RESERVATION (reservation_id, status),
+        REFERENCES RESERVATION (reservation_id, status) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_NO_SHOW_charge CHECK (charge_amount >= 0)
 );
 
@@ -305,8 +321,8 @@ CREATE TABLE RESERVATION_DISCOUNT (
     discount_amount  DECIMAL(10,2) NOT NULL,   -- RM taken off, fixed when applied
     applied_at       DATETIME2(0)  NOT NULL CONSTRAINT DF_RESERVATION_DISCOUNT_applied_at DEFAULT SYSDATETIME(),
     CONSTRAINT PK_RESERVATION_DISCOUNT PRIMARY KEY (reservation_id, discount_id),
-    CONSTRAINT FK_RESERVATION_DISCOUNT_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id),
-    CONSTRAINT FK_RESERVATION_DISCOUNT_DISCOUNT FOREIGN KEY (discount_id) REFERENCES DISCOUNT (discount_id),
+    CONSTRAINT FK_RESERVATION_DISCOUNT_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE CASCADE ON UPDATE NO ACTION,
+    CONSTRAINT FK_RESERVATION_DISCOUNT_DISCOUNT FOREIGN KEY (discount_id) REFERENCES DISCOUNT (discount_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_RESERVATION_DISCOUNT_amount CHECK (discount_amount >= 0)
 );
 
@@ -320,8 +336,8 @@ CREATE TABLE ADDITIONAL_CHARGE (
     amount                DECIMAL(10,2)     NOT NULL,
     charged_at            DATETIME2(0)      NOT NULL CONSTRAINT DF_ADDITIONAL_CHARGE_charged_at DEFAULT SYSDATETIME(),
     CONSTRAINT PK_ADDITIONAL_CHARGE PRIMARY KEY (additional_charge_id),
-    CONSTRAINT FK_ADDITIONAL_CHARGE_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id),
-    CONSTRAINT FK_ADDITIONAL_CHARGE_STAY FOREIGN KEY (stay_id, reservation_id) REFERENCES STAY (stay_id, reservation_id),
+    CONSTRAINT FK_ADDITIONAL_CHARGE_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    CONSTRAINT FK_ADDITIONAL_CHARGE_STAY FOREIGN KEY (stay_id, reservation_id) REFERENCES STAY (stay_id, reservation_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_ADDITIONAL_CHARGE_amount CHECK (amount >= 0)
 );
 
@@ -339,7 +355,7 @@ CREATE TABLE BILL (
     issued_at          DATETIME2(0)      NOT NULL CONSTRAINT DF_BILL_issued_at DEFAULT SYSDATETIME(),
     CONSTRAINT PK_BILL PRIMARY KEY (bill_id),
     CONSTRAINT UQ_BILL_reservation UNIQUE (reservation_id),
-    CONSTRAINT FK_BILL_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id),
+    CONSTRAINT FK_BILL_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_BILL_amounts CHECK (room_charge >= 0 AND service_charge >= 0 AND extra_charge >= 0
                                       AND additional_charge >= 0 AND discount >= 0)
 );
@@ -352,7 +368,7 @@ CREATE TABLE PAYMENT (
     pay_type        NVARCHAR(10)      NOT NULL,   -- Payment or Refund
     paid_at         DATETIME2(0)      NOT NULL CONSTRAINT DF_PAYMENT_paid_at DEFAULT SYSDATETIME(),
     CONSTRAINT PK_PAYMENT PRIMARY KEY (payment_id),
-    CONSTRAINT FK_PAYMENT_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id)
+    CONSTRAINT FK_PAYMENT_RESERVATION FOREIGN KEY (reservation_id) REFERENCES RESERVATION (reservation_id) ON DELETE NO ACTION ON UPDATE NO ACTION
 );
 
 /* ---------- Maintenance ---------- */
@@ -365,7 +381,7 @@ CREATE TABLE MAINTENANCE (
     actual_end_date    DATE              NULL,       -- null = still under maintenance
     reason             NVARCHAR(200)     NOT NULL,
     CONSTRAINT PK_MAINTENANCE PRIMARY KEY (maintenance_id),
-    CONSTRAINT FK_MAINTENANCE_ROOM FOREIGN KEY (room_id) REFERENCES ROOM (room_id),
+    CONSTRAINT FK_MAINTENANCE_ROOM FOREIGN KEY (room_id) REFERENCES ROOM (room_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT CK_MAINTENANCE_actual_end CHECK (actual_end_date IS NULL OR actual_end_date >= start_date)
 );
 GO
@@ -374,7 +390,8 @@ GO
    Supporting indexes. SQL Server indexes PK and UNIQUE columns only;
    these cover the FK lookups and date-range searches the triggers and
    queries make. RESERVATION(hotel_id) and STAY(hotel_id) are left
-   unindexed on purpose: M1's W10 comparison measures that path.
+   unindexed on purpose: M1's W10 comparison (in GSHG_OPT) measures that
+   path.
    ===================================================================== */
 
 CREATE INDEX IX_STAY_room_dates         ON STAY (room_id, scheduled_checkin) INCLUDE (scheduled_checkout, reservation_id);
