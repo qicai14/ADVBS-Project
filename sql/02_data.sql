@@ -1,20 +1,30 @@
 /* =====================================================================
    02_data.sql  -  GSHG test data
-   Owner: M1 (shared base script; only Lim Qi Cai edits it)
-   Run after 01_tables.sql. Valid data only: rows that must be REJECTED
-   (overlaps, over-occupancy, maintenance clashes) belong in each
-   member's own tests script, run after their trigger exists.
+   Owner: Lim Qi Cai (shared base script, group work; only Lim edits it)
+   Run after 01_tables.sql, then 03_volume_data.sql. Valid data only:
+   rows that must be REJECTED (overlaps, over-occupancy, maintenance
+   clashes) belong in each member's own tests script.
 
-   Data assumptions (state them in the report):
+   Data assumptions (design/erd.md section 6 lists them for the report):
+   - Reference date ("today") for every date-sensitive query and for the
+     data: 19 Oct 2026 (@as_of). Stays before it are finished, 1009 and
+     1010 are checked in on it, and later stays are future bookings.
+     Queries take @as_of as a parameter instead of GETDATE(), so the
+     results do not change with the day they are run.
    - All money is Malaysian ringgit (shown as RM; currency_code keeps the
      ISO code 'MYR'), the group's reporting currency, so totals
      across hotels can be compared.
-   - "Active" stay = reservation status is not 'Cancelled'.
-   - A no-show is stored as status 'Cancelled' plus a NO_SHOW row
-     (no CANCELLATION row), so it never counts as a cancellation.
+   - "Active" stay = reservation status is not 'Cancelled' or 'NoShow'.
+   - Reservation outcome (EER, D6): a cancellation is status 'Cancelled'
+     plus a CANCELLATION row; a no-show is status 'NoShow' plus a NO_SHOW
+     row. The two are disjoint, so a no-show never counts as a cancellation.
    - noshow_charge_pct is a % of the reservation's booked room charge.
+   - Child rate: each child aged 2-11 adds child_rate_pct (50%) of the
+     nightly rate; infants under 2 are free (vw_StayNightCharge).
+   - Service charges are computed by trg_ReservationService_Charge.
    - IDs are fixed so scripts can refer to them: reservations 1001+,
-     stays 5001+.
+     stays 5001+. The generated history in 03_volume_data.sql uses
+     guests 101+, reservations 2001+ and stays 10001+.
 
    Scenarios built in (reservation IDs):
    Completed stays ........ 1001-1008, 1017 (guest 1 has the most)
@@ -23,6 +33,10 @@
    Future confirmed ....... 1019, 1020, 1022, 1023; pending 1021
    Back-to-back same room . 1019 checks out 14 Feb 2027 12:00, 1020 checks in 14:00
    Cancelled stay overlaps  1014 overlaps active 1005 in room 11 (allowed: cancelled)
+   Child rate charged ..... 1002 (guest 4, 11), 1003 (guest 10, 10; guest 9 is 15 so
+                            pays no child supplement), 1021 (two children)
+   Discount ............... 1006 goodwill RM 50 (RESERVATION_DISCOUNT)
+   Additional charges ..... 1004 minibar, 1007 laundry (ADDITIONAL_CHARGE)
    Children / infants ..... 1002 (child, infant + baby cot), 1003 (teen, child,
                             extra bed), 1021 (two children), 1023 (infant + cot)
    Age traps (DATEDIFF(YEAR) overstates age before the birthday):
@@ -33,7 +47,7 @@
    Cancellation < 48 h .... 1011 (29 h), 1014 (18 h), 1015 (10 h) -> first night charged
    Cancellation >= 48 h ... 1012 (11 days), 1013 (exactly 48 h, boundary) -> no charge
    Guest cancelled twice .. guest 18 (1011, 1012)
-   No-shows ............... 1016 (Bangkok, Non-Refundable 100%), 1018 (KL, Flexible 50%)
+   No-shows (status NoShow) 1016 (Bangkok, Non-Refundable 100%), 1018 (KL, Flexible 50%)
    Changes ................ 1005 dates moved, 1006 upgraded Deluxe->Suite,
                             1008 downgraded (negative difference), 1019 dates moved Oct 2026
    Highest cancel rate .... Bangkok 2026 (1 of 3 reservations cancelled)
@@ -91,7 +105,7 @@ INSERT INTO RATE_PLAN (rate_plan_id, plan_name, noshow_charge_pct) VALUES
 SET IDENTITY_INSERT RATE_PLAN OFF;
 
 -- Rates: one row per hotel x category x plan x period.
--- Period 1: 2025-01-01..2026-06-30 at base rate; period 2: 2026-07-01..2027-12-31 at +10%.
+-- Period 1: 2024-01-01..2026-06-30 at base rate; period 2: 2026-07-01..2027-12-31 at +10%.
 -- Plan factor: Flexible 1.00, Non-Refundable 0.85, Corporate 0.90. Children 50%.
 INSERT INTO ROOM_RATE (hotel_id, category_id, rate_plan_id, start_date, end_date, nightly_rate, child_rate_pct)
 SELECT b.hotel_id, b.category_id, p.rate_plan_id, per.start_date, per.end_date,
@@ -101,7 +115,7 @@ FROM (VALUES (1,1, 250.00), (1,2, 380.00), (1,3, 520.00), (1,4, 900.00),
              (3,1, 450.00), (3,2, 650.00), (3,4,1400.00),
              (4,1, 180.00), (4,2, 280.00)) AS b (hotel_id, category_id, base_rate)
 CROSS JOIN (VALUES (1, 1.00), (2, 0.85), (3, 0.90)) AS p (rate_plan_id, factor)
-CROSS JOIN (VALUES ('2025-01-01', '2026-06-30', 1.00),
+CROSS JOIN (VALUES ('2024-01-01', '2026-06-30', 1.00),
                    ('2026-07-01', '2027-12-31', 1.10)) AS per (start_date, end_date, factor);
 
 SET IDENTITY_INSERT SERVICE_TYPE ON;
@@ -192,9 +206,9 @@ INSERT INTO RESERVATION (reservation_id, hotel_id, booker_id, rate_plan_id, stat
  (1013, 2, 19, 1, N'Cancelled',   '2026-05-15 16:00'),
  (1014, 3, 20, 1, N'Cancelled',   '2026-06-20 12:00'),
  (1015, 4, 21, 1, N'Cancelled',   '2026-08-10 09:00'),
- (1016, 4, 22, 2, N'Cancelled',   '2026-07-30 14:00'),   -- no-show
+ (1016, 4, 22, 2, N'NoShow',      '2026-07-30 14:00'),
  (1017, 4, 21, 1, N'Checked Out', '2026-09-15 10:00'),
- (1018, 1, 23, 1, N'Cancelled',   '2026-06-01 11:00'),   -- no-show
+ (1018, 1, 23, 1, N'NoShow',      '2026-06-01 11:00'),
  (1019, 1, 24, 1, N'Confirmed',   '2026-09-30 15:00'),
  (1020, 1,  1, 1, N'Confirmed',   '2026-10-12 08:00'),
  (1021, 1, 25, 1, N'Pending',     '2026-10-18 22:00'),
@@ -284,14 +298,10 @@ JOIN EXTRA_ITEM e ON e.item_id = x.item_id
 JOIN STAY s ON s.stay_id = x.stay_id;
 
 /* ---------- Optional services ---------- */
--- charge = unit_price x quantity, x occupants of the stay when 'Per person'.
-INSERT INTO RESERVATION_SERVICE (reservation_id, service_id, stay_id, service_date, quantity, charge_amount)
-SELECT x.reservation_id, x.service_id, x.stay_id, x.service_date, x.quantity,
-       sv.unit_price * x.quantity *
-       CASE sv.charge_basis
-            WHEN N'Per person' THEN (SELECT COUNT(*) FROM STAY_OCCUPANT o WHERE o.stay_id = x.stay_id)
-            ELSE 1
-       END
+-- charge_amount is filled by trg_ReservationService_Charge:
+-- unit_price x quantity, x occupants of the stay when 'Per person'.
+INSERT INTO RESERVATION_SERVICE (reservation_id, service_id, stay_id, service_date, quantity)
+SELECT x.reservation_id, x.service_id, x.stay_id, x.service_date, x.quantity
 FROM (VALUES (1001,  2, 5001, CAST('2025-12-02' AS DATE), 3),
              (1002,  1, NULL, '2026-01-10', 1),
              (1002,  2, 5002, '2026-01-11', 3),
@@ -304,8 +314,23 @@ FROM (VALUES (1001,  2, 5001, CAST('2025-12-02' AS DATE), 3),
              (1007,  2, 5008, '2026-09-06', 2),
              (1009,  3, 5010, '2026-10-17', 4),
              (1017, 11, 5018, '2026-10-02', 2),
-             (1023, 10, NULL, '2027-03-10', 1)) AS x (reservation_id, service_id, stay_id, service_date, quantity)
-JOIN SERVICE sv ON sv.service_id = x.service_id;
+             (1023, 10, NULL, '2027-03-10', 1)) AS x (reservation_id, service_id, stay_id, service_date, quantity);
+
+/* ---------- Discounts and additional charges ---------- */
+
+SET IDENTITY_INSERT DISCOUNT ON;
+INSERT INTO DISCOUNT (discount_id, discount_name, discount_type, discount_value) VALUES
+ (1, N'Goodwill',          N'Amount',  50.00),
+ (2, N'Loyalty 5%',        N'Percent',  5.00),
+ (3, N'Deluxe promo 10%',  N'Percent', 10.00);
+SET IDENTITY_INSERT DISCOUNT OFF;
+
+INSERT INTO RESERVATION_DISCOUNT (reservation_id, discount_id, discount_amount, applied_at) VALUES
+ (1006, 1, 50.00, '2026-08-12 11:30');   -- goodwill for the room change
+
+INSERT INTO ADDITIONAL_CHARGE (reservation_id, stay_id, description, amount, charged_at) VALUES
+ (1004, 5005, N'Minibar',  28.00, '2026-04-17 22:00'),
+ (1007, 5008, N'Laundry',  35.00, '2026-09-06 09:00');
 
 /* ---------- Changes ---------- */
 -- price_difference = new room charge - old room charge, both priced from ROOM_RATE.
@@ -368,16 +393,20 @@ JOIN RESERVATION r ON r.reservation_id = x.reservation_id
 JOIN RATE_PLAN rp ON rp.rate_plan_id = r.rate_plan_id;
 
 /* ---------- Bills (checked-out reservations) ---------- */
+-- room_charge includes the child supplements (vw_StayNightCharge).
 
-INSERT INTO BILL (reservation_id, room_charge, service_charge, discount, extra_charge, issued_at)
+INSERT INTO BILL (reservation_id, room_charge, service_charge, extra_charge, additional_charge, discount, issued_at)
 SELECT r.reservation_id,
-       (SELECT SUM(sn.rate_charged) FROM STAY s JOIN STAY_NIGHT sn ON sn.stay_id = s.stay_id
+       (SELECT SUM(v.night_total) FROM STAY s JOIN vw_StayNightCharge v ON v.stay_id = s.stay_id
         WHERE s.reservation_id = r.reservation_id),
        ISNULL((SELECT SUM(rs.charge_amount) FROM RESERVATION_SERVICE rs
                WHERE rs.reservation_id = r.reservation_id), 0),
-       CASE r.reservation_id WHEN 1006 THEN 50.00 ELSE 0 END,      -- goodwill discount
        ISNULL((SELECT SUM(se.charge_amount) FROM STAY s JOIN STAY_EXTRA se ON se.stay_id = s.stay_id
                WHERE s.reservation_id = r.reservation_id), 0),
+       ISNULL((SELECT SUM(ac.amount) FROM ADDITIONAL_CHARGE ac
+               WHERE ac.reservation_id = r.reservation_id), 0),
+       ISNULL((SELECT SUM(rd.discount_amount) FROM RESERVATION_DISCOUNT rd
+               WHERE rd.reservation_id = r.reservation_id), 0),
        (SELECT MAX(s.actual_checkout) FROM STAY s WHERE s.reservation_id = r.reservation_id)
 FROM RESERVATION r
 WHERE r.status = N'Checked Out';
@@ -386,7 +415,7 @@ WHERE r.status = N'Checked Out';
 
 -- Settled in full at check-out.
 INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at)
-SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge - b.discount,
+SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge + b.additional_charge - b.discount,
        m.method, N'Payment', b.issued_at
 FROM BILL b
 JOIN (VALUES (1001, N'Credit Card'), (1004, N'Bank Transfer'), (1005, N'Credit Card'),
@@ -395,7 +424,7 @@ JOIN (VALUES (1001, N'Credit Card'), (1004, N'Bank Transfer'), (1005, N'Credit C
 
 -- 1002 and 1017: checked out with a balance still owing.
 INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at)
-SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge - b.discount - 200.00,
+SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge + b.additional_charge - b.discount - 200.00,
        N'Credit Card', N'Payment', b.issued_at
 FROM BILL b WHERE b.reservation_id = 1002;
 
@@ -406,7 +435,7 @@ INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at) VALUES
 INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at) VALUES
  (1003, 500.00, N'Bank Transfer', N'Payment', '2026-02-02 09:00');
 INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at)
-SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge - b.discount - 500.00 + 100.00,
+SELECT b.reservation_id, b.room_charge + b.service_charge + b.extra_charge + b.additional_charge - b.discount - 500.00 + 100.00,
        N'Credit Card', N'Payment', b.issued_at
 FROM BILL b WHERE b.reservation_id = 1003;
 INSERT INTO PAYMENT (reservation_id, amount, method, pay_type, paid_at) VALUES
