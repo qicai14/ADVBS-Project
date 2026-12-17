@@ -30,13 +30,13 @@ The ERDs use crow's foot notation, read in both directions: a ring is zero, a ba
 
 [FIGURE: `design/erd-v2-1-conceptual.svg`]
 
-*Figure 1: Conceptual ERD for GSHG (entities and named relationships). Each of the five many-to-many relationships is drawn through its bridge entity: STAY_OCCUPANT (guest and stay), STAY_NIGHT (stay and room rate), STAY_EXTRA (stay and extra item), RESERVATION_SERVICE (reservation and service) and RESERVATION_DISCOUNT (reservation and discount). A STAY is one room booked under a reservation.*
+*Figure 1: Conceptual ERD for GSHG (entities and named relationships). Each of the five many-to-many relationships is drawn through its bridge entity: STAY_OCCUPANT (guest and stay), STAY_NIGHT (stay and room rate), STAY_EXTRA (stay and extra item), RESERVATION_SERVICE (reservation and service) and RESERVATION_DISCOUNT (reservation and discount). A STAY is one room booked under a reservation. Caveat: in the logical ERD, STAY_NIGHT stores the rate charged per night and has no foreign key to ROOM_RATE, because the price must survive a later rate change.*
 
 [FIGURE: `design/erd-v2-2-eer-outcome.svg`]
 
 *Figure 2: EER fragment for the reservation outcome. CANCELLATION and NO_SHOW are subtypes of RESERVATION. The specialisation is disjoint (d), because a reservation ends as a cancellation or a no-show, never both, and partial (single line), because Pending, Confirmed, Checked In and Checked Out reservations belong to neither subtype. `RESERVATION.status` is the discriminator.*
 
-Each subtype's primary key is also a foreign key to `RESERVATION (reservation_id, status)` with a fixed status, so a subtype row can exist only while the reservation has the matching status [CITE C12].
+Each subtype's primary key is also a foreign key to `RESERVATION (reservation_id, status)` with a fixed status, so a subtype row can exist only while the reservation has the matching status (Connolly & Begg, 2015).
 
 ## 2.3 Logical Design
 
@@ -61,7 +61,7 @@ The design is in third normal form, except where a value is deliberately stored 
 
 The other members' optimisation strategies (section 2.5) are built only in `GSHG_OPT` and leave this design unchanged.
 
-`STAY.room_id` is empty until a room is assigned, so a pending stay cannot reach its hotel or category through ROOM: a chasm trap [CITE C11]. Direct relationships close it. RESERVATION has its own foreign key to HOTEL, STAY has its own to ROOM_CATEGORY (the category requested) and to HOTEL (`STAY.hotel_id`), and RESERVATION_SERVICE and ADDITIONAL_CHARGE link straight to RESERVATION for charges that belong to no room. ROOM and RESERVATION both hang off HOTEL, a fan trap if a reservation's room were looked up through HOTEL [CITE C11]. Queries follow RESERVATION to STAY to ROOM instead, and occupants come only from STAY_OCCUPANT, never from the booker.
+`STAY.room_id` is empty until a room is assigned, so a pending stay cannot reach its hotel or category through ROOM: a chasm trap (Connolly & Begg, 2015). Direct relationships close it. RESERVATION has its own foreign key to HOTEL, STAY has its own to ROOM_CATEGORY (the category requested) and to HOTEL (`STAY.hotel_id`), and RESERVATION_SERVICE and ADDITIONAL_CHARGE link straight to RESERVATION for charges that belong to no room. ROOM and RESERVATION both hang off HOTEL, a fan trap if a reservation's room were looked up through HOTEL (Connolly & Begg, 2015). Queries follow RESERVATION to STAY to ROOM instead, and occupants come only from STAY_OCCUPANT, never from the booker.
 
 ## References
 

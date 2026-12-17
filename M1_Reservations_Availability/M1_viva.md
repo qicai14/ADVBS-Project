@@ -51,7 +51,7 @@ IF @@TRANCOUNT > 0 ROLLBACK;
 SELECT stay_id, scheduled_checkin FROM STAY WHERE stay_id = 5021;              -- after: unchanged, 2027-02-14 14:00
 ```
 
-Then say: back-to-back (out 12:00, in 14:00 the same day) is allowed, because the predicate is strict (`M1_objects.sql:342-343`; test 4).
+Then say: back-to-back (out 12:00, in 14:00 the same day) is allowed, because the predicate is strict (`M1_objects.sql:343-344`; test 4).
 
 Snippet 3 (procedure, happy path; show the rows, then roll back):
 
@@ -98,16 +98,16 @@ WHERE is_accessible = 1;                                                        
 ## 2. Likely questions and answers
 
 1. **Why is the overlap rule a trigger and not a CHECK constraint?**
-   A CHECK sees only the columns of its own row. Overlap compares the new stay with other STAY rows and reads the status from RESERVATION (`M1_objects.sql:288-289`, `:330-343`). The date rule only compares two columns of one row, so that one is a CHECK (`:22-29`).
+   A CHECK sees only the columns of its own row. Overlap compares the new stay with other STAY rows and reads the status from RESERVATION (`M1_objects.sql:289-290`, `:331-344`). The date rule only compares two columns of one row, so that one is a CHECK (`:22-29`).
 
 2. **Why AFTER and not INSTEAD OF?**
    A table can have only one INSTEAD OF trigger per action, and M4/M5 also put triggers on STAY. AFTER means STAY already holds the new rows, so two new rows in one statement are checked against each other (`:290-293`; test 9, `M1_tests.sql:178-194`). Cost: the write is undone on rejection.
 
 3. **Why ROLLBACK before RAISERROR?**
-   If the caller wraps the statement in TRY/CATCH, RAISERROR jumps straight to the caller's CATCH, so a rollback placed after it would never run (`M1_objects.sql:294-296`, `:322-327`). Test 14 proves a careless caller cannot keep the double booking (`M1_tests.sql:315-328`). Msg 3609 in the demo is SQL Server reporting that the trigger ended the transaction.
+   If the caller wraps the statement in TRY/CATCH, RAISERROR jumps straight to the caller's CATCH, so a rollback placed after it would never run (`M1_objects.sql:295-297`, `:323-329`). Test 14 proves a careless caller cannot keep the double booking (`M1_tests.sql:315-328`). Msg 3609 in the demo is SQL Server reporting that the trigger ended the transaction.
 
 4. **What counts as an overlap? Why is same-day back-to-back allowed?**
-   `a.checkin < b.checkout AND b.checkin < a.checkout`, strict (`M1_objects.sql:13-15`, `:342-343`). Check-out 12:00 and next check-in 14:00 do not satisfy it (test 4; reservations 1019 and 1020 in the seed).
+   `a.checkin < b.checkout AND b.checkin < a.checkout`, strict (`M1_objects.sql:13-15`, `:343-344`). Check-out 12:00 and next check-in 14:00 do not satisfy it (test 4; reservations 1019 and 1020 in the seed).
 
 5. **Why do cancelled and no-show stays not block the room?**
    An active stay is one whose reservation is not Cancelled and not NoShow (`:11-12`, `:340-341`). A no-show releases the room (D6). Tests 5 and 15 book over a cancelled and a no-show stay.
@@ -116,7 +116,7 @@ WHERE is_accessible = 1;                                                        
    Yes. It joins the whole `inserted` set; `TOP (1)` only picks one clash for the message (`:331-343`). One bad row rejects the whole statement, valid rows included (test 8, `M1_tests.sql:158-174`).
 
 7. **Why a second trigger on RESERVATION?**
-   Un-cancelling a reservation changes only `RESERVATION.status`; no STAY row changes, so `trg_Stay_NoOverlap` never fires. `trg_Reservation_NoOverlapOnReactivate` checks only reservations going from Cancelled/NoShow to active (`M1_objects.sql:356-366`, `:397-401`; test 13). The CANCELLATION row must be deleted first because its FK on `(reservation_id, status)` blocks the status change.
+   Un-cancelling a reservation changes only `RESERVATION.status`; no STAY row changes, so `trg_Stay_NoOverlap` never fires. `trg_Reservation_NoOverlapOnReactivate` checks only reservations going from Cancelled/NoShow to active (`M1_objects.sql:357-376`, `:398-402`; test 13). The CANCELLATION row must be deleted first because its FK on `(reservation_id, status)` blocks the status change.
 
 8. **What does `usp_CreateReservation` do that plain INSERTs do not?**
    One call books any number of rooms through the table-valued parameter `dbo.StayRequest` (`:148-154`) and writes RESERVATION, STAY and STAY_NIGHT in one transaction: all or nothing (`:233-271`). It prices every night from ROOM_RATE at booking time (`:247-260`) and returns the new ID through an OUTPUT parameter (`:238`). A procedure was chosen over a function because a function cannot insert into tables.
@@ -134,7 +134,7 @@ WHERE is_accessible = 1;                                                        
     Open maintenance whose expected end is before "today" is overdue and blocks the room with no end date (`:468-470`). With `GETDATE()` the same call gives different answers on different days; `@as_of` makes the demo reproducible. Live use passes `CAST(GETDATE() AS DATE)` (`:422-424`).
 
 13. **Why denormalise with `STAY.hotel_id`? You said optimisation is in a separate database.**
-    W10 "duplicating FK attributes in 1:*": query iv reads STAY without joining RESERVATION (`M1_objects.sql:51-61`). Cost: redundancy and an extra write; two sync triggers keep it equal (`:80-119`). It is nullable because an AFTER trigger fills it just after the insert (`:56-57`). It stays in base GSHG because it is also the direct STAY-HOTEL relationship against the chasm trap (a stay has no room until assigned), and M2/M4/M5 use it. The measurement is done in GSHG_OPT (D13; `M1_optimisation.sql:16-21`).
+    W10 "duplicating FK attributes in 1:*": query iv reads STAY without joining RESERVATION (`M1_objects.sql:50-61`). Cost: redundancy and an extra write; two sync triggers keep it equal (`:81-120`). It is nullable because an AFTER trigger fills it just after the insert (`:56-57`). It stays in base GSHG because it is also the direct STAY-HOTEL relationship against the chasm trap (a stay has no room until assigned), and M2/M4/M5 use it. The measurement is done in GSHG_OPT (D13; `M1_optimisation.sql:16-21`).
 
 14. **Most of your gain is ROOM_CATEGORY reads (1,690 -> 4). Why?**
     Before, the plan joins STAY to RESERVATION and then seeks ROOM_CATEGORY once per matching stay (845 stays). After, every filter column is on STAY, so SQL Server groups STAY by `category_id` first and seeks only the four categories. The gain is the removed join plus the simpler plan it allows. STAY reads go up (15 -> 27) because the new column widens the rows (`results/optimisation_query_iv.txt`; `M1_report.md` Table 3.3.1).
@@ -144,10 +144,10 @@ WHERE is_accessible = 1;                                                        
 
 Spare questions:
 
-- `sp_settriggerorder`: `trg_Stay_SyncHotel` fires first so the other STAY triggers see `hotel_id` filled (`M1_objects.sql:98-100`). Because it updates STAY, other AFTER UPDATE triggers on STAY must act only when their own columns change (`IF UPDATE(col)`, as at `:306-308`).
+- `sp_settriggerorder`: `trg_Stay_SyncHotel` fires first so the other STAY triggers see `hotel_id` filled (`M1_objects.sql:99-101`). Because it updates STAY, other AFTER UPDATE triggers on STAY must act only when their own columns change (`IF UPDATE(col)`, as at `:307-309`).
 - Query vii recursion: the `days` CTE recurses 364 times for a year, above the default limit of 100, hence `OPTION (MAXRECURSION 400)` (`M1_queries.sql:209-213`, `:247`).
-- `CK_STAY_checkin_room`: availability is decided from `STAY.room_id`, so a checked-in stay with no room would leave its room looking free (`M1_objects.sql:32-47`; test 17).
-- FK action of `FK_STAY_HOTEL`: base `M1_objects.sql:69` states none, so SQL Server's default NO ACTION applies; the GSHG_OPT copy states it (`M1_optimisation.sql:57-58`). Say "NO ACTION, a hotel in use cannot be deleted", or apply drill 6 below first.
+- `CK_STAY_checkin_room`: availability is decided from `STAY.room_id`, so a checked-in stay with no room would leave its room looking free (`M1_objects.sql:33-47`; test 17).
+- FK action of `FK_STAY_HOTEL`: stated as `ON DELETE NO ACTION ON UPDATE NO ACTION` (`M1_objects.sql:70`, same as `M1_optimisation.sql:57-58`): a hotel that has stays cannot be deleted, so history is protected.
 - Concurrency: default READ COMMITTED. The first booking's exclusive lock on its new STAY row is held to commit, so a second overlapping booking waits, then is rejected (two-session test in `M1_report.md`, section 5 input).
 
 ## 3. Live-modify drills
@@ -155,9 +155,9 @@ Spare questions:
 Run each inside `BEGIN TRAN ... ROLLBACK` when testing. After any edit to `M1_objects.sql`, re-run the whole file (it is rerunnable), then `M1_tests.sql`.
 
 **Drill 1. "Make the trigger also block assigning a non-accessible room to an accessible request."**
-The procedure checks this at booking (`M1_objects.sql:208-213`), but a later direct UPDATE of `room_id` or `accessible_requested` is not checked.
-- Line 306-307: add `OR UPDATE(accessible_requested)` to the column guard.
-- After line 328 (end of Rule 1), insert:
+The procedure checks this at booking (`M1_objects.sql:209-214`), but a later direct UPDATE of `room_id` or `accessible_requested` is not checked.
+- Lines 307-308: add `OR UPDATE(accessible_requested)` to the column guard.
+- After line 329 (end of Rule 1), insert:
 
 ```sql
     -- Rule 3: an accessible request needs an accessible room.
@@ -173,18 +173,18 @@ The procedure checks this at booking (`M1_objects.sql:208-213`), but a later dir
 - Re-test: `BEGIN TRAN;` then (new batch after `GO`) `UPDATE STAY SET accessible_requested = 1 WHERE stay_id = 5020;` -> rejected (room 201 is not accessible); then `IF @@TRANCOUNT > 0 ROLLBACK;`. Then `UPDATE STAY SET room_id = 2, category_id = 1, accessible_requested = 1 WHERE stay_id = 5022` inside a transaction is accepted (room 102 is accessible and free).
 
 **Drill 2. "Require a 3-hour cleaning gap between stays in the same room."**
-- Lines 342-343: change to
+- Lines 343-344: change to
 
 ```sql
       AND  i.scheduled_checkin < DATEADD(HOUR, 3, s.scheduled_checkout)
       AND  s.scheduled_checkin < DATEADD(HOUR, 3, i.scheduled_checkout);
 ```
 
-- Make the same change in `trg_Reservation_NoOverlapOnReactivate`, lines 400-401 (`s1`/`s2`).
+- Make the same change in `trg_Reservation_NoOverlapOnReactivate`, lines 401-402 (`s1`/`s2`).
 - Re-test: run `M1_tests.sql`. Test 4 (out 12:00, in 14:00 the same day) now prints FAIL, which is the expected effect. With 2 hours instead of 3, test 4 still passes.
 
 **Drill 3. "Add a constraint: a stay can be at most 60 nights."**
-Today this is only a procedure check (`M1_objects.sql:187-189`), so a direct INSERT can bypass it.
+Today this is only a procedure check (`M1_objects.sql:188-190`), so a direct INSERT can bypass it.
 
 ```sql
 ALTER TABLE STAY WITH CHECK
@@ -196,13 +196,13 @@ ALTER TABLE STAY WITH CHECK
 - To keep it, add a `DROP CONSTRAINT IF EXISTS` line before it, like `:27`.
 
 **Drill 4. "New reservations should start as Confirmed, and allow at most 14 nights."**
-- Line 237: `N'Pending'` -> `N'Confirmed'`.
-- Lines 188-189: `> 60` -> `> 14` and the message to `'A stay can be at most 14 nights.'`.
+- Line 238: `N'Pending'` -> `N'Confirmed'`.
+- Lines 189-190: `> 60` -> `> 14` and the message to `'A stay can be at most 14 nights.'`.
 - Re-test: snippet 3 now shows status Confirmed. Test 1 prints FAIL because it expects Pending (`M1_tests.sql:39`); update that line to `N'Confirmed'`. A booking of room 1 for 2027-05-01 to 2027-05-20 (19 nights) now gives "A stay can be at most 14 nights."
 - Note: a Confirmed booking is still active, so overlap behaviour does not change.
 
 **Drill 5. "Show the category name in the function's result."**
-- Lines 452-454: change to
+- Lines 453-455: change to
 
 ```sql
     SELECT rm.room_id, rm.room_no, rm.category_id, rc.category_name, rm.max_occupancy, rm.is_accessible
@@ -214,7 +214,13 @@ ALTER TABLE STAY WITH CHECK
 - Re-test: snippet 5; the first call returns 202 with `Deluxe`. Test 16 still passes (it reads only `room_no` and counts).
 - If asked for a new parameter instead (for example `@accessible_only BIT`): every caller must then pass it, since T-SQL functions need all arguments (or the keyword `DEFAULT`), so test 16 (`M1_tests.sql:358-361`) needs a sixth argument.
 
-**Drill 6 (spare). "State the FK action on `FK_STAY_HOTEL`."**
-- Line 69: append `ON DELETE NO ACTION ON UPDATE NO ACTION` before the `;`.
-- The `IF OBJECT_ID(...) IS NULL` guard skips an existing FK, so first run `ALTER TABLE STAY DROP CONSTRAINT FK_STAY_HOTEL;`, then the edited block.
-- Re-test: `SELECT name, delete_referential_action_desc, update_referential_action_desc FROM sys.foreign_keys WHERE name = 'FK_STAY_HOTEL';` -> NO_ACTION, NO_ACTION. Then re-run `M1_tests.sql` (test 12a still passes).
+**Drill 6 (spare). "Require a 1-hour turnover gap between stays in the same room."**
+- Lines 343-344 (`trg_Stay_NoOverlap`, rule 2): change to
+
+```sql
+      AND  i.scheduled_checkin < DATEADD(HOUR, 1, s.scheduled_checkout)
+      AND  s.scheduled_checkin < DATEADD(HOUR, 1, i.scheduled_checkout);
+```
+
+- Same change in `trg_Reservation_NoOverlapOnReactivate`, lines 401-402 (`s1`/`s2`). Re-run the whole `M1_objects.sql` (`CREATE OR ALTER`).
+- Re-test: `BEGIN TRAN;` then (new batch) call `usp_CreateReservation` for room 3 with check-in `'2027-02-16 12:30'`, check-out `'2027-02-18 12:00'` (1020 leaves at 12:00) -> rejected ("already booked"); with check-in `'2027-02-16 13:00'` or later -> accepted. Then `ROLLBACK`. Run `M1_tests.sql`: test 4 (14:00, a 2-hour gap) still passes.

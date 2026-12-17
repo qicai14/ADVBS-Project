@@ -49,7 +49,8 @@ All in `M4_objects.sql`, rerunnable, each with a header comment: owner slot, bus
 - Fires on work only when `UPDATE(scheduled_checkin) OR UPDATE(scheduled_checkout) OR UPDATE(category_id)`, and only for rows whose values really differ between `deleted` and `inserted`.
 - Rejects (rollback, then error):
   - the reservation is not `Pending` or `Confirmed`: message contains **`cannot be changed`** (a finished, cancelled or no-show stay is history);
-  - a new night has no `ROOM_RATE` for the hotel, new category and rate plan: message contains **`no rate`**.
+  - a new night has no `ROOM_RATE` for the hotel, new category and rate plan: message contains **`no rate`**;
+  - **Proposed (Lim to confirm):** the stay already has an assigned `room_id` and the new `category_id` differs from that room's category: message contains **`room category`**. A category change on an assigned room is only valid if the same statement also clears or changes `room_id` (set `room_id = NULL` to release the room, to be assigned again by M1's rules); otherwise the stay would sit in a room of the old category. The trigger checks the `inserted` row, so one UPDATE can change both.
 - Otherwise, for each changed stay (set-based, multi-row safe):
   1. old price = `SUM(rate_charged)` of its current `STAY_NIGHT` rows;
   2. delete its `STAY_NIGHT` rows and insert one per new night, priced from `ROOM_RATE` (same SQL shape as `02_data.sql` and M1's procedure);
@@ -87,7 +88,7 @@ Plain SELECT and JOIN (ROLLUP/CUBE in xxvi); window functions allowed but not re
 
 ## 5. Tests (written first)
 
-`M4_Changes_Cancellations_NoShows/M4_tests.todo.sql` holds 13 acceptance tests in M1's format. They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M4_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
+`M4_Changes_Cancellations_NoShows/M4_tests.todo.sql` holds 15 acceptance tests in M1's format. They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M4_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
 
 | Test | Object | Case |
 |---|---|---|
