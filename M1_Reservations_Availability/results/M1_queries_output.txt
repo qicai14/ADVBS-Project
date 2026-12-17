@@ -37,7 +37,7 @@ reservation_id|hotel|booked_by|status|status_description
 1023|GSHG Singapore|Michael Brown|Confirmed|Confirmed: rooms are held for the guest
 2001|GSHG Kuala Lumpur|Aiman Abdullah|Checked Out|Checked out: the stay is finished
 2002|GSHG Kuala Lumpur|Mei Ling Abdullah|Checked Out|Checked out: the stay is finished
-2003|GSHG Kuala Lumpur|Ravi Abdullah|Checked Out|Checked out: the stay is finished
+2003|GSHG Kuala Lumpur|Ravi Abdullah|NoShow|No-show: the guest did not arrive by the check-in deadline
 2004|GSHG Kuala Lumpur|Siti Abdullah|Checked Out|Checked out: the stay is finished
 2005|GSHG Kuala Lumpur|Jason Abdullah|Checked Out|Checked out: the stay is finished
 2006|GSHG Penang|Nur Abdullah|Checked Out|Checked out: the stay is finished
@@ -45,7 +45,7 @@ reservation_id|hotel|booked_by|status|status_description
 2008|GSHG Penang|Wei Jie Abdullah|Checked Out|Checked out: the stay is finished
 2009|GSHG Singapore|Hannah Abdullah|Checked Out|Checked out: the stay is finished
 2010|GSHG Singapore|Arif Abdullah|Checked Out|Checked out: the stay is finished
-2011|GSHG Bangkok|Chloe Abdullah|Checked Out|Checked out: the stay is finished
+2011|GSHG Bangkok|Chloe Abdullah|Cancelled|Cancelled: the booking was called off
 2012|GSHG Bangkok|Daniel Abdullah|Checked Out|Checked out: the stay is finished
 2013|GSHG Kuala Lumpur|Farah Abdullah|Checked Out|Checked out: the stay is finished
 2014|GSHG Kuala Lumpur|Ganesh Abdullah|Checked Out|Checked out: the stay is finished
@@ -53,7 +53,7 @@ reservation_id|hotel|booked_by|status|status_description
 2016|GSHG Kuala Lumpur|Imran Abdullah|Checked Out|Checked out: the stay is finished
 2017|GSHG Kuala Lumpur|Jia Hui Abdullah|Checked Out|Checked out: the stay is finished
 2018|GSHG Penang|Kelvin Abdullah|Checked Out|Checked out: the stay is finished
-2019|GSHG Penang|Lakshmi Abdullah|Checked Out|Checked out: the stay is finished
+2019|GSHG Penang|Lakshmi Abdullah|Cancelled|Cancelled: the booking was called off
 2020|GSHG Singapore|Marcus Abdullah|Checked Out|Checked out: the stay is finished
 2021|GSHG Singapore|Nadia Abdullah|Checked Out|Checked out: the stay is finished
 2022|GSHG Singapore|Oliver Abdullah|Checked Out|Checked out: the stay is finished
@@ -64,7 +64,7 @@ reservation_id|hotel|booked_by|status|status_description
 2027|GSHG Kuala Lumpur|Thomas Abdullah|Checked Out|Checked out: the stay is finished
 2028|GSHG Kuala Lumpur|Umairah Abdullah|Checked Out|Checked out: the stay is finished
 2029|GSHG Penang|Vincent Abdullah|Checked Out|Checked out: the stay is finished
-2030|GSHG Penang|Wan Ying Abdullah|Checked Out|Checked out: the stay is finished
+2030|GSHG Penang|Wan Ying Abdullah|NoShow|No-show: the guest did not arrive by the check-in deadline
 2031|GSHG Singapore|Xavier Abdullah|Checked Out|Checked out: the stay is finished
 2032|GSHG Singapore|Yasmin Abdullah|Checked Out|Checked out: the stay is finished
 2033|GSHG Singapore|Zul Abdullah|Checked Out|Checked out: the stay is finished
@@ -72,7 +72,7 @@ reservation_id|hotel|booked_by|status|status_description
 2035|GSHG Kuala Lumpur|Bryan Abdullah|Checked Out|Checked out: the stay is finished
 2036|GSHG Kuala Lumpur|Charmaine Abdullah|Checked Out|Checked out: the stay is finished
 2037|GSHG Kuala Lumpur|Dev Abdullah|Checked Out|Checked out: the stay is finished
-2038|GSHG Kuala Lumpur|Elaine Abdullah|Checked Out|Checked out: the stay is finished
+2038|GSHG Kuala Lumpur|Elaine Abdullah|Cancelled|Cancelled: the booking was called off
 2039|GSHG Kuala Lumpur|Faizal Abdullah|Checked Out|Checked out: the stay is finished
 2040|GSHG Penang|Grace Abdullah|Checked Out|Checked out: the stay is finished
 2041|GSHG Penang|Aiman Tan|Checked Out|Checked out: the stay is finished
@@ -80,7 +80,7 @@ reservation_id|hotel|booked_by|status|status_description
 2043|GSHG Singapore|Ravi Tan|Checked Out|Checked out: the stay is finished
 2044|GSHG Bangkok|Siti Tan|Checked Out|Checked out: the stay is finished
 2045|GSHG Bangkok|Jason Tan|Checked Out|Checked out: the stay is finished
-2046|GSHG Kuala Lumpur|Nur Tan|Checked Out|Checked out: the stay is finished
+2046|GSHG Kuala Lumpur|Nur Tan|Cancelled|Cancelled: the booking was called off
 2047|GSHG Kuala Lumpur|Kavitha Tan|Checked Out|Checked out: the stay is finished
 2048|GSHG Kuala Lumpur|Wei Jie Tan|Checked Out|Checked out: the stay is finished
 2049|GSHG Kuala Lumpur|Hannah Tan|Checked Out|Checked out: the stay is finished
@@ -91,7 +91,7 @@ reservation_id|hotel|booked_by|status|status_description
 2054|GSHG Singapore|Ganesh Tan|Checked Out|Checked out: the stay is finished
 2055|GSHG Bangkok|Hui Wen Tan|Checked Out|Checked out: the stay is finished
 2056|GSHG Bangkok|Imran Tan|Checked Out|Checked out: the stay is finished
-2057|GSHG Kuala Lumpur|Jia Hui Tan|Checked Out|Checked out: the stay is finished
+2057|GSHG Kuala Lumpur|Jia Hui Tan|Cancelled|Cancelled: the booking was called off
 2058|GSHG Kuala Lumpur|Kelvin Tan|Checked Out|Checked out: the stay is finished
 2059|GSHG Kuala Lumpur|Lakshmi Tan|Checked Out|Checked out: the stay is finished
 2060|GSHG Kuala Lumpur|Marcus Tan|Checked Out|Checked out: the stay is finished
@@ -99,7 +99,7 @@ reservation_id|hotel|booked_by|status|status_description
 2062|GSHG Penang|Oliver Tan|Checked Out|Checked out: the stay is finished
 2063|GSHG Penang|Pei Shan Tan|Checked Out|Checked out: the stay is finished
 2064|GSHG Penang|Qistina Tan|Checked Out|Checked out: the stay is finished
-2065|GSHG Singapore|Rizal Tan|Checked Out|Checked out: the stay is finished
+2065|GSHG Singapore|Rizal Tan|Cancelled|Cancelled: the booking was called off
 2066|GSHG Singapore|Sophia Tan|Checked Out|Checked out: the stay is finished
 2067|GSHG Bangkok|Thomas Tan|Checked Out|Checked out: the stay is finished
 2068|GSHG Bangkok|Umairah Tan|Checked Out|Checked out: the stay is finished
@@ -107,10 +107,10 @@ reservation_id|hotel|booked_by|status|status_description
 2070|GSHG Kuala Lumpur|Wan Ying Tan|Checked Out|Checked out: the stay is finished
 2071|GSHG Kuala Lumpur|Xavier Tan|Checked Out|Checked out: the stay is finished
 2072|GSHG Kuala Lumpur|Yasmin Tan|Checked Out|Checked out: the stay is finished
-2073|GSHG Kuala Lumpur|Zul Tan|Checked Out|Checked out: the stay is finished
+2073|GSHG Kuala Lumpur|Zul Tan|Cancelled|Cancelled: the booking was called off
 2074|GSHG Penang|Amelia Tan|Checked Out|Checked out: the stay is finished
 2075|GSHG Penang|Bryan Tan|Checked Out|Checked out: the stay is finished
-2076|GSHG Singapore|Charmaine Tan|Checked Out|Checked out: the stay is finished
+2076|GSHG Singapore|Charmaine Tan|NoShow|No-show: the guest did not arrive by the check-in deadline
 2077|GSHG Singapore|Dev Tan|Checked Out|Checked out: the stay is finished
 2078|GSHG Singapore|Elaine Tan|Checked Out|Checked out: the stay is finished
 2079|GSHG Bangkok|Faizal Tan|Checked Out|Checked out: the stay is finished
@@ -118,7 +118,7 @@ reservation_id|hotel|booked_by|status|status_description
 2081|GSHG Kuala Lumpur|Aiman Lim|Checked Out|Checked out: the stay is finished
 2082|GSHG Kuala Lumpur|Mei Ling Lim|Checked Out|Checked out: the stay is finished
 2083|GSHG Kuala Lumpur|Ravi Lim|Checked Out|Checked out: the stay is finished
-2084|GSHG Kuala Lumpur|Siti Lim|Checked Out|Checked out: the stay is finished
+2084|GSHG Kuala Lumpur|Siti Lim|Cancelled|Cancelled: the booking was called off
 2085|GSHG Penang|Jason Lim|Checked Out|Checked out: the stay is finished
 2086|GSHG Penang|Nur Lim|Checked Out|Checked out: the stay is finished
 2087|GSHG Singapore|Kavitha Lim|Checked Out|Checked out: the stay is finished
@@ -126,7 +126,7 @@ reservation_id|hotel|booked_by|status|status_description
 2089|GSHG Singapore|Hannah Lim|Checked Out|Checked out: the stay is finished
 2090|GSHG Bangkok|Arif Lim|Checked Out|Checked out: the stay is finished
 2091|GSHG Kuala Lumpur|Chloe Lim|Checked Out|Checked out: the stay is finished
-2092|GSHG Kuala Lumpur|Daniel Lim|Checked Out|Checked out: the stay is finished
+2092|GSHG Kuala Lumpur|Daniel Lim|Cancelled|Cancelled: the booking was called off
 2093|GSHG Kuala Lumpur|Farah Lim|Checked Out|Checked out: the stay is finished
 2094|GSHG Kuala Lumpur|Ganesh Lim|Checked Out|Checked out: the stay is finished
 2095|GSHG Kuala Lumpur|Hui Wen Lim|Checked Out|Checked out: the stay is finished
@@ -139,7 +139,7 @@ reservation_id|hotel|booked_by|status|status_description
 2102|GSHG Kuala Lumpur|Oliver Lim|Checked Out|Checked out: the stay is finished
 2103|GSHG Kuala Lumpur|Pei Shan Lim|Checked Out|Checked out: the stay is finished
 2104|GSHG Kuala Lumpur|Qistina Lim|Checked Out|Checked out: the stay is finished
-2105|GSHG Kuala Lumpur|Rizal Lim|Checked Out|Checked out: the stay is finished
+2105|GSHG Kuala Lumpur|Rizal Lim|Cancelled|Cancelled: the booking was called off
 2106|GSHG Penang|Sophia Lim|Checked Out|Checked out: the stay is finished
 2107|GSHG Penang|Thomas Lim|Checked Out|Checked out: the stay is finished
 2108|GSHG Penang|Umairah Lim|Checked Out|Checked out: the stay is finished
@@ -150,7 +150,7 @@ reservation_id|hotel|booked_by|status|status_description
 2113|GSHG Kuala Lumpur|Zul Lim|Checked Out|Checked out: the stay is finished
 2114|GSHG Kuala Lumpur|Amelia Lim|Checked Out|Checked out: the stay is finished
 2115|GSHG Kuala Lumpur|Bryan Lim|Checked Out|Checked out: the stay is finished
-2116|GSHG Kuala Lumpur|Charmaine Lim|Checked Out|Checked out: the stay is finished
+2116|GSHG Kuala Lumpur|Charmaine Lim|Cancelled|Cancelled: the booking was called off
 2117|GSHG Kuala Lumpur|Dev Lim|Checked Out|Checked out: the stay is finished
 2118|GSHG Penang|Elaine Lim|Checked Out|Checked out: the stay is finished
 2119|GSHG Penang|Faizal Lim|Checked Out|Checked out: the stay is finished
@@ -158,7 +158,7 @@ reservation_id|hotel|booked_by|status|status_description
 2121|GSHG Singapore|Aiman Wong|Checked Out|Checked out: the stay is finished
 2122|GSHG Singapore|Mei Ling Wong|Checked Out|Checked out: the stay is finished
 2123|GSHG Bangkok|Ravi Wong|Checked Out|Checked out: the stay is finished
-2124|GSHG Bangkok|Siti Wong|Checked Out|Checked out: the stay is finished
+2124|GSHG Bangkok|Siti Wong|Cancelled|Cancelled: the booking was called off
 2125|GSHG Kuala Lumpur|Jason Wong|Checked Out|Checked out: the stay is finished
 2126|GSHG Kuala Lumpur|Nur Wong|Checked Out|Checked out: the stay is finished
 2127|GSHG Kuala Lumpur|Kavitha Wong|Checked Out|Checked out: the stay is finished
@@ -166,10 +166,10 @@ reservation_id|hotel|booked_by|status|status_description
 2129|GSHG Kuala Lumpur|Hannah Wong|Checked Out|Checked out: the stay is finished
 2130|GSHG Penang|Arif Wong|Checked Out|Checked out: the stay is finished
 2131|GSHG Penang|Chloe Wong|Checked Out|Checked out: the stay is finished
-2132|GSHG Singapore|Daniel Wong|Checked Out|Checked out: the stay is finished
+2132|GSHG Singapore|Daniel Wong|Cancelled|Cancelled: the booking was called off
 2133|GSHG Singapore|Farah Wong|Checked Out|Checked out: the stay is finished
 2134|GSHG Singapore|Ganesh Wong|Checked Out|Checked out: the stay is finished
-2135|GSHG Bangkok|Hui Wen Wong|Checked Out|Checked out: the stay is finished
+2135|GSHG Bangkok|Hui Wen Wong|NoShow|No-show: the guest did not arrive by the check-in deadline
 2136|GSHG Kuala Lumpur|Imran Wong|Checked Out|Checked out: the stay is finished
 2137|GSHG Kuala Lumpur|Jia Hui Wong|Checked Out|Checked out: the stay is finished
 2138|GSHG Kuala Lumpur|Kelvin Wong|Checked Out|Checked out: the stay is finished
@@ -177,7 +177,7 @@ reservation_id|hotel|booked_by|status|status_description
 2140|GSHG Kuala Lumpur|Marcus Wong|Checked Out|Checked out: the stay is finished
 2141|GSHG Penang|Nadia Wong|Checked Out|Checked out: the stay is finished
 2142|GSHG Penang|Oliver Wong|Checked Out|Checked out: the stay is finished
-2143|GSHG Singapore|Pei Shan Wong|Checked Out|Checked out: the stay is finished
+2143|GSHG Singapore|Pei Shan Wong|Cancelled|Cancelled: the booking was called off
 2144|GSHG Singapore|Qistina Wong|Checked Out|Checked out: the stay is finished
 2145|GSHG Singapore|Rizal Wong|Checked Out|Checked out: the stay is finished
 2146|GSHG Bangkok|Sophia Wong|Checked Out|Checked out: the stay is finished
@@ -185,7 +185,7 @@ reservation_id|hotel|booked_by|status|status_description
 2148|GSHG Kuala Lumpur|Umairah Wong|Checked Out|Checked out: the stay is finished
 2149|GSHG Kuala Lumpur|Vincent Wong|Checked Out|Checked out: the stay is finished
 2150|GSHG Kuala Lumpur|Wan Ying Wong|Checked Out|Checked out: the stay is finished
-2151|GSHG Kuala Lumpur|Xavier Wong|Checked Out|Checked out: the stay is finished
+2151|GSHG Kuala Lumpur|Xavier Wong|Cancelled|Cancelled: the booking was called off
 2152|GSHG Penang|Yasmin Wong|Checked Out|Checked out: the stay is finished
 2153|GSHG Penang|Zul Wong|Checked Out|Checked out: the stay is finished
 2154|GSHG Singapore|Amelia Wong|Checked Out|Checked out: the stay is finished
@@ -193,10 +193,10 @@ reservation_id|hotel|booked_by|status|status_description
 2156|GSHG Bangkok|Charmaine Wong|Checked Out|Checked out: the stay is finished
 2157|GSHG Bangkok|Dev Wong|Checked Out|Checked out: the stay is finished
 2158|GSHG Kuala Lumpur|Elaine Wong|Checked Out|Checked out: the stay is finished
-2159|GSHG Kuala Lumpur|Faizal Wong|Checked Out|Checked out: the stay is finished
+2159|GSHG Kuala Lumpur|Faizal Wong|Cancelled|Cancelled: the booking was called off
 2160|GSHG Kuala Lumpur|Grace Wong|Checked Out|Checked out: the stay is finished
 2161|GSHG Kuala Lumpur|Aiman Lee|Checked Out|Checked out: the stay is finished
-2162|GSHG Penang|Mei Ling Lee|Checked Out|Checked out: the stay is finished
+2162|GSHG Penang|Mei Ling Lee|NoShow|No-show: the guest did not arrive by the check-in deadline
 2163|GSHG Penang|Ravi Lee|Checked Out|Checked out: the stay is finished
 2164|GSHG Penang|Siti Lee|Checked Out|Checked out: the stay is finished
 2165|GSHG Singapore|Jason Lee|Checked Out|Checked out: the stay is finished
@@ -204,7 +204,7 @@ reservation_id|hotel|booked_by|status|status_description
 2167|GSHG Bangkok|Kavitha Lee|Checked Out|Checked out: the stay is finished
 2168|GSHG Bangkok|Wei Jie Lee|Checked Out|Checked out: the stay is finished
 2169|GSHG Kuala Lumpur|Hannah Lee|Checked Out|Checked out: the stay is finished
-2170|GSHG Kuala Lumpur|Arif Lee|Checked Out|Checked out: the stay is finished
+2170|GSHG Kuala Lumpur|Arif Lee|Cancelled|Cancelled: the booking was called off
 2171|GSHG Kuala Lumpur|Chloe Lee|Checked Out|Checked out: the stay is finished
 2172|GSHG Kuala Lumpur|Daniel Lee|Checked Out|Checked out: the stay is finished
 2173|GSHG Kuala Lumpur|Farah Lee|Checked Out|Checked out: the stay is finished
@@ -212,7 +212,7 @@ reservation_id|hotel|booked_by|status|status_description
 2175|GSHG Penang|Hui Wen Lee|Checked Out|Checked out: the stay is finished
 2176|GSHG Penang|Imran Lee|Checked Out|Checked out: the stay is finished
 2177|GSHG Singapore|Jia Hui Lee|Checked Out|Checked out: the stay is finished
-2178|GSHG Singapore|Kelvin Lee|Checked Out|Checked out: the stay is finished
+2178|GSHG Singapore|Kelvin Lee|Cancelled|Cancelled: the booking was called off
 2179|GSHG Bangkok|Lakshmi Lee|Checked Out|Checked out: the stay is finished
 2180|GSHG Bangkok|Marcus Lee|Checked Out|Checked out: the stay is finished
 2181|GSHG Kuala Lumpur|Nadia Lee|Checked Out|Checked out: the stay is finished
@@ -223,7 +223,7 @@ reservation_id|hotel|booked_by|status|status_description
 2186|GSHG Penang|Sophia Lee|Checked Out|Checked out: the stay is finished
 2187|GSHG Penang|Thomas Lee|Checked Out|Checked out: the stay is finished
 2188|GSHG Singapore|Umairah Lee|Checked Out|Checked out: the stay is finished
-2189|GSHG Singapore|Vincent Lee|Checked Out|Checked out: the stay is finished
+2189|GSHG Singapore|Vincent Lee|NoShow|No-show: the guest did not arrive by the check-in deadline
 2190|GSHG Singapore|Wan Ying Lee|Checked Out|Checked out: the stay is finished
 2191|GSHG Bangkok|Xavier Lee|Checked Out|Checked out: the stay is finished
 2192|GSHG Kuala Lumpur|Yasmin Lee|Checked Out|Checked out: the stay is finished
@@ -231,12 +231,12 @@ reservation_id|hotel|booked_by|status|status_description
 2194|GSHG Kuala Lumpur|Amelia Lee|Checked Out|Checked out: the stay is finished
 2195|GSHG Kuala Lumpur|Bryan Lee|Checked Out|Checked out: the stay is finished
 2196|GSHG Kuala Lumpur|Charmaine Lee|Checked Out|Checked out: the stay is finished
-2197|GSHG Penang|Dev Lee|Checked Out|Checked out: the stay is finished
+2197|GSHG Penang|Dev Lee|Cancelled|Cancelled: the booking was called off
 2198|GSHG Penang|Elaine Lee|Checked Out|Checked out: the stay is finished
 2199|GSHG Singapore|Faizal Lee|Checked Out|Checked out: the stay is finished
 2200|GSHG Singapore|Grace Lee|Checked Out|Checked out: the stay is finished
 2201|GSHG Singapore|Aiman Ng|Checked Out|Checked out: the stay is finished
-2202|GSHG Bangkok|Mei Ling Ng|Checked Out|Checked out: the stay is finished
+2202|GSHG Bangkok|Mei Ling Ng|Cancelled|Cancelled: the booking was called off
 2203|GSHG Kuala Lumpur|Ravi Ng|Checked Out|Checked out: the stay is finished
 2204|GSHG Kuala Lumpur|Siti Ng|Checked Out|Checked out: the stay is finished
 2205|GSHG Kuala Lumpur|Jason Ng|Checked Out|Checked out: the stay is finished
@@ -244,7 +244,7 @@ reservation_id|hotel|booked_by|status|status_description
 2207|GSHG Kuala Lumpur|Kavitha Ng|Checked Out|Checked out: the stay is finished
 2208|GSHG Penang|Wei Jie Ng|Checked Out|Checked out: the stay is finished
 2209|GSHG Penang|Hannah Ng|Checked Out|Checked out: the stay is finished
-2210|GSHG Singapore|Arif Ng|Checked Out|Checked out: the stay is finished
+2210|GSHG Singapore|Arif Ng|Cancelled|Cancelled: the booking was called off
 2211|GSHG Singapore|Chloe Ng|Checked Out|Checked out: the stay is finished
 2212|GSHG Bangkok|Daniel Ng|Checked Out|Checked out: the stay is finished
 2213|GSHG Bangkok|Farah Ng|Checked Out|Checked out: the stay is finished
@@ -252,10 +252,10 @@ reservation_id|hotel|booked_by|status|status_description
 2215|GSHG Kuala Lumpur|Hui Wen Ng|Checked Out|Checked out: the stay is finished
 2216|GSHG Kuala Lumpur|Imran Ng|Checked Out|Checked out: the stay is finished
 2217|GSHG Kuala Lumpur|Jia Hui Ng|Checked Out|Checked out: the stay is finished
-2218|GSHG Penang|Kelvin Ng|Checked Out|Checked out: the stay is finished
+2218|GSHG Penang|Kelvin Ng|Cancelled|Cancelled: the booking was called off
 2219|GSHG Penang|Lakshmi Ng|Checked Out|Checked out: the stay is finished
 2220|GSHG Penang|Marcus Ng|Checked Out|Checked out: the stay is finished
-2221|GSHG Singapore|Nadia Ng|Checked Out|Checked out: the stay is finished
+2221|GSHG Singapore|Nadia Ng|NoShow|No-show: the guest did not arrive by the check-in deadline
 2222|GSHG Singapore|Oliver Ng|Checked Out|Checked out: the stay is finished
 2223|GSHG Bangkok|Pei Shan Ng|Checked Out|Checked out: the stay is finished
 2224|GSHG Bangkok|Qistina Ng|Checked Out|Checked out: the stay is finished
@@ -263,7 +263,7 @@ reservation_id|hotel|booked_by|status|status_description
 2226|GSHG Kuala Lumpur|Sophia Ng|Checked Out|Checked out: the stay is finished
 2227|GSHG Kuala Lumpur|Thomas Ng|Checked Out|Checked out: the stay is finished
 2228|GSHG Kuala Lumpur|Umairah Ng|Checked Out|Checked out: the stay is finished
-2229|GSHG Kuala Lumpur|Vincent Ng|Checked Out|Checked out: the stay is finished
+2229|GSHG Kuala Lumpur|Vincent Ng|Cancelled|Cancelled: the booking was called off
 2230|GSHG Penang|Wan Ying Ng|Checked Out|Checked out: the stay is finished
 2231|GSHG Penang|Xavier Ng|Checked Out|Checked out: the stay is finished
 2232|GSHG Penang|Yasmin Ng|Checked Out|Checked out: the stay is finished
@@ -271,7 +271,7 @@ reservation_id|hotel|booked_by|status|status_description
 2234|GSHG Singapore|Amelia Ng|Checked Out|Checked out: the stay is finished
 2235|GSHG Bangkok|Bryan Ng|Checked Out|Checked out: the stay is finished
 2236|GSHG Bangkok|Charmaine Ng|Checked Out|Checked out: the stay is finished
-2237|GSHG Kuala Lumpur|Dev Ng|Checked Out|Checked out: the stay is finished
+2237|GSHG Kuala Lumpur|Dev Ng|Cancelled|Cancelled: the booking was called off
 2238|GSHG Kuala Lumpur|Elaine Ng|Checked Out|Checked out: the stay is finished
 2239|GSHG Kuala Lumpur|Faizal Ng|Checked Out|Checked out: the stay is finished
 2240|GSHG Kuala Lumpur|Grace Ng|Checked Out|Checked out: the stay is finished
@@ -282,7 +282,7 @@ reservation_id|hotel|booked_by|status|status_description
 2245|GSHG Singapore|Jason Chong|Checked Out|Checked out: the stay is finished
 2246|GSHG Singapore|Nur Chong|Checked Out|Checked out: the stay is finished
 2247|GSHG Bangkok|Kavitha Chong|Checked Out|Checked out: the stay is finished
-2248|GSHG Kuala Lumpur|Wei Jie Chong|Checked Out|Checked out: the stay is finished
+2248|GSHG Kuala Lumpur|Wei Jie Chong|NoShow|No-show: the guest did not arrive by the check-in deadline
 2249|GSHG Kuala Lumpur|Hannah Chong|Checked Out|Checked out: the stay is finished
 2250|GSHG Kuala Lumpur|Arif Chong|Checked Out|Checked out: the stay is finished
 2251|GSHG Kuala Lumpur|Chloe Chong|Checked Out|Checked out: the stay is finished
@@ -290,7 +290,7 @@ reservation_id|hotel|booked_by|status|status_description
 2253|GSHG Penang|Farah Chong|Checked Out|Checked out: the stay is finished
 2254|GSHG Penang|Ganesh Chong|Checked Out|Checked out: the stay is finished
 2255|GSHG Singapore|Hui Wen Chong|Checked Out|Checked out: the stay is finished
-2256|GSHG Singapore|Imran Chong|Checked Out|Checked out: the stay is finished
+2256|GSHG Singapore|Imran Chong|Cancelled|Cancelled: the booking was called off
 2257|GSHG Singapore|Jia Hui Chong|Checked Out|Checked out: the stay is finished
 2258|GSHG Bangkok|Kelvin Chong|Checked Out|Checked out: the stay is finished
 2259|GSHG Kuala Lumpur|Lakshmi Chong|Checked Out|Checked out: the stay is finished
@@ -298,7 +298,7 @@ reservation_id|hotel|booked_by|status|status_description
 2261|GSHG Kuala Lumpur|Nadia Chong|Checked Out|Checked out: the stay is finished
 2262|GSHG Kuala Lumpur|Oliver Chong|Checked Out|Checked out: the stay is finished
 2263|GSHG Kuala Lumpur|Pei Shan Chong|Checked Out|Checked out: the stay is finished
-2264|GSHG Penang|Qistina Chong|Checked Out|Checked out: the stay is finished
+2264|GSHG Penang|Qistina Chong|Cancelled|Cancelled: the booking was called off
 2265|GSHG Penang|Rizal Chong|Checked Out|Checked out: the stay is finished
 2266|GSHG Singapore|Sophia Chong|Checked Out|Checked out: the stay is finished
 2267|GSHG Singapore|Thomas Chong|Checked Out|Checked out: the stay is finished
@@ -309,7 +309,7 @@ reservation_id|hotel|booked_by|status|status_description
 2272|GSHG Kuala Lumpur|Yasmin Chong|Checked Out|Checked out: the stay is finished
 2273|GSHG Kuala Lumpur|Zul Chong|Checked Out|Checked out: the stay is finished
 2274|GSHG Penang|Amelia Chong|Checked Out|Checked out: the stay is finished
-2275|GSHG Penang|Bryan Chong|Checked Out|Checked out: the stay is finished
+2275|GSHG Penang|Bryan Chong|Cancelled|Cancelled: the booking was called off
 2276|GSHG Penang|Charmaine Chong|Checked Out|Checked out: the stay is finished
 2277|GSHG Singapore|Dev Chong|Checked Out|Checked out: the stay is finished
 2278|GSHG Singapore|Elaine Chong|Checked Out|Checked out: the stay is finished
@@ -317,7 +317,7 @@ reservation_id|hotel|booked_by|status|status_description
 2280|GSHG Bangkok|Grace Chong|Checked Out|Checked out: the stay is finished
 2281|GSHG Kuala Lumpur|Aiman Raj|Checked Out|Checked out: the stay is finished
 2282|GSHG Kuala Lumpur|Mei Ling Raj|Checked Out|Checked out: the stay is finished
-2283|GSHG Kuala Lumpur|Ravi Raj|Checked Out|Checked out: the stay is finished
+2283|GSHG Kuala Lumpur|Ravi Raj|Cancelled|Cancelled: the booking was called off
 2284|GSHG Kuala Lumpur|Siti Raj|Checked Out|Checked out: the stay is finished
 2285|GSHG Kuala Lumpur|Jason Raj|Checked Out|Checked out: the stay is finished
 2286|GSHG Penang|Nur Raj|Checked Out|Checked out: the stay is finished
@@ -325,10 +325,10 @@ reservation_id|hotel|booked_by|status|status_description
 2288|GSHG Penang|Wei Jie Raj|Checked Out|Checked out: the stay is finished
 2289|GSHG Singapore|Hannah Raj|Checked Out|Checked out: the stay is finished
 2290|GSHG Singapore|Arif Raj|Checked Out|Checked out: the stay is finished
-2291|GSHG Bangkok|Chloe Raj|Checked Out|Checked out: the stay is finished
+2291|GSHG Bangkok|Chloe Raj|Cancelled|Cancelled: the booking was called off
 2292|GSHG Bangkok|Daniel Raj|Checked Out|Checked out: the stay is finished
 2293|GSHG Kuala Lumpur|Farah Raj|Checked Out|Checked out: the stay is finished
-2294|GSHG Kuala Lumpur|Ganesh Raj|Checked Out|Checked out: the stay is finished
+2294|GSHG Kuala Lumpur|Ganesh Raj|NoShow|No-show: the guest did not arrive by the check-in deadline
 2295|GSHG Kuala Lumpur|Hui Wen Raj|Checked Out|Checked out: the stay is finished
 2296|GSHG Kuala Lumpur|Imran Raj|Checked Out|Checked out: the stay is finished
 2297|GSHG Kuala Lumpur|Jia Hui Raj|Checked Out|Checked out: the stay is finished
@@ -341,7 +341,7 @@ reservation_id|hotel|booked_by|status|status_description
 2304|GSHG Kuala Lumpur|Qistina Raj|Checked Out|Checked out: the stay is finished
 2305|GSHG Kuala Lumpur|Rizal Raj|Checked Out|Checked out: the stay is finished
 2306|GSHG Kuala Lumpur|Sophia Raj|Checked Out|Checked out: the stay is finished
-2307|GSHG Kuala Lumpur|Thomas Raj|Checked Out|Checked out: the stay is finished
+2307|GSHG Kuala Lumpur|Thomas Raj|NoShow|No-show: the guest did not arrive by the check-in deadline
 2308|GSHG Kuala Lumpur|Umairah Raj|Checked Out|Checked out: the stay is finished
 2309|GSHG Penang|Vincent Raj|Checked Out|Checked out: the stay is finished
 2310|GSHG Penang|Wan Ying Raj|Checked Out|Checked out: the stay is finished
@@ -349,7 +349,7 @@ reservation_id|hotel|booked_by|status|status_description
 2312|GSHG Singapore|Yasmin Raj|Checked Out|Checked out: the stay is finished
 2313|GSHG Singapore|Zul Raj|Checked Out|Checked out: the stay is finished
 2314|GSHG Bangkok|Amelia Raj|Checked Out|Checked out: the stay is finished
-2315|GSHG Kuala Lumpur|Bryan Raj|Checked Out|Checked out: the stay is finished
+2315|GSHG Kuala Lumpur|Bryan Raj|Cancelled|Cancelled: the booking was called off
 2316|GSHG Kuala Lumpur|Charmaine Raj|Checked Out|Checked out: the stay is finished
 2317|GSHG Kuala Lumpur|Dev Raj|Checked Out|Checked out: the stay is finished
 2318|GSHG Kuala Lumpur|Elaine Raj|Checked Out|Checked out: the stay is finished
@@ -357,7 +357,7 @@ reservation_id|hotel|booked_by|status|status_description
 2320|GSHG Penang|Grace Raj|Checked Out|Checked out: the stay is finished
 2321|GSHG Penang|Aiman Kumar|Checked Out|Checked out: the stay is finished
 2322|GSHG Singapore|Mei Ling Kumar|Checked Out|Checked out: the stay is finished
-2323|GSHG Singapore|Ravi Kumar|Checked Out|Checked out: the stay is finished
+2323|GSHG Singapore|Ravi Kumar|Cancelled|Cancelled: the booking was called off
 2324|GSHG Bangkok|Siti Kumar|Checked Out|Checked out: the stay is finished
 2325|GSHG Bangkok|Jason Kumar|Checked Out|Checked out: the stay is finished
 2326|GSHG Kuala Lumpur|Nur Kumar|Checked Out|Checked out: the stay is finished
@@ -368,7 +368,7 @@ reservation_id|hotel|booked_by|status|status_description
 2331|GSHG Penang|Chloe Kumar|Checked Out|Checked out: the stay is finished
 2332|GSHG Penang|Daniel Kumar|Checked Out|Checked out: the stay is finished
 2333|GSHG Singapore|Farah Kumar|Checked Out|Checked out: the stay is finished
-2334|GSHG Singapore|Ganesh Kumar|Checked Out|Checked out: the stay is finished
+2334|GSHG Singapore|Ganesh Kumar|Cancelled|Cancelled: the booking was called off
 2335|GSHG Bangkok|Hui Wen Kumar|Checked Out|Checked out: the stay is finished
 2336|GSHG Bangkok|Imran Kumar|Checked Out|Checked out: the stay is finished
 2337|GSHG Kuala Lumpur|Jia Hui Kumar|Checked Out|Checked out: the stay is finished
@@ -376,7 +376,7 @@ reservation_id|hotel|booked_by|status|status_description
 2339|GSHG Kuala Lumpur|Lakshmi Kumar|Checked Out|Checked out: the stay is finished
 2340|GSHG Kuala Lumpur|Marcus Kumar|Checked Out|Checked out: the stay is finished
 2341|GSHG Kuala Lumpur|Nadia Kumar|Checked Out|Checked out: the stay is finished
-2342|GSHG Penang|Oliver Kumar|Checked Out|Checked out: the stay is finished
+2342|GSHG Penang|Oliver Kumar|Cancelled|Cancelled: the booking was called off
 2343|GSHG Penang|Pei Shan Kumar|Checked Out|Checked out: the stay is finished
 2344|GSHG Penang|Qistina Kumar|Checked Out|Checked out: the stay is finished
 2345|GSHG Singapore|Rizal Kumar|Checked Out|Checked out: the stay is finished
@@ -384,10 +384,10 @@ reservation_id|hotel|booked_by|status|status_description
 2347|GSHG Bangkok|Thomas Kumar|Checked Out|Checked out: the stay is finished
 2348|GSHG Bangkok|Umairah Kumar|Checked Out|Checked out: the stay is finished
 2349|GSHG Kuala Lumpur|Vincent Kumar|Checked Out|Checked out: the stay is finished
-2350|GSHG Kuala Lumpur|Wan Ying Kumar|Checked Out|Checked out: the stay is finished
+2350|GSHG Kuala Lumpur|Wan Ying Kumar|Cancelled|Cancelled: the booking was called off
 2351|GSHG Kuala Lumpur|Xavier Kumar|Checked Out|Checked out: the stay is finished
 2352|GSHG Kuala Lumpur|Yasmin Kumar|Checked Out|Checked out: the stay is finished
-2353|GSHG Kuala Lumpur|Zul Kumar|Checked Out|Checked out: the stay is finished
+2353|GSHG Kuala Lumpur|Zul Kumar|NoShow|No-show: the guest did not arrive by the check-in deadline
 2354|GSHG Penang|Amelia Kumar|Checked Out|Checked out: the stay is finished
 2355|GSHG Penang|Bryan Kumar|Checked Out|Checked out: the stay is finished
 2356|GSHG Singapore|Charmaine Kumar|Checked Out|Checked out: the stay is finished
@@ -395,7 +395,7 @@ reservation_id|hotel|booked_by|status|status_description
 2358|GSHG Singapore|Elaine Kumar|Checked Out|Checked out: the stay is finished
 2359|GSHG Bangkok|Faizal Kumar|Checked Out|Checked out: the stay is finished
 2360|GSHG Kuala Lumpur|Grace Kumar|Checked Out|Checked out: the stay is finished
-2361|GSHG Kuala Lumpur|Aiman Ismail|Checked Out|Checked out: the stay is finished
+2361|GSHG Kuala Lumpur|Aiman Ismail|Cancelled|Cancelled: the booking was called off
 2362|GSHG Kuala Lumpur|Mei Ling Ismail|Checked Out|Checked out: the stay is finished
 2363|GSHG Kuala Lumpur|Ravi Ismail|Checked Out|Checked out: the stay is finished
 2364|GSHG Kuala Lumpur|Siti Ismail|Checked Out|Checked out: the stay is finished
@@ -403,7 +403,7 @@ reservation_id|hotel|booked_by|status|status_description
 2366|GSHG Penang|Nur Ismail|Checked Out|Checked out: the stay is finished
 2367|GSHG Singapore|Kavitha Ismail|Checked Out|Checked out: the stay is finished
 2368|GSHG Singapore|Wei Jie Ismail|Checked Out|Checked out: the stay is finished
-2369|GSHG Singapore|Hannah Ismail|Checked Out|Checked out: the stay is finished
+2369|GSHG Singapore|Hannah Ismail|Cancelled|Cancelled: the booking was called off
 2370|GSHG Bangkok|Arif Ismail|Checked Out|Checked out: the stay is finished
 2371|GSHG Kuala Lumpur|Chloe Ismail|Checked Out|Checked out: the stay is finished
 2372|GSHG Kuala Lumpur|Daniel Ismail|Checked Out|Checked out: the stay is finished
@@ -411,10 +411,10 @@ reservation_id|hotel|booked_by|status|status_description
 2374|GSHG Kuala Lumpur|Ganesh Ismail|Checked Out|Checked out: the stay is finished
 2375|GSHG Kuala Lumpur|Hui Wen Ismail|Checked Out|Checked out: the stay is finished
 2376|GSHG Penang|Imran Ismail|Checked Out|Checked out: the stay is finished
-2377|GSHG Penang|Jia Hui Ismail|Checked Out|Checked out: the stay is finished
+2377|GSHG Penang|Jia Hui Ismail|Cancelled|Cancelled: the booking was called off
 2378|GSHG Singapore|Kelvin Ismail|Checked Out|Checked out: the stay is finished
 2379|GSHG Singapore|Lakshmi Ismail|Checked Out|Checked out: the stay is finished
-2380|GSHG Bangkok|Marcus Ismail|Checked Out|Checked out: the stay is finished
+2380|GSHG Bangkok|Marcus Ismail|NoShow|No-show: the guest did not arrive by the check-in deadline
 2381|GSHG Bangkok|Nadia Ismail|Checked Out|Checked out: the stay is finished
 2382|GSHG Kuala Lumpur|Oliver Ismail|Checked Out|Checked out: the stay is finished
 2383|GSHG Kuala Lumpur|Pei Shan Ismail|Checked Out|Checked out: the stay is finished
@@ -422,7 +422,7 @@ reservation_id|hotel|booked_by|status|status_description
 2385|GSHG Kuala Lumpur|Rizal Ismail|Checked Out|Checked out: the stay is finished
 2386|GSHG Penang|Sophia Ismail|Checked Out|Checked out: the stay is finished
 2387|GSHG Penang|Thomas Ismail|Checked Out|Checked out: the stay is finished
-2388|GSHG Penang|Umairah Ismail|Checked Out|Checked out: the stay is finished
+2388|GSHG Penang|Umairah Ismail|Cancelled|Cancelled: the booking was called off
 2389|GSHG Singapore|Vincent Ismail|Checked Out|Checked out: the stay is finished
 2390|GSHG Singapore|Wan Ying Ismail|Checked Out|Checked out: the stay is finished
 2391|GSHG Bangkok|Xavier Ismail|Checked Out|Checked out: the stay is finished
@@ -430,12 +430,12 @@ reservation_id|hotel|booked_by|status|status_description
 2393|GSHG Kuala Lumpur|Zul Ismail|Checked Out|Checked out: the stay is finished
 2394|GSHG Kuala Lumpur|Amelia Ismail|Checked Out|Checked out: the stay is finished
 2395|GSHG Kuala Lumpur|Bryan Ismail|Checked Out|Checked out: the stay is finished
-2396|GSHG Kuala Lumpur|Charmaine Ismail|Checked Out|Checked out: the stay is finished
+2396|GSHG Kuala Lumpur|Charmaine Ismail|Cancelled|Cancelled: the booking was called off
 2397|GSHG Kuala Lumpur|Dev Ismail|Checked Out|Checked out: the stay is finished
 2398|GSHG Penang|Elaine Ismail|Checked Out|Checked out: the stay is finished
 2399|GSHG Penang|Faizal Ismail|Checked Out|Checked out: the stay is finished
 2400|GSHG Penang|Grace Ismail|Checked Out|Checked out: the stay is finished
-2401|GSHG Singapore|Aiman Hassan|Checked Out|Checked out: the stay is finished
+2401|GSHG Singapore|Aiman Hassan|Cancelled|Cancelled: the booking was called off
 2402|GSHG Singapore|Mei Ling Hassan|Checked Out|Checked out: the stay is finished
 2403|GSHG Bangkok|Ravi Hassan|Checked Out|Checked out: the stay is finished
 2404|GSHG Bangkok|Siti Hassan|Checked Out|Checked out: the stay is finished
@@ -443,10 +443,10 @@ reservation_id|hotel|booked_by|status|status_description
 2406|GSHG Kuala Lumpur|Nur Hassan|Checked Out|Checked out: the stay is finished
 2407|GSHG Kuala Lumpur|Kavitha Hassan|Checked Out|Checked out: the stay is finished
 2408|GSHG Kuala Lumpur|Wei Jie Hassan|Checked Out|Checked out: the stay is finished
-2409|GSHG Kuala Lumpur|Hannah Hassan|Checked Out|Checked out: the stay is finished
+2409|GSHG Kuala Lumpur|Hannah Hassan|Cancelled|Cancelled: the booking was called off
 2410|GSHG Penang|Arif Hassan|Checked Out|Checked out: the stay is finished
 2411|GSHG Penang|Chloe Hassan|Checked Out|Checked out: the stay is finished
-2412|GSHG Singapore|Daniel Hassan|Checked Out|Checked out: the stay is finished
+2412|GSHG Singapore|Daniel Hassan|NoShow|No-show: the guest did not arrive by the check-in deadline
 2413|GSHG Singapore|Farah Hassan|Checked Out|Checked out: the stay is finished
 2414|GSHG Singapore|Ganesh Hassan|Checked Out|Checked out: the stay is finished
 2415|GSHG Bangkok|Hui Wen Hassan|Checked Out|Checked out: the stay is finished
@@ -454,7 +454,7 @@ reservation_id|hotel|booked_by|status|status_description
 2417|GSHG Kuala Lumpur|Jia Hui Hassan|Checked Out|Checked out: the stay is finished
 2418|GSHG Kuala Lumpur|Kelvin Hassan|Checked Out|Checked out: the stay is finished
 2419|GSHG Kuala Lumpur|Lakshmi Hassan|Checked Out|Checked out: the stay is finished
-2420|GSHG Kuala Lumpur|Marcus Hassan|Checked Out|Checked out: the stay is finished
+2420|GSHG Kuala Lumpur|Marcus Hassan|Cancelled|Cancelled: the booking was called off
 2421|GSHG Penang|Nadia Hassan|Checked Out|Checked out: the stay is finished
 2422|GSHG Penang|Oliver Hassan|Checked Out|Checked out: the stay is finished
 2423|GSHG Singapore|Pei Shan Hassan|Checked Out|Checked out: the stay is finished
@@ -462,7 +462,7 @@ reservation_id|hotel|booked_by|status|status_description
 2425|GSHG Singapore|Rizal Hassan|Checked Out|Checked out: the stay is finished
 2426|GSHG Bangkok|Sophia Hassan|Checked Out|Checked out: the stay is finished
 2427|GSHG Kuala Lumpur|Thomas Hassan|Checked Out|Checked out: the stay is finished
-2428|GSHG Kuala Lumpur|Umairah Hassan|Checked Out|Checked out: the stay is finished
+2428|GSHG Kuala Lumpur|Umairah Hassan|Cancelled|Cancelled: the booking was called off
 2429|GSHG Kuala Lumpur|Vincent Hassan|Checked Out|Checked out: the stay is finished
 2430|GSHG Kuala Lumpur|Wan Ying Hassan|Checked Out|Checked out: the stay is finished
 2431|GSHG Kuala Lumpur|Xavier Hassan|Checked Out|Checked out: the stay is finished
@@ -470,10 +470,10 @@ reservation_id|hotel|booked_by|status|status_description
 2433|GSHG Penang|Zul Hassan|Checked Out|Checked out: the stay is finished
 2434|GSHG Singapore|Amelia Hassan|Checked Out|Checked out: the stay is finished
 2435|GSHG Singapore|Bryan Hassan|Checked Out|Checked out: the stay is finished
-2436|GSHG Bangkok|Charmaine Hassan|Checked Out|Checked out: the stay is finished
+2436|GSHG Bangkok|Charmaine Hassan|Cancelled|Cancelled: the booking was called off
 2437|GSHG Bangkok|Dev Hassan|Checked Out|Checked out: the stay is finished
 2438|GSHG Kuala Lumpur|Elaine Hassan|Checked Out|Checked out: the stay is finished
-2439|GSHG Kuala Lumpur|Faizal Hassan|Checked Out|Checked out: the stay is finished
+2439|GSHG Kuala Lumpur|Faizal Hassan|NoShow|No-show: the guest did not arrive by the check-in deadline
 2440|GSHG Kuala Lumpur|Grace Hassan|Checked Out|Checked out: the stay is finished
 2441|GSHG Kuala Lumpur|Aiman Yusof|Checked Out|Checked out: the stay is finished
 2442|GSHG Penang|Mei Ling Yusof|Checked Out|Checked out: the stay is finished
@@ -481,7 +481,7 @@ reservation_id|hotel|booked_by|status|status_description
 2444|GSHG Penang|Siti Yusof|Checked Out|Checked out: the stay is finished
 2445|GSHG Singapore|Jason Yusof|Checked Out|Checked out: the stay is finished
 2446|GSHG Singapore|Nur Yusof|Checked Out|Checked out: the stay is finished
-2447|GSHG Bangkok|Kavitha Yusof|Checked Out|Checked out: the stay is finished
+2447|GSHG Bangkok|Kavitha Yusof|Cancelled|Cancelled: the booking was called off
 2448|GSHG Bangkok|Wei Jie Yusof|Checked Out|Checked out: the stay is finished
 2449|GSHG Kuala Lumpur|Hannah Yusof|Checked Out|Checked out: the stay is finished
 2450|GSHG Kuala Lumpur|Arif Yusof|Checked Out|Checked out: the stay is finished
@@ -489,7 +489,7 @@ reservation_id|hotel|booked_by|status|status_description
 2452|GSHG Kuala Lumpur|Daniel Yusof|Checked Out|Checked out: the stay is finished
 2453|GSHG Kuala Lumpur|Farah Yusof|Checked Out|Checked out: the stay is finished
 2454|GSHG Penang|Ganesh Yusof|Checked Out|Checked out: the stay is finished
-2455|GSHG Penang|Hui Wen Yusof|Checked Out|Checked out: the stay is finished
+2455|GSHG Penang|Hui Wen Yusof|Cancelled|Cancelled: the booking was called off
 2456|GSHG Penang|Imran Yusof|Checked Out|Checked out: the stay is finished
 2457|GSHG Singapore|Jia Hui Yusof|Checked Out|Checked out: the stay is finished
 2458|GSHG Singapore|Kelvin Yusof|Checked Out|Checked out: the stay is finished
@@ -500,7 +500,7 @@ reservation_id|hotel|booked_by|status|status_description
 2463|GSHG Kuala Lumpur|Pei Shan Yusof|Checked Out|Checked out: the stay is finished
 2464|GSHG Kuala Lumpur|Qistina Yusof|Checked Out|Checked out: the stay is finished
 2465|GSHG Kuala Lumpur|Rizal Yusof|Checked Out|Checked out: the stay is finished
-2466|GSHG Penang|Sophia Yusof|Checked Out|Checked out: the stay is finished
+2466|GSHG Penang|Sophia Yusof|NoShow|No-show: the guest did not arrive by the check-in deadline
 2467|GSHG Penang|Thomas Yusof|Checked Out|Checked out: the stay is finished
 2468|GSHG Singapore|Umairah Yusof|Checked Out|Checked out: the stay is finished
 2469|GSHG Singapore|Vincent Yusof|Checked Out|Checked out: the stay is finished
@@ -508,7 +508,7 @@ reservation_id|hotel|booked_by|status|status_description
 2471|GSHG Bangkok|Xavier Yusof|Checked Out|Checked out: the stay is finished
 2472|GSHG Kuala Lumpur|Yasmin Yusof|Checked Out|Checked out: the stay is finished
 2473|GSHG Kuala Lumpur|Zul Yusof|Checked Out|Checked out: the stay is finished
-2474|GSHG Kuala Lumpur|Amelia Yusof|Checked Out|Checked out: the stay is finished
+2474|GSHG Kuala Lumpur|Amelia Yusof|Cancelled|Cancelled: the booking was called off
 2475|GSHG Kuala Lumpur|Bryan Yusof|Checked Out|Checked out: the stay is finished
 2476|GSHG Kuala Lumpur|Charmaine Yusof|Checked Out|Checked out: the stay is finished
 2477|GSHG Penang|Dev Yusof|Checked Out|Checked out: the stay is finished
@@ -516,7 +516,7 @@ reservation_id|hotel|booked_by|status|status_description
 2479|GSHG Singapore|Faizal Yusof|Checked Out|Checked out: the stay is finished
 2480|GSHG Singapore|Grace Yusof|Checked Out|Checked out: the stay is finished
 2481|GSHG Singapore|Aiman Ong|Checked Out|Checked out: the stay is finished
-2482|GSHG Bangkok|Mei Ling Ong|Checked Out|Checked out: the stay is finished
+2482|GSHG Bangkok|Mei Ling Ong|Cancelled|Cancelled: the booking was called off
 2483|GSHG Kuala Lumpur|Ravi Ong|Checked Out|Checked out: the stay is finished
 2484|GSHG Kuala Lumpur|Siti Ong|Checked Out|Checked out: the stay is finished
 2485|GSHG Kuala Lumpur|Jason Ong|Checked Out|Checked out: the stay is finished
@@ -527,7 +527,7 @@ reservation_id|hotel|booked_by|status|status_description
 2490|GSHG Singapore|Arif Ong|Checked Out|Checked out: the stay is finished
 2491|GSHG Singapore|Chloe Ong|Checked Out|Checked out: the stay is finished
 2492|GSHG Bangkok|Daniel Ong|Checked Out|Checked out: the stay is finished
-2493|GSHG Bangkok|Farah Ong|Checked Out|Checked out: the stay is finished
+2493|GSHG Bangkok|Farah Ong|Cancelled|Cancelled: the booking was called off
 2494|GSHG Kuala Lumpur|Ganesh Ong|Checked Out|Checked out: the stay is finished
 2495|GSHG Kuala Lumpur|Hui Wen Ong|Checked Out|Checked out: the stay is finished
 2496|GSHG Kuala Lumpur|Imran Ong|Checked Out|Checked out: the stay is finished
@@ -540,7 +540,7 @@ reservation_id|hotel|booked_by|status|status_description
 2503|GSHG Bangkok|Pei Shan Ong|Checked Out|Checked out: the stay is finished
 2504|GSHG Bangkok|Qistina Ong|Checked Out|Checked out: the stay is finished
 2505|GSHG Kuala Lumpur|Rizal Ong|Checked Out|Checked out: the stay is finished
-2506|GSHG Kuala Lumpur|Sophia Ong|Checked Out|Checked out: the stay is finished
+2506|GSHG Kuala Lumpur|Sophia Ong|Cancelled|Cancelled: the booking was called off
 2507|GSHG Kuala Lumpur|Thomas Ong|Checked Out|Checked out: the stay is finished
 2508|GSHG Kuala Lumpur|Umairah Ong|Checked Out|Checked out: the stay is finished
 2509|GSHG Kuala Lumpur|Vincent Ong|Checked Out|Checked out: the stay is finished
@@ -548,7 +548,7 @@ reservation_id|hotel|booked_by|status|status_description
 2511|GSHG Penang|Xavier Ong|Checked Out|Checked out: the stay is finished
 2512|GSHG Penang|Yasmin Ong|Checked Out|Checked out: the stay is finished
 2513|GSHG Singapore|Zul Ong|Checked Out|Checked out: the stay is finished
-2514|GSHG Singapore|Amelia Ong|Checked Out|Checked out: the stay is finished
+2514|GSHG Singapore|Amelia Ong|Cancelled|Cancelled: the booking was called off
 2515|GSHG Bangkok|Bryan Ong|Checked Out|Checked out: the stay is finished
 2516|GSHG Bangkok|Charmaine Ong|Checked Out|Checked out: the stay is finished
 2517|GSHG Kuala Lumpur|Dev Ong|Checked Out|Checked out: the stay is finished
@@ -559,7 +559,7 @@ reservation_id|hotel|booked_by|status|status_description
 2522|GSHG Penang|Mei Ling Goh|Checked Out|Checked out: the stay is finished
 2523|GSHG Penang|Ravi Goh|Checked Out|Checked out: the stay is finished
 2524|GSHG Singapore|Siti Goh|Checked Out|Checked out: the stay is finished
-2525|GSHG Singapore|Jason Goh|Checked Out|Checked out: the stay is finished
+2525|GSHG Singapore|Jason Goh|NoShow|No-show: the guest did not arrive by the check-in deadline
 2526|GSHG Singapore|Nur Goh|Checked Out|Checked out: the stay is finished
 2527|GSHG Bangkok|Kavitha Goh|Checked Out|Checked out: the stay is finished
 2528|GSHG Kuala Lumpur|Wei Jie Goh|Checked Out|Checked out: the stay is finished
@@ -567,7 +567,7 @@ reservation_id|hotel|booked_by|status|status_description
 2530|GSHG Kuala Lumpur|Arif Goh|Checked Out|Checked out: the stay is finished
 2531|GSHG Kuala Lumpur|Chloe Goh|Checked Out|Checked out: the stay is finished
 2532|GSHG Kuala Lumpur|Daniel Goh|Checked Out|Checked out: the stay is finished
-2533|GSHG Penang|Farah Goh|Checked Out|Checked out: the stay is finished
+2533|GSHG Penang|Farah Goh|Cancelled|Cancelled: the booking was called off
 2534|GSHG Penang|Ganesh Goh|Checked Out|Checked out: the stay is finished
 2535|GSHG Singapore|Hui Wen Goh|Checked Out|Checked out: the stay is finished
 2536|GSHG Singapore|Imran Goh|Checked Out|Checked out: the stay is finished
@@ -575,7 +575,7 @@ reservation_id|hotel|booked_by|status|status_description
 2538|GSHG Bangkok|Kelvin Goh|Checked Out|Checked out: the stay is finished
 2539|GSHG Kuala Lumpur|Lakshmi Goh|Checked Out|Checked out: the stay is finished
 2540|GSHG Kuala Lumpur|Marcus Goh|Checked Out|Checked out: the stay is finished
-2541|GSHG Kuala Lumpur|Nadia Goh|Checked Out|Checked out: the stay is finished
+2541|GSHG Kuala Lumpur|Nadia Goh|Cancelled|Cancelled: the booking was called off
 2542|GSHG Kuala Lumpur|Oliver Goh|Checked Out|Checked out: the stay is finished
 2543|GSHG Kuala Lumpur|Pei Shan Goh|Checked Out|Checked out: the stay is finished
 2544|GSHG Penang|Qistina Goh|Checked Out|Checked out: the stay is finished
@@ -586,7 +586,7 @@ reservation_id|hotel|booked_by|status|status_description
 2549|GSHG Bangkok|Vincent Goh|Checked Out|Checked out: the stay is finished
 2550|GSHG Kuala Lumpur|Wan Ying Goh|Checked Out|Checked out: the stay is finished
 2551|GSHG Kuala Lumpur|Xavier Goh|Checked Out|Checked out: the stay is finished
-2552|GSHG Kuala Lumpur|Yasmin Goh|Checked Out|Checked out: the stay is finished
+2552|GSHG Kuala Lumpur|Yasmin Goh|Cancelled|Cancelled: the booking was called off
 2553|GSHG Kuala Lumpur|Zul Goh|Checked Out|Checked out: the stay is finished
 2554|GSHG Penang|Amelia Goh|Checked Out|Checked out: the stay is finished
 2555|GSHG Penang|Bryan Goh|Checked Out|Checked out: the stay is finished
@@ -594,7 +594,7 @@ reservation_id|hotel|booked_by|status|status_description
 2557|GSHG Singapore|Dev Goh|Checked Out|Checked out: the stay is finished
 2558|GSHG Singapore|Elaine Goh|Checked Out|Checked out: the stay is finished
 2559|GSHG Bangkok|Faizal Goh|Checked Out|Checked out: the stay is finished
-2560|GSHG Bangkok|Grace Goh|Checked Out|Checked out: the stay is finished
+2560|GSHG Bangkok|Grace Goh|Cancelled|Cancelled: the booking was called off
 2561|GSHG Kuala Lumpur|Aiman Teo|Checked Out|Checked out: the stay is finished
 2562|GSHG Kuala Lumpur|Mei Ling Teo|Checked Out|Checked out: the stay is finished
 2563|GSHG Kuala Lumpur|Ravi Teo|Checked Out|Checked out: the stay is finished
@@ -602,10 +602,10 @@ reservation_id|hotel|booked_by|status|status_description
 2565|GSHG Kuala Lumpur|Jason Teo|Checked Out|Checked out: the stay is finished
 2566|GSHG Penang|Nur Teo|Checked Out|Checked out: the stay is finished
 2567|GSHG Penang|Kavitha Teo|Checked Out|Checked out: the stay is finished
-2568|GSHG Penang|Wei Jie Teo|Checked Out|Checked out: the stay is finished
+2568|GSHG Penang|Wei Jie Teo|Cancelled|Cancelled: the booking was called off
 2569|GSHG Singapore|Hannah Teo|Checked Out|Checked out: the stay is finished
 2570|GSHG Singapore|Arif Teo|Checked Out|Checked out: the stay is finished
-2571|GSHG Bangkok|Chloe Teo|Checked Out|Checked out: the stay is finished
+2571|GSHG Bangkok|Chloe Teo|NoShow|No-show: the guest did not arrive by the check-in deadline
 2572|GSHG Bangkok|Daniel Teo|Checked Out|Checked out: the stay is finished
 2573|GSHG Kuala Lumpur|Farah Teo|Checked Out|Checked out: the stay is finished
 2574|GSHG Kuala Lumpur|Ganesh Teo|Checked Out|Checked out: the stay is finished
@@ -613,7 +613,7 @@ reservation_id|hotel|booked_by|status|status_description
 2576|GSHG Kuala Lumpur|Imran Teo|Checked Out|Checked out: the stay is finished
 2577|GSHG Kuala Lumpur|Jia Hui Teo|Checked Out|Checked out: the stay is finished
 2578|GSHG Penang|Kelvin Teo|Checked Out|Checked out: the stay is finished
-2579|GSHG Penang|Lakshmi Teo|Checked Out|Checked out: the stay is finished
+2579|GSHG Penang|Lakshmi Teo|Cancelled|Cancelled: the booking was called off
 2580|GSHG Singapore|Marcus Teo|Checked Out|Checked out: the stay is finished
 2581|GSHG Singapore|Nadia Teo|Checked Out|Checked out: the stay is finished
 2582|GSHG Singapore|Oliver Teo|Checked Out|Checked out: the stay is finished
@@ -621,7 +621,7 @@ reservation_id|hotel|booked_by|status|status_description
 2584|GSHG Kuala Lumpur|Qistina Teo|Checked Out|Checked out: the stay is finished
 2585|GSHG Kuala Lumpur|Rizal Teo|Checked Out|Checked out: the stay is finished
 2586|GSHG Kuala Lumpur|Sophia Teo|Checked Out|Checked out: the stay is finished
-2587|GSHG Kuala Lumpur|Thomas Teo|Checked Out|Checked out: the stay is finished
+2587|GSHG Kuala Lumpur|Thomas Teo|Cancelled|Cancelled: the booking was called off
 2588|GSHG Kuala Lumpur|Umairah Teo|Checked Out|Checked out: the stay is finished
 2589|GSHG Penang|Vincent Teo|Checked Out|Checked out: the stay is finished
 2590|GSHG Penang|Wan Ying Teo|Checked Out|Checked out: the stay is finished
@@ -629,12 +629,12 @@ reservation_id|hotel|booked_by|status|status_description
 2592|GSHG Singapore|Yasmin Teo|Checked Out|Checked out: the stay is finished
 2593|GSHG Singapore|Zul Teo|Checked Out|Checked out: the stay is finished
 2594|GSHG Bangkok|Amelia Teo|Checked Out|Checked out: the stay is finished
-2595|GSHG Kuala Lumpur|Bryan Teo|Checked Out|Checked out: the stay is finished
+2595|GSHG Kuala Lumpur|Bryan Teo|Cancelled|Cancelled: the booking was called off
 2596|GSHG Kuala Lumpur|Charmaine Teo|Checked Out|Checked out: the stay is finished
 2597|GSHG Kuala Lumpur|Dev Teo|Checked Out|Checked out: the stay is finished
-2598|GSHG Kuala Lumpur|Elaine Teo|Checked Out|Checked out: the stay is finished
+2598|GSHG Kuala Lumpur|Elaine Teo|NoShow|No-show: the guest did not arrive by the check-in deadline
 2599|GSHG Kuala Lumpur|Faizal Teo|Checked Out|Checked out: the stay is finished
-2600|GSHG Penang|Grace Teo|Checked Out|Checked out: the stay is finished
+2600|GSHG Penang|Grace Teo|Cancelled|Cancelled: the booking was called off
 2601|GSHG Penang|Aiman Chan|Checked Out|Checked out: the stay is finished
 2602|GSHG Singapore|Mei Ling Chan|Checked Out|Checked out: the stay is finished
 2603|GSHG Singapore|Ravi Chan|Checked Out|Checked out: the stay is finished
@@ -645,7 +645,7 @@ reservation_id|hotel|booked_by|status|status_description
 2608|GSHG Kuala Lumpur|Wei Jie Chan|Checked Out|Checked out: the stay is finished
 2609|GSHG Kuala Lumpur|Hannah Chan|Checked Out|Checked out: the stay is finished
 2610|GSHG Penang|Arif Chan|Checked Out|Checked out: the stay is finished
-2611|GSHG Penang|Chloe Chan|Checked Out|Checked out: the stay is finished
+2611|GSHG Penang|Chloe Chan|Cancelled|Cancelled: the booking was called off
 2612|GSHG Penang|Daniel Chan|Checked Out|Checked out: the stay is finished
 2613|GSHG Singapore|Farah Chan|Checked Out|Checked out: the stay is finished
 2614|GSHG Singapore|Ganesh Chan|Checked Out|Checked out: the stay is finished
@@ -653,7 +653,7 @@ reservation_id|hotel|booked_by|status|status_description
 2616|GSHG Bangkok|Imran Chan|Checked Out|Checked out: the stay is finished
 2617|GSHG Kuala Lumpur|Jia Hui Chan|Checked Out|Checked out: the stay is finished
 2618|GSHG Kuala Lumpur|Kelvin Chan|Checked Out|Checked out: the stay is finished
-2619|GSHG Kuala Lumpur|Lakshmi Chan|Checked Out|Checked out: the stay is finished
+2619|GSHG Kuala Lumpur|Lakshmi Chan|Cancelled|Cancelled: the booking was called off
 2620|GSHG Kuala Lumpur|Marcus Chan|Checked Out|Checked out: the stay is finished
 2621|GSHG Kuala Lumpur|Nadia Chan|Checked Out|Checked out: the stay is finished
 2622|GSHG Penang|Oliver Chan|Checked Out|Checked out: the stay is finished
@@ -661,10 +661,10 @@ reservation_id|hotel|booked_by|status|status_description
 2624|GSHG Penang|Qistina Chan|Checked Out|Checked out: the stay is finished
 2625|GSHG Singapore|Rizal Chan|Checked Out|Checked out: the stay is finished
 2626|GSHG Singapore|Sophia Chan|Checked Out|Checked out: the stay is finished
-2627|GSHG Bangkok|Thomas Chan|Checked Out|Checked out: the stay is finished
+2627|GSHG Bangkok|Thomas Chan|Cancelled|Cancelled: the booking was called off
 2628|GSHG Bangkok|Umairah Chan|Checked Out|Checked out: the stay is finished
 2629|GSHG Kuala Lumpur|Vincent Chan|Checked Out|Checked out: the stay is finished
-2630|GSHG Kuala Lumpur|Wan Ying Chan|Checked Out|Checked out: the stay is finished
+2630|GSHG Kuala Lumpur|Wan Ying Chan|NoShow|No-show: the guest did not arrive by the check-in deadline
 2631|GSHG Kuala Lumpur|Xavier Chan|Checked Out|Checked out: the stay is finished
 2632|GSHG Kuala Lumpur|Yasmin Chan|Checked Out|Checked out: the stay is finished
 2633|GSHG Kuala Lumpur|Zul Chan|Checked Out|Checked out: the stay is finished
@@ -672,7 +672,7 @@ reservation_id|hotel|booked_by|status|status_description
 2635|GSHG Penang|Bryan Chan|Checked Out|Checked out: the stay is finished
 2636|GSHG Singapore|Charmaine Chan|Checked Out|Checked out: the stay is finished
 2637|GSHG Singapore|Dev Chan|Checked Out|Checked out: the stay is finished
-2638|GSHG Singapore|Elaine Chan|Checked Out|Checked out: the stay is finished
+2638|GSHG Singapore|Elaine Chan|Cancelled|Cancelled: the booking was called off
 2639|GSHG Bangkok|Faizal Chan|Checked Out|Checked out: the stay is finished
 2640|GSHG Kuala Lumpur|Grace Chan|Checked Out|Checked out: the stay is finished
 2641|GSHG Kuala Lumpur|Aiman Low|Checked Out|Checked out: the stay is finished
@@ -680,7 +680,7 @@ reservation_id|hotel|booked_by|status|status_description
 2643|GSHG Kuala Lumpur|Ravi Low|Checked Out|Checked out: the stay is finished
 2644|GSHG Kuala Lumpur|Siti Low|Checked Out|Checked out: the stay is finished
 2645|GSHG Penang|Jason Low|Checked Out|Checked out: the stay is finished
-2646|GSHG Penang|Nur Low|Checked Out|Checked out: the stay is finished
+2646|GSHG Penang|Nur Low|Cancelled|Cancelled: the booking was called off
 2647|GSHG Singapore|Kavitha Low|Checked Out|Checked out: the stay is finished
 2648|GSHG Singapore|Wei Jie Low|Checked Out|Checked out: the stay is finished
 2649|GSHG Singapore|Hannah Low|Checked Out|Checked out: the stay is finished
@@ -688,10 +688,10 @@ reservation_id|hotel|booked_by|status|status_description
 2651|GSHG Kuala Lumpur|Chloe Low|Checked Out|Checked out: the stay is finished
 2652|GSHG Kuala Lumpur|Daniel Low|Checked Out|Checked out: the stay is finished
 2653|GSHG Kuala Lumpur|Farah Low|Checked Out|Checked out: the stay is finished
-2654|GSHG Kuala Lumpur|Ganesh Low|Checked Out|Checked out: the stay is finished
+2654|GSHG Kuala Lumpur|Ganesh Low|Cancelled|Cancelled: the booking was called off
 2655|GSHG Kuala Lumpur|Hui Wen Low|Checked Out|Checked out: the stay is finished
 2656|GSHG Penang|Imran Low|Checked Out|Checked out: the stay is finished
-2657|GSHG Penang|Jia Hui Low|Checked Out|Checked out: the stay is finished
+2657|GSHG Penang|Jia Hui Low|NoShow|No-show: the guest did not arrive by the check-in deadline
 2658|GSHG Singapore|Kelvin Low|Checked Out|Checked out: the stay is finished
 2659|GSHG Singapore|Lakshmi Low|Checked Out|Checked out: the stay is finished
 2660|GSHG Bangkok|Marcus Low|Checked Out|Checked out: the stay is finished
@@ -699,7 +699,7 @@ reservation_id|hotel|booked_by|status|status_description
 2662|GSHG Kuala Lumpur|Oliver Low|Checked Out|Checked out: the stay is finished
 2663|GSHG Kuala Lumpur|Pei Shan Low|Checked Out|Checked out: the stay is finished
 2664|GSHG Kuala Lumpur|Qistina Low|Checked Out|Checked out: the stay is finished
-2665|GSHG Kuala Lumpur|Rizal Low|Checked Out|Checked out: the stay is finished
+2665|GSHG Kuala Lumpur|Rizal Low|Cancelled|Cancelled: the booking was called off
 2666|GSHG Penang|Sophia Low|Checked Out|Checked out: the stay is finished
 2667|GSHG Penang|Thomas Low|Checked Out|Checked out: the stay is finished
 2668|GSHG Penang|Umairah Low|Checked Out|Checked out: the stay is finished
@@ -707,7 +707,7 @@ reservation_id|hotel|booked_by|status|status_description
 2670|GSHG Singapore|Wan Ying Low|Checked Out|Checked out: the stay is finished
 2671|GSHG Bangkok|Xavier Low|Checked Out|Checked out: the stay is finished
 2672|GSHG Bangkok|Yasmin Low|Checked Out|Checked out: the stay is finished
-2673|GSHG Kuala Lumpur|Zul Low|Checked Out|Checked out: the stay is finished
+2673|GSHG Kuala Lumpur|Zul Low|Cancelled|Cancelled: the booking was called off
 2674|GSHG Kuala Lumpur|Amelia Low|Checked Out|Checked out: the stay is finished
 2675|GSHG Kuala Lumpur|Bryan Low|Checked Out|Checked out: the stay is finished
 2676|GSHG Kuala Lumpur|Charmaine Low|Checked Out|Checked out: the stay is finished
@@ -718,7 +718,7 @@ reservation_id|hotel|booked_by|status|status_description
 2681|GSHG Singapore|Aiman Khoo|Checked Out|Checked out: the stay is finished
 2682|GSHG Singapore|Mei Ling Khoo|Checked Out|Checked out: the stay is finished
 2683|GSHG Bangkok|Ravi Khoo|Checked Out|Checked out: the stay is finished
-2684|GSHG Bangkok|Siti Khoo|Checked Out|Checked out: the stay is finished
+2684|GSHG Bangkok|Siti Khoo|NoShow|No-show: the guest did not arrive by the check-in deadline
 2685|GSHG Kuala Lumpur|Jason Khoo|Checked Out|Checked out: the stay is finished
 2686|GSHG Kuala Lumpur|Nur Khoo|Checked Out|Checked out: the stay is finished
 2687|GSHG Kuala Lumpur|Kavitha Khoo|Checked Out|Checked out: the stay is finished
@@ -726,7 +726,7 @@ reservation_id|hotel|booked_by|status|status_description
 2689|GSHG Kuala Lumpur|Hannah Khoo|Checked Out|Checked out: the stay is finished
 2690|GSHG Penang|Arif Khoo|Checked Out|Checked out: the stay is finished
 2691|GSHG Penang|Chloe Khoo|Checked Out|Checked out: the stay is finished
-2692|GSHG Singapore|Daniel Khoo|Checked Out|Checked out: the stay is finished
+2692|GSHG Singapore|Daniel Khoo|Cancelled|Cancelled: the booking was called off
 2693|GSHG Singapore|Farah Khoo|Checked Out|Checked out: the stay is finished
 2694|GSHG Singapore|Ganesh Khoo|Checked Out|Checked out: the stay is finished
 2695|GSHG Bangkok|Hui Wen Khoo|Checked Out|Checked out: the stay is finished
@@ -739,7 +739,7 @@ reservation_id|hotel|booked_by|status|status_description
 2702|GSHG Penang|Oliver Khoo|Checked Out|Checked out: the stay is finished
 2703|GSHG Singapore|Pei Shan Khoo|Checked Out|Checked out: the stay is finished
 2704|GSHG Singapore|Qistina Khoo|Checked Out|Checked out: the stay is finished
-2705|GSHG Singapore|Rizal Khoo|Checked Out|Checked out: the stay is finished
+2705|GSHG Singapore|Rizal Khoo|Cancelled|Cancelled: the booking was called off
 2706|GSHG Bangkok|Sophia Khoo|Checked Out|Checked out: the stay is finished
 2707|GSHG Kuala Lumpur|Thomas Khoo|Checked Out|Checked out: the stay is finished
 2708|GSHG Kuala Lumpur|Umairah Khoo|Checked Out|Checked out: the stay is finished
@@ -747,10 +747,10 @@ reservation_id|hotel|booked_by|status|status_description
 2710|GSHG Kuala Lumpur|Wan Ying Khoo|Checked Out|Checked out: the stay is finished
 2711|GSHG Kuala Lumpur|Xavier Khoo|Checked Out|Checked out: the stay is finished
 2712|GSHG Penang|Yasmin Khoo|Checked Out|Checked out: the stay is finished
-2713|GSHG Penang|Zul Khoo|Checked Out|Checked out: the stay is finished
+2713|GSHG Penang|Zul Khoo|Cancelled|Cancelled: the booking was called off
 2714|GSHG Singapore|Amelia Khoo|Checked Out|Checked out: the stay is finished
 2715|GSHG Singapore|Bryan Khoo|Checked Out|Checked out: the stay is finished
-2716|GSHG Bangkok|Charmaine Khoo|Checked Out|Checked out: the stay is finished
+2716|GSHG Bangkok|Charmaine Khoo|NoShow|No-show: the guest did not arrive by the check-in deadline
 2717|GSHG Bangkok|Dev Khoo|Checked Out|Checked out: the stay is finished
 2718|GSHG Kuala Lumpur|Elaine Khoo|Checked Out|Checked out: the stay is finished
 2719|GSHG Kuala Lumpur|Faizal Khoo|Checked Out|Checked out: the stay is finished
@@ -758,7 +758,7 @@ reservation_id|hotel|booked_by|status|status_description
 2721|GSHG Kuala Lumpur|Aiman Pillai|Checked Out|Checked out: the stay is finished
 2722|GSHG Penang|Mei Ling Pillai|Checked Out|Checked out: the stay is finished
 2723|GSHG Penang|Ravi Pillai|Checked Out|Checked out: the stay is finished
-2724|GSHG Penang|Siti Pillai|Checked Out|Checked out: the stay is finished
+2724|GSHG Penang|Siti Pillai|Cancelled|Cancelled: the booking was called off
 2725|GSHG Singapore|Jason Pillai|Checked Out|Checked out: the stay is finished
 2726|GSHG Singapore|Nur Pillai|Checked Out|Checked out: the stay is finished
 2727|GSHG Bangkok|Kavitha Pillai|Checked Out|Checked out: the stay is finished
@@ -766,7 +766,7 @@ reservation_id|hotel|booked_by|status|status_description
 2729|GSHG Kuala Lumpur|Hannah Pillai|Checked Out|Checked out: the stay is finished
 2730|GSHG Kuala Lumpur|Arif Pillai|Checked Out|Checked out: the stay is finished
 2731|GSHG Kuala Lumpur|Chloe Pillai|Checked Out|Checked out: the stay is finished
-2732|GSHG Kuala Lumpur|Daniel Pillai|Checked Out|Checked out: the stay is finished
+2732|GSHG Kuala Lumpur|Daniel Pillai|Cancelled|Cancelled: the booking was called off
 2733|GSHG Kuala Lumpur|Farah Pillai|Checked Out|Checked out: the stay is finished
 2734|GSHG Penang|Ganesh Pillai|Checked Out|Checked out: the stay is finished
 2735|GSHG Penang|Hui Wen Pillai|Checked Out|Checked out: the stay is finished
@@ -777,7 +777,7 @@ reservation_id|hotel|booked_by|status|status_description
 2740|GSHG Bangkok|Marcus Pillai|Checked Out|Checked out: the stay is finished
 2741|GSHG Kuala Lumpur|Nadia Pillai|Checked Out|Checked out: the stay is finished
 2742|GSHG Kuala Lumpur|Oliver Pillai|Checked Out|Checked out: the stay is finished
-2743|GSHG Kuala Lumpur|Pei Shan Pillai|Checked Out|Checked out: the stay is finished
+2743|GSHG Kuala Lumpur|Pei Shan Pillai|NoShow|No-show: the guest did not arrive by the check-in deadline
 2744|GSHG Kuala Lumpur|Qistina Pillai|Checked Out|Checked out: the stay is finished
 2745|GSHG Kuala Lumpur|Rizal Pillai|Checked Out|Checked out: the stay is finished
 2746|GSHG Penang|Sophia Pillai|Checked Out|Checked out: the stay is finished
@@ -785,7 +785,7 @@ reservation_id|hotel|booked_by|status|status_description
 2748|GSHG Singapore|Umairah Pillai|Checked Out|Checked out: the stay is finished
 2749|GSHG Singapore|Vincent Pillai|Checked Out|Checked out: the stay is finished
 2750|GSHG Singapore|Wan Ying Pillai|Checked Out|Checked out: the stay is finished
-2751|GSHG Bangkok|Xavier Pillai|Checked Out|Checked out: the stay is finished
+2751|GSHG Bangkok|Xavier Pillai|Cancelled|Cancelled: the booking was called off
 2752|GSHG Kuala Lumpur|Yasmin Pillai|Checked Out|Checked out: the stay is finished
 2753|GSHG Kuala Lumpur|Zul Pillai|Checked Out|Checked out: the stay is finished
 2754|GSHG Kuala Lumpur|Amelia Pillai|Checked Out|Checked out: the stay is finished
@@ -793,7 +793,7 @@ reservation_id|hotel|booked_by|status|status_description
 2756|GSHG Kuala Lumpur|Charmaine Pillai|Checked Out|Checked out: the stay is finished
 2757|GSHG Penang|Dev Pillai|Checked Out|Checked out: the stay is finished
 2758|GSHG Penang|Elaine Pillai|Checked Out|Checked out: the stay is finished
-2759|GSHG Singapore|Faizal Pillai|Checked Out|Checked out: the stay is finished
+2759|GSHG Singapore|Faizal Pillai|Cancelled|Cancelled: the booking was called off
 2760|GSHG Singapore|Grace Pillai|Checked Out|Checked out: the stay is finished
 2761|GSHG Singapore|Aiman Nair|Checked Out|Checked out: the stay is finished
 2762|GSHG Bangkok|Mei Ling Nair|Checked Out|Checked out: the stay is finished
@@ -804,7 +804,7 @@ reservation_id|hotel|booked_by|status|status_description
 2767|GSHG Kuala Lumpur|Kavitha Nair|Checked Out|Checked out: the stay is finished
 2768|GSHG Penang|Wei Jie Nair|Checked Out|Checked out: the stay is finished
 2769|GSHG Penang|Hannah Nair|Checked Out|Checked out: the stay is finished
-2770|GSHG Singapore|Arif Nair|Checked Out|Checked out: the stay is finished
+2770|GSHG Singapore|Arif Nair|Cancelled|Cancelled: the booking was called off
 2771|GSHG Singapore|Chloe Nair|Checked Out|Checked out: the stay is finished
 2772|GSHG Bangkok|Daniel Nair|Checked Out|Checked out: the stay is finished
 2773|GSHG Bangkok|Farah Nair|Checked Out|Checked out: the stay is finished
@@ -812,7 +812,7 @@ reservation_id|hotel|booked_by|status|status_description
 2775|GSHG Kuala Lumpur|Hui Wen Nair|Checked Out|Checked out: the stay is finished
 2776|GSHG Kuala Lumpur|Imran Nair|Checked Out|Checked out: the stay is finished
 2777|GSHG Kuala Lumpur|Jia Hui Nair|Checked Out|Checked out: the stay is finished
-2778|GSHG Penang|Kelvin Nair|Checked Out|Checked out: the stay is finished
+2778|GSHG Penang|Kelvin Nair|Cancelled|Cancelled: the booking was called off
 2779|GSHG Penang|Lakshmi Nair|Checked Out|Checked out: the stay is finished
 2780|GSHG Penang|Marcus Nair|Checked Out|Checked out: the stay is finished
 2781|GSHG Singapore|Nadia Nair|Checked Out|Checked out: the stay is finished
@@ -820,10 +820,10 @@ reservation_id|hotel|booked_by|status|status_description
 2783|GSHG Bangkok|Pei Shan Nair|Checked Out|Checked out: the stay is finished
 2784|GSHG Bangkok|Qistina Nair|Checked Out|Checked out: the stay is finished
 2785|GSHG Kuala Lumpur|Rizal Nair|Checked Out|Checked out: the stay is finished
-2786|GSHG Kuala Lumpur|Sophia Nair|Checked Out|Checked out: the stay is finished
+2786|GSHG Kuala Lumpur|Sophia Nair|Cancelled|Cancelled: the booking was called off
 2787|GSHG Kuala Lumpur|Thomas Nair|Checked Out|Checked out: the stay is finished
 2788|GSHG Kuala Lumpur|Umairah Nair|Checked Out|Checked out: the stay is finished
-2789|GSHG Kuala Lumpur|Vincent Nair|Checked Out|Checked out: the stay is finished
+2789|GSHG Kuala Lumpur|Vincent Nair|NoShow|No-show: the guest did not arrive by the check-in deadline
 2790|GSHG Penang|Wan Ying Nair|Checked Out|Checked out: the stay is finished
 2791|GSHG Penang|Xavier Nair|Checked Out|Checked out: the stay is finished
 2792|GSHG Penang|Yasmin Nair|Checked Out|Checked out: the stay is finished
@@ -831,12 +831,12 @@ reservation_id|hotel|booked_by|status|status_description
 2794|GSHG Singapore|Amelia Nair|Checked Out|Checked out: the stay is finished
 2795|GSHG Bangkok|Bryan Nair|Checked Out|Checked out: the stay is finished
 2796|GSHG Bangkok|Charmaine Nair|Checked Out|Checked out: the stay is finished
-2797|GSHG Kuala Lumpur|Dev Nair|Checked Out|Checked out: the stay is finished
+2797|GSHG Kuala Lumpur|Dev Nair|Cancelled|Cancelled: the booking was called off
 2798|GSHG Kuala Lumpur|Elaine Nair|Checked Out|Checked out: the stay is finished
 2799|GSHG Kuala Lumpur|Faizal Nair|Checked Out|Checked out: the stay is finished
 2800|GSHG Kuala Lumpur|Grace Nair|Checked Out|Checked out: the stay is finished
 2801|GSHG Kuala Lumpur|Aiman Smith|Checked Out|Checked out: the stay is finished
-2802|GSHG Penang|Mei Ling Smith|Checked Out|Checked out: the stay is finished
+2802|GSHG Penang|Mei Ling Smith|NoShow|No-show: the guest did not arrive by the check-in deadline
 2803|GSHG Penang|Ravi Smith|Checked Out|Checked out: the stay is finished
 2804|GSHG Singapore|Siti Smith|Checked Out|Checked out: the stay is finished
 2805|GSHG Singapore|Jason Smith|Checked Out|Checked out: the stay is finished
@@ -844,7 +844,7 @@ reservation_id|hotel|booked_by|status|status_description
 2807|GSHG Bangkok|Kavitha Smith|Checked Out|Checked out: the stay is finished
 2808|GSHG Kuala Lumpur|Wei Jie Smith|Checked Out|Checked out: the stay is finished
 2809|GSHG Kuala Lumpur|Hannah Smith|Checked Out|Checked out: the stay is finished
-2810|GSHG Kuala Lumpur|Arif Smith|Checked Out|Checked out: the stay is finished
+2810|GSHG Kuala Lumpur|Arif Smith|Cancelled|Cancelled: the booking was called off
 2811|GSHG Kuala Lumpur|Chloe Smith|Checked Out|Checked out: the stay is finished
 2812|GSHG Kuala Lumpur|Daniel Smith|Checked Out|Checked out: the stay is finished
 2813|GSHG Penang|Farah Smith|Checked Out|Checked out: the stay is finished
@@ -852,7 +852,7 @@ reservation_id|hotel|booked_by|status|status_description
 2815|GSHG Singapore|Hui Wen Smith|Checked Out|Checked out: the stay is finished
 2816|GSHG Singapore|Imran Smith|Checked Out|Checked out: the stay is finished
 2817|GSHG Singapore|Jia Hui Smith|Checked Out|Checked out: the stay is finished
-2818|GSHG Bangkok|Kelvin Smith|Checked Out|Checked out: the stay is finished
+2818|GSHG Bangkok|Kelvin Smith|Cancelled|Cancelled: the booking was called off
 2819|GSHG Kuala Lumpur|Lakshmi Smith|Checked Out|Checked out: the stay is finished
 2820|GSHG Kuala Lumpur|Marcus Smith|Checked Out|Checked out: the stay is finished
 2821|GSHG Kuala Lumpur|Nadia Smith|Checked Out|Checked out: the stay is finished
@@ -863,7 +863,7 @@ reservation_id|hotel|booked_by|status|status_description
 2826|GSHG Singapore|Sophia Smith|Checked Out|Checked out: the stay is finished
 2827|GSHG Singapore|Thomas Smith|Checked Out|Checked out: the stay is finished
 2828|GSHG Bangkok|Umairah Smith|Checked Out|Checked out: the stay is finished
-2829|GSHG Bangkok|Vincent Smith|Checked Out|Checked out: the stay is finished
+2829|GSHG Bangkok|Vincent Smith|Cancelled|Cancelled: the booking was called off
 2830|GSHG Kuala Lumpur|Wan Ying Smith|Checked Out|Checked out: the stay is finished
 2831|GSHG Kuala Lumpur|Xavier Smith|Checked Out|Checked out: the stay is finished
 2832|GSHG Kuala Lumpur|Yasmin Smith|Checked Out|Checked out: the stay is finished
@@ -871,7 +871,7 @@ reservation_id|hotel|booked_by|status|status_description
 2834|GSHG Penang|Amelia Smith|Checked Out|Checked out: the stay is finished
 2835|GSHG Penang|Bryan Smith|Checked Out|Checked out: the stay is finished
 2836|GSHG Penang|Charmaine Smith|Checked Out|Checked out: the stay is finished
-2837|GSHG Singapore|Dev Smith|Checked Out|Checked out: the stay is finished
+2837|GSHG Singapore|Dev Smith|Cancelled|Cancelled: the booking was called off
 2838|GSHG Singapore|Elaine Smith|Checked Out|Checked out: the stay is finished
 2839|GSHG Bangkok|Faizal Smith|Checked Out|Checked out: the stay is finished
 2840|GSHG Bangkok|Grace Smith|Checked Out|Checked out: the stay is finished
@@ -879,10 +879,10 @@ reservation_id|hotel|booked_by|status|status_description
 2842|GSHG Kuala Lumpur|Mei Ling Brown|Checked Out|Checked out: the stay is finished
 2843|GSHG Kuala Lumpur|Ravi Brown|Checked Out|Checked out: the stay is finished
 2844|GSHG Kuala Lumpur|Siti Brown|Checked Out|Checked out: the stay is finished
-2845|GSHG Kuala Lumpur|Jason Brown|Checked Out|Checked out: the stay is finished
+2845|GSHG Kuala Lumpur|Jason Brown|Cancelled|Cancelled: the booking was called off
 2846|GSHG Penang|Nur Brown|Checked Out|Checked out: the stay is finished
 2847|GSHG Penang|Kavitha Brown|Checked Out|Checked out: the stay is finished
-2848|GSHG Penang|Wei Jie Brown|Checked Out|Checked out: the stay is finished
+2848|GSHG Penang|Wei Jie Brown|NoShow|No-show: the guest did not arrive by the check-in deadline
 2849|GSHG Singapore|Hannah Brown|Checked Out|Checked out: the stay is finished
 2850|GSHG Singapore|Arif Brown|Checked Out|Checked out: the stay is finished
 2851|GSHG Bangkok|Chloe Brown|Checked Out|Checked out: the stay is finished
@@ -890,7 +890,7 @@ reservation_id|hotel|booked_by|status|status_description
 2853|GSHG Kuala Lumpur|Farah Brown|Checked Out|Checked out: the stay is finished
 2854|GSHG Kuala Lumpur|Ganesh Brown|Checked Out|Checked out: the stay is finished
 2855|GSHG Kuala Lumpur|Hui Wen Brown|Checked Out|Checked out: the stay is finished
-2856|GSHG Kuala Lumpur|Imran Brown|Checked Out|Checked out: the stay is finished
+2856|GSHG Kuala Lumpur|Imran Brown|Cancelled|Cancelled: the booking was called off
 2857|GSHG Kuala Lumpur|Jia Hui Brown|Checked Out|Checked out: the stay is finished
 2858|GSHG Penang|Kelvin Brown|Checked Out|Checked out: the stay is finished
 2859|GSHG Penang|Lakshmi Brown|Checked Out|Checked out: the stay is finished
@@ -898,7 +898,7 @@ reservation_id|hotel|booked_by|status|status_description
 2861|GSHG Singapore|Nadia Brown|Checked Out|Checked out: the stay is finished
 2862|GSHG Singapore|Oliver Brown|Checked Out|Checked out: the stay is finished
 2863|GSHG Bangkok|Pei Shan Brown|Checked Out|Checked out: the stay is finished
-2864|GSHG Kuala Lumpur|Qistina Brown|Checked Out|Checked out: the stay is finished
+2864|GSHG Kuala Lumpur|Qistina Brown|Cancelled|Cancelled: the booking was called off
 2865|GSHG Kuala Lumpur|Rizal Brown|Checked Out|Checked out: the stay is finished
 2866|GSHG Kuala Lumpur|Sophia Brown|Checked Out|Checked out: the stay is finished
 2867|GSHG Kuala Lumpur|Thomas Brown|Checked Out|Checked out: the stay is finished
@@ -906,10 +906,10 @@ reservation_id|hotel|booked_by|status|status_description
 2869|GSHG Penang|Vincent Brown|Checked Out|Checked out: the stay is finished
 2870|GSHG Penang|Wan Ying Brown|Checked Out|Checked out: the stay is finished
 2871|GSHG Singapore|Xavier Brown|Checked Out|Checked out: the stay is finished
-2872|GSHG Singapore|Yasmin Brown|Checked Out|Checked out: the stay is finished
+2872|GSHG Singapore|Yasmin Brown|Cancelled|Cancelled: the booking was called off
 2873|GSHG Singapore|Zul Brown|Checked Out|Checked out: the stay is finished
 2874|GSHG Bangkok|Amelia Brown|Checked Out|Checked out: the stay is finished
-2875|GSHG Kuala Lumpur|Bryan Brown|Checked Out|Checked out: the stay is finished
+2875|GSHG Kuala Lumpur|Bryan Brown|NoShow|No-show: the guest did not arrive by the check-in deadline
 2876|GSHG Kuala Lumpur|Charmaine Brown|Checked Out|Checked out: the stay is finished
 2877|GSHG Kuala Lumpur|Dev Brown|Checked Out|Checked out: the stay is finished
 2878|GSHG Kuala Lumpur|Elaine Brown|Checked Out|Checked out: the stay is finished
@@ -917,7 +917,7 @@ reservation_id|hotel|booked_by|status|status_description
 2880|GSHG Penang|Grace Brown|Checked Out|Checked out: the stay is finished
 2881|GSHG Penang|Aiman Wilson|Checked Out|Checked out: the stay is finished
 2882|GSHG Singapore|Mei Ling Wilson|Checked Out|Checked out: the stay is finished
-2883|GSHG Singapore|Ravi Wilson|Checked Out|Checked out: the stay is finished
+2883|GSHG Singapore|Ravi Wilson|Cancelled|Cancelled: the booking was called off
 2884|GSHG Bangkok|Siti Wilson|Checked Out|Checked out: the stay is finished
 2885|GSHG Bangkok|Jason Wilson|Checked Out|Checked out: the stay is finished
 2886|GSHG Kuala Lumpur|Nur Wilson|Checked Out|Checked out: the stay is finished
@@ -925,7 +925,7 @@ reservation_id|hotel|booked_by|status|status_description
 2888|GSHG Kuala Lumpur|Wei Jie Wilson|Checked Out|Checked out: the stay is finished
 2889|GSHG Kuala Lumpur|Hannah Wilson|Checked Out|Checked out: the stay is finished
 2890|GSHG Penang|Arif Wilson|Checked Out|Checked out: the stay is finished
-2891|GSHG Penang|Chloe Wilson|Checked Out|Checked out: the stay is finished
+2891|GSHG Penang|Chloe Wilson|Cancelled|Cancelled: the booking was called off
 2892|GSHG Penang|Daniel Wilson|Checked Out|Checked out: the stay is finished
 2893|GSHG Singapore|Farah Wilson|Checked Out|Checked out: the stay is finished
 2894|GSHG Singapore|Ganesh Wilson|Checked Out|Checked out: the stay is finished
@@ -938,10 +938,10 @@ reservation_id|hotel|booked_by|status|status_description
 2901|GSHG Kuala Lumpur|Nadia Wilson|Checked Out|Checked out: the stay is finished
 2902|GSHG Penang|Oliver Wilson|Checked Out|Checked out: the stay is finished
 2903|GSHG Penang|Pei Shan Wilson|Checked Out|Checked out: the stay is finished
-2904|GSHG Penang|Qistina Wilson|Checked Out|Checked out: the stay is finished
+2904|GSHG Penang|Qistina Wilson|Cancelled|Cancelled: the booking was called off
 2905|GSHG Singapore|Rizal Wilson|Checked Out|Checked out: the stay is finished
 2906|GSHG Singapore|Sophia Wilson|Checked Out|Checked out: the stay is finished
-2907|GSHG Bangkok|Thomas Wilson|Checked Out|Checked out: the stay is finished
+2907|GSHG Bangkok|Thomas Wilson|NoShow|No-show: the guest did not arrive by the check-in deadline
 2908|GSHG Bangkok|Umairah Wilson|Checked Out|Checked out: the stay is finished
 2909|GSHG Kuala Lumpur|Vincent Wilson|Checked Out|Checked out: the stay is finished
 2910|GSHG Kuala Lumpur|Wan Ying Wilson|Checked Out|Checked out: the stay is finished
@@ -949,7 +949,7 @@ reservation_id|hotel|booked_by|status|status_description
 2912|GSHG Kuala Lumpur|Yasmin Wilson|Checked Out|Checked out: the stay is finished
 2913|GSHG Kuala Lumpur|Zul Wilson|Checked Out|Checked out: the stay is finished
 2914|GSHG Penang|Amelia Wilson|Checked Out|Checked out: the stay is finished
-2915|GSHG Penang|Bryan Wilson|Checked Out|Checked out: the stay is finished
+2915|GSHG Penang|Bryan Wilson|Cancelled|Cancelled: the booking was called off
 2916|GSHG Singapore|Charmaine Wilson|Checked Out|Checked out: the stay is finished
 2917|GSHG Singapore|Dev Wilson|Checked Out|Checked out: the stay is finished
 2918|GSHG Singapore|Elaine Wilson|Checked Out|Checked out: the stay is finished
@@ -957,7 +957,7 @@ reservation_id|hotel|booked_by|status|status_description
 2920|GSHG Kuala Lumpur|Grace Wilson|Checked Out|Checked out: the stay is finished
 2921|GSHG Kuala Lumpur|Aiman Taylor|Checked Out|Checked out: the stay is finished
 2922|GSHG Kuala Lumpur|Mei Ling Taylor|Checked Out|Checked out: the stay is finished
-2923|GSHG Kuala Lumpur|Ravi Taylor|Checked Out|Checked out: the stay is finished
+2923|GSHG Kuala Lumpur|Ravi Taylor|Cancelled|Cancelled: the booking was called off
 2924|GSHG Kuala Lumpur|Siti Taylor|Checked Out|Checked out: the stay is finished
 2925|GSHG Penang|Jason Taylor|Checked Out|Checked out: the stay is finished
 2926|GSHG Penang|Nur Taylor|Checked Out|Checked out: the stay is finished
@@ -965,10 +965,10 @@ reservation_id|hotel|booked_by|status|status_description
 2928|GSHG Singapore|Wei Jie Taylor|Checked Out|Checked out: the stay is finished
 2929|GSHG Singapore|Hannah Taylor|Checked Out|Checked out: the stay is finished
 2930|GSHG Bangkok|Arif Taylor|Checked Out|Checked out: the stay is finished
-2931|GSHG Kuala Lumpur|Chloe Taylor|Checked Out|Checked out: the stay is finished
+2931|GSHG Kuala Lumpur|Chloe Taylor|Cancelled|Cancelled: the booking was called off
 2932|GSHG Kuala Lumpur|Daniel Taylor|Checked Out|Checked out: the stay is finished
 2933|GSHG Kuala Lumpur|Farah Taylor|Checked Out|Checked out: the stay is finished
-2934|GSHG Kuala Lumpur|Ganesh Taylor|Checked Out|Checked out: the stay is finished
+2934|GSHG Kuala Lumpur|Ganesh Taylor|NoShow|No-show: the guest did not arrive by the check-in deadline
 2935|GSHG Kuala Lumpur|Hui Wen Taylor|Checked Out|Checked out: the stay is finished
 2936|GSHG Penang|Imran Taylor|Checked Out|Checked out: the stay is finished
 2937|GSHG Penang|Jia Hui Taylor|Checked Out|Checked out: the stay is finished
@@ -976,7 +976,7 @@ reservation_id|hotel|booked_by|status|status_description
 2939|GSHG Singapore|Lakshmi Taylor|Checked Out|Checked out: the stay is finished
 2940|GSHG Bangkok|Marcus Taylor|Checked Out|Checked out: the stay is finished
 2941|GSHG Bangkok|Nadia Taylor|Checked Out|Checked out: the stay is finished
-2942|GSHG Kuala Lumpur|Oliver Taylor|Checked Out|Checked out: the stay is finished
+2942|GSHG Kuala Lumpur|Oliver Taylor|Cancelled|Cancelled: the booking was called off
 2943|GSHG Kuala Lumpur|Pei Shan Taylor|Checked Out|Checked out: the stay is finished
 2944|GSHG Kuala Lumpur|Qistina Taylor|Checked Out|Checked out: the stay is finished
 2945|GSHG Kuala Lumpur|Rizal Taylor|Checked Out|Checked out: the stay is finished
@@ -984,7 +984,7 @@ reservation_id|hotel|booked_by|status|status_description
 2947|GSHG Penang|Thomas Taylor|Checked Out|Checked out: the stay is finished
 2948|GSHG Penang|Umairah Taylor|Checked Out|Checked out: the stay is finished
 2949|GSHG Singapore|Vincent Taylor|Checked Out|Checked out: the stay is finished
-2950|GSHG Singapore|Wan Ying Taylor|Checked Out|Checked out: the stay is finished
+2950|GSHG Singapore|Wan Ying Taylor|Cancelled|Cancelled: the booking was called off
 2951|GSHG Bangkok|Xavier Taylor|Checked Out|Checked out: the stay is finished
 2952|GSHG Bangkok|Yasmin Taylor|Checked Out|Checked out: the stay is finished
 2953|GSHG Kuala Lumpur|Zul Taylor|Checked Out|Checked out: the stay is finished
@@ -995,7 +995,7 @@ reservation_id|hotel|booked_by|status|status_description
 2958|GSHG Penang|Elaine Taylor|Checked Out|Checked out: the stay is finished
 2959|GSHG Penang|Faizal Taylor|Checked Out|Checked out: the stay is finished
 2960|GSHG Penang|Grace Taylor|Checked Out|Checked out: the stay is finished
-2961|GSHG Singapore|Aiman Sato|Checked Out|Checked out: the stay is finished
+2961|GSHG Singapore|Aiman Sato|NoShow|No-show: the guest did not arrive by the check-in deadline
 2962|GSHG Singapore|Mei Ling Sato|Checked Out|Checked out: the stay is finished
 2963|GSHG Bangkok|Ravi Sato|Checked Out|Checked out: the stay is finished
 2964|GSHG Bangkok|Siti Sato|Checked Out|Checked out: the stay is finished
@@ -1003,7 +1003,7 @@ reservation_id|hotel|booked_by|status|status_description
 2966|GSHG Kuala Lumpur|Nur Sato|Checked Out|Checked out: the stay is finished
 2967|GSHG Kuala Lumpur|Kavitha Sato|Checked Out|Checked out: the stay is finished
 2968|GSHG Kuala Lumpur|Wei Jie Sato|Checked Out|Checked out: the stay is finished
-2969|GSHG Kuala Lumpur|Hannah Sato|Checked Out|Checked out: the stay is finished
+2969|GSHG Kuala Lumpur|Hannah Sato|Cancelled|Cancelled: the booking was called off
 2970|GSHG Penang|Arif Sato|Checked Out|Checked out: the stay is finished
 2971|GSHG Penang|Chloe Sato|Checked Out|Checked out: the stay is finished
 2972|GSHG Singapore|Daniel Sato|Checked Out|Checked out: the stay is finished
@@ -1011,7 +1011,7 @@ reservation_id|hotel|booked_by|status|status_description
 2974|GSHG Singapore|Ganesh Sato|Checked Out|Checked out: the stay is finished
 2975|GSHG Bangkok|Hui Wen Sato|Checked Out|Checked out: the stay is finished
 2976|GSHG Kuala Lumpur|Imran Sato|Checked Out|Checked out: the stay is finished
-2977|GSHG Kuala Lumpur|Jia Hui Sato|Checked Out|Checked out: the stay is finished
+2977|GSHG Kuala Lumpur|Jia Hui Sato|Cancelled|Cancelled: the booking was called off
 2978|GSHG Kuala Lumpur|Kelvin Sato|Checked Out|Checked out: the stay is finished
 2979|GSHG Kuala Lumpur|Lakshmi Sato|Checked Out|Checked out: the stay is finished
 2980|GSHG Kuala Lumpur|Marcus Sato|Checked Out|Checked out: the stay is finished
@@ -1022,7 +1022,7 @@ reservation_id|hotel|booked_by|status|status_description
 2985|GSHG Singapore|Rizal Sato|Checked Out|Checked out: the stay is finished
 2986|GSHG Bangkok|Sophia Sato|Checked Out|Checked out: the stay is finished
 2987|GSHG Kuala Lumpur|Thomas Sato|Checked Out|Checked out: the stay is finished
-2988|GSHG Kuala Lumpur|Umairah Sato|Checked Out|Checked out: the stay is finished
+2988|GSHG Kuala Lumpur|Umairah Sato|Cancelled|Cancelled: the booking was called off
 2989|GSHG Kuala Lumpur|Vincent Sato|Checked Out|Checked out: the stay is finished
 2990|GSHG Kuala Lumpur|Wan Ying Sato|Checked Out|Checked out: the stay is finished
 2991|GSHG Kuala Lumpur|Xavier Sato|Checked Out|Checked out: the stay is finished
@@ -1030,12 +1030,12 @@ reservation_id|hotel|booked_by|status|status_description
 2993|GSHG Penang|Zul Sato|Checked Out|Checked out: the stay is finished
 2994|GSHG Singapore|Amelia Sato|Checked Out|Checked out: the stay is finished
 2995|GSHG Singapore|Bryan Sato|Checked Out|Checked out: the stay is finished
-2996|GSHG Bangkok|Charmaine Sato|Checked Out|Checked out: the stay is finished
+2996|GSHG Bangkok|Charmaine Sato|Cancelled|Cancelled: the booking was called off
 2997|GSHG Bangkok|Dev Sato|Checked Out|Checked out: the stay is finished
 2998|GSHG Kuala Lumpur|Elaine Sato|Checked Out|Checked out: the stay is finished
 2999|GSHG Kuala Lumpur|Faizal Sato|Checked Out|Checked out: the stay is finished
 3000|GSHG Kuala Lumpur|Grace Sato|Checked Out|Checked out: the stay is finished
-3001|GSHG Kuala Lumpur|Aiman Suzuki|Checked Out|Checked out: the stay is finished
+3001|GSHG Kuala Lumpur|Aiman Suzuki|Cancelled|Cancelled: the booking was called off
 3002|GSHG Penang|Mei Ling Suzuki|Checked Out|Checked out: the stay is finished
 3003|GSHG Penang|Ravi Suzuki|Checked Out|Checked out: the stay is finished
 3004|GSHG Penang|Siti Suzuki|Checked Out|Checked out: the stay is finished
@@ -1043,7 +1043,7 @@ reservation_id|hotel|booked_by|status|status_description
 3006|GSHG Singapore|Nur Suzuki|Checked Out|Checked out: the stay is finished
 3007|GSHG Bangkok|Kavitha Suzuki|Checked Out|Checked out: the stay is finished
 3008|GSHG Bangkok|Wei Jie Suzuki|Checked Out|Checked out: the stay is finished
-3009|GSHG Kuala Lumpur|Hannah Suzuki|Checked Out|Checked out: the stay is finished
+3009|GSHG Kuala Lumpur|Hannah Suzuki|Cancelled|Cancelled: the booking was called off
 3010|GSHG Kuala Lumpur|Arif Suzuki|Checked Out|Checked out: the stay is finished
 3011|GSHG Kuala Lumpur|Chloe Suzuki|Checked Out|Checked out: the stay is finished
 3012|GSHG Kuala Lumpur|Daniel Suzuki|Checked Out|Checked out: the stay is finished
@@ -1054,7 +1054,7 @@ reservation_id|hotel|booked_by|status|status_description
 3017|GSHG Singapore|Jia Hui Suzuki|Checked Out|Checked out: the stay is finished
 3018|GSHG Singapore|Kelvin Suzuki|Checked Out|Checked out: the stay is finished
 3019|GSHG Bangkok|Lakshmi Suzuki|Checked Out|Checked out: the stay is finished
-3020|GSHG Bangkok|Marcus Suzuki|Checked Out|Checked out: the stay is finished
+3020|GSHG Bangkok|Marcus Suzuki|NoShow|No-show: the guest did not arrive by the check-in deadline
 3021|GSHG Kuala Lumpur|Nadia Suzuki|Checked Out|Checked out: the stay is finished
 3022|GSHG Kuala Lumpur|Oliver Suzuki|Checked Out|Checked out: the stay is finished
 3023|GSHG Kuala Lumpur|Pei Shan Suzuki|Checked Out|Checked out: the stay is finished
@@ -1062,7 +1062,7 @@ reservation_id|hotel|booked_by|status|status_description
 3025|GSHG Kuala Lumpur|Rizal Suzuki|Checked Out|Checked out: the stay is finished
 3026|GSHG Penang|Sophia Suzuki|Checked Out|Checked out: the stay is finished
 3027|GSHG Penang|Thomas Suzuki|Checked Out|Checked out: the stay is finished
-3028|GSHG Singapore|Umairah Suzuki|Checked Out|Checked out: the stay is finished
+3028|GSHG Singapore|Umairah Suzuki|Cancelled|Cancelled: the booking was called off
 3029|GSHG Singapore|Vincent Suzuki|Checked Out|Checked out: the stay is finished
 3030|GSHG Singapore|Wan Ying Suzuki|Checked Out|Checked out: the stay is finished
 3031|GSHG Bangkok|Xavier Suzuki|Checked Out|Checked out: the stay is finished
@@ -1070,7 +1070,7 @@ reservation_id|hotel|booked_by|status|status_description
 3033|GSHG Kuala Lumpur|Zul Suzuki|Checked Out|Checked out: the stay is finished
 3034|GSHG Kuala Lumpur|Amelia Suzuki|Checked Out|Checked out: the stay is finished
 3035|GSHG Kuala Lumpur|Bryan Suzuki|Checked Out|Checked out: the stay is finished
-3036|GSHG Kuala Lumpur|Charmaine Suzuki|Checked Out|Checked out: the stay is finished
+3036|GSHG Kuala Lumpur|Charmaine Suzuki|Cancelled|Cancelled: the booking was called off
 3037|GSHG Penang|Dev Suzuki|Checked Out|Checked out: the stay is finished
 3038|GSHG Penang|Elaine Suzuki|Checked Out|Checked out: the stay is finished
 3039|GSHG Singapore|Faizal Suzuki|Checked Out|Checked out: the stay is finished
@@ -1081,7 +1081,7 @@ reservation_id|hotel|booked_by|status|status_description
 3044|GSHG Kuala Lumpur|Siti Kim|Checked Out|Checked out: the stay is finished
 3045|GSHG Kuala Lumpur|Jason Kim|Checked Out|Checked out: the stay is finished
 3046|GSHG Kuala Lumpur|Nur Kim|Checked Out|Checked out: the stay is finished
-3047|GSHG Kuala Lumpur|Kavitha Kim|Checked Out|Checked out: the stay is finished
+3047|GSHG Kuala Lumpur|Kavitha Kim|Cancelled|Cancelled: the booking was called off
 3048|GSHG Penang|Wei Jie Kim|Checked Out|Checked out: the stay is finished
 3049|GSHG Penang|Hannah Kim|Checked Out|Checked out: the stay is finished
 3050|GSHG Singapore|Arif Kim|Checked Out|Checked out: the stay is finished
@@ -1089,7 +1089,7 @@ reservation_id|hotel|booked_by|status|status_description
 3052|GSHG Bangkok|Daniel Kim|Checked Out|Checked out: the stay is finished
 3053|GSHG Bangkok|Farah Kim|Checked Out|Checked out: the stay is finished
 3054|GSHG Kuala Lumpur|Ganesh Kim|Checked Out|Checked out: the stay is finished
-3055|GSHG Kuala Lumpur|Hui Wen Kim|Checked Out|Checked out: the stay is finished
+3055|GSHG Kuala Lumpur|Hui Wen Kim|Cancelled|Cancelled: the booking was called off
 3056|GSHG Kuala Lumpur|Imran Kim|Checked Out|Checked out: the stay is finished
 3057|GSHG Kuala Lumpur|Jia Hui Kim|Checked Out|Checked out: the stay is finished
 3058|GSHG Penang|Kelvin Kim|Checked Out|Checked out: the stay is finished
@@ -1097,10 +1097,10 @@ reservation_id|hotel|booked_by|status|status_description
 3060|GSHG Penang|Marcus Kim|Checked Out|Checked out: the stay is finished
 3061|GSHG Singapore|Nadia Kim|Checked Out|Checked out: the stay is finished
 3062|GSHG Singapore|Oliver Kim|Checked Out|Checked out: the stay is finished
-3063|GSHG Bangkok|Pei Shan Kim|Checked Out|Checked out: the stay is finished
+3063|GSHG Bangkok|Pei Shan Kim|Cancelled|Cancelled: the booking was called off
 3064|GSHG Bangkok|Qistina Kim|Checked Out|Checked out: the stay is finished
 3065|GSHG Kuala Lumpur|Rizal Kim|Checked Out|Checked out: the stay is finished
-3066|GSHG Kuala Lumpur|Sophia Kim|Checked Out|Checked out: the stay is finished
+3066|GSHG Kuala Lumpur|Sophia Kim|NoShow|No-show: the guest did not arrive by the check-in deadline
 3067|GSHG Kuala Lumpur|Thomas Kim|Checked Out|Checked out: the stay is finished
 3068|GSHG Kuala Lumpur|Umairah Kim|Checked Out|Checked out: the stay is finished
 3069|GSHG Kuala Lumpur|Vincent Kim|Checked Out|Checked out: the stay is finished
@@ -1108,7 +1108,7 @@ reservation_id|hotel|booked_by|status|status_description
 3071|GSHG Penang|Xavier Kim|Checked Out|Checked out: the stay is finished
 3072|GSHG Penang|Yasmin Kim|Checked Out|Checked out: the stay is finished
 3073|GSHG Singapore|Zul Kim|Checked Out|Checked out: the stay is finished
-3074|GSHG Singapore|Amelia Kim|Checked Out|Checked out: the stay is finished
+3074|GSHG Singapore|Amelia Kim|Cancelled|Cancelled: the booking was called off
 3075|GSHG Bangkok|Bryan Kim|Checked Out|Checked out: the stay is finished
 3076|GSHG Bangkok|Charmaine Kim|Checked Out|Checked out: the stay is finished
 3077|GSHG Kuala Lumpur|Dev Kim|Checked Out|Checked out: the stay is finished
@@ -1116,7 +1116,7 @@ reservation_id|hotel|booked_by|status|status_description
 3079|GSHG Kuala Lumpur|Faizal Kim|Checked Out|Checked out: the stay is finished
 3080|GSHG Kuala Lumpur|Grace Kim|Checked Out|Checked out: the stay is finished
 3081|GSHG Kuala Lumpur|Aiman Park|Checked Out|Checked out: the stay is finished
-3082|GSHG Penang|Mei Ling Park|Checked Out|Checked out: the stay is finished
+3082|GSHG Penang|Mei Ling Park|Cancelled|Cancelled: the booking was called off
 3083|GSHG Penang|Ravi Park|Checked Out|Checked out: the stay is finished
 3084|GSHG Singapore|Siti Park|Checked Out|Checked out: the stay is finished
 3085|GSHG Singapore|Jason Park|Checked Out|Checked out: the stay is finished
@@ -1124,10 +1124,10 @@ reservation_id|hotel|booked_by|status|status_description
 3087|GSHG Bangkok|Kavitha Park|Checked Out|Checked out: the stay is finished
 3088|GSHG Kuala Lumpur|Wei Jie Park|Checked Out|Checked out: the stay is finished
 3089|GSHG Kuala Lumpur|Hannah Park|Checked Out|Checked out: the stay is finished
-3090|GSHG Kuala Lumpur|Arif Park|Checked Out|Checked out: the stay is finished
+3090|GSHG Kuala Lumpur|Arif Park|Cancelled|Cancelled: the booking was called off
 3091|GSHG Kuala Lumpur|Chloe Park|Checked Out|Checked out: the stay is finished
 3092|GSHG Kuala Lumpur|Daniel Park|Checked Out|Checked out: the stay is finished
-3093|GSHG Penang|Farah Park|Checked Out|Checked out: the stay is finished
+3093|GSHG Penang|Farah Park|NoShow|No-show: the guest did not arrive by the check-in deadline
 3094|GSHG Penang|Ganesh Park|Checked Out|Checked out: the stay is finished
 3095|GSHG Singapore|Hui Wen Park|Checked Out|Checked out: the stay is finished
 3096|GSHG Singapore|Imran Park|Checked Out|Checked out: the stay is finished
@@ -1140,7 +1140,7 @@ reservation_id|hotel|booked_by|status|status_description
 3103|GSHG Kuala Lumpur|Pei Shan Park|Checked Out|Checked out: the stay is finished
 3104|GSHG Penang|Qistina Park|Checked Out|Checked out: the stay is finished
 3105|GSHG Penang|Rizal Park|Checked Out|Checked out: the stay is finished
-3106|GSHG Singapore|Sophia Park|Checked Out|Checked out: the stay is finished
+3106|GSHG Singapore|Sophia Park|Cancelled|Cancelled: the booking was called off
 3107|GSHG Singapore|Thomas Park|Checked Out|Checked out: the stay is finished
 3108|GSHG Bangkok|Umairah Park|Checked Out|Checked out: the stay is finished
 3109|GSHG Bangkok|Vincent Park|Checked Out|Checked out: the stay is finished
@@ -1148,7 +1148,7 @@ reservation_id|hotel|booked_by|status|status_description
 3111|GSHG Kuala Lumpur|Xavier Park|Checked Out|Checked out: the stay is finished
 3112|GSHG Kuala Lumpur|Yasmin Park|Checked Out|Checked out: the stay is finished
 3113|GSHG Kuala Lumpur|Zul Park|Checked Out|Checked out: the stay is finished
-3114|GSHG Penang|Amelia Park|Checked Out|Checked out: the stay is finished
+3114|GSHG Penang|Amelia Park|Cancelled|Cancelled: the booking was called off
 3115|GSHG Penang|Bryan Park|Checked Out|Checked out: the stay is finished
 3116|GSHG Penang|Charmaine Park|Checked Out|Checked out: the stay is finished
 3117|GSHG Singapore|Dev Park|Checked Out|Checked out: the stay is finished
@@ -1156,10 +1156,10 @@ reservation_id|hotel|booked_by|status|status_description
 3119|GSHG Bangkok|Faizal Park|Checked Out|Checked out: the stay is finished
 3120|GSHG Bangkok|Grace Park|Checked Out|Checked out: the stay is finished
 3121|GSHG Kuala Lumpur|Aiman Nguyen|Checked Out|Checked out: the stay is finished
-3122|GSHG Kuala Lumpur|Mei Ling Nguyen|Checked Out|Checked out: the stay is finished
+3122|GSHG Kuala Lumpur|Mei Ling Nguyen|Cancelled|Cancelled: the booking was called off
 3123|GSHG Kuala Lumpur|Ravi Nguyen|Checked Out|Checked out: the stay is finished
 3124|GSHG Kuala Lumpur|Siti Nguyen|Checked Out|Checked out: the stay is finished
-3125|GSHG Kuala Lumpur|Jason Nguyen|Checked Out|Checked out: the stay is finished
+3125|GSHG Kuala Lumpur|Jason Nguyen|NoShow|No-show: the guest did not arrive by the check-in deadline
 3126|GSHG Penang|Nur Nguyen|Checked Out|Checked out: the stay is finished
 3127|GSHG Penang|Kavitha Nguyen|Checked Out|Checked out: the stay is finished
 3128|GSHG Penang|Wei Jie Nguyen|Checked Out|Checked out: the stay is finished
@@ -1167,7 +1167,7 @@ reservation_id|hotel|booked_by|status|status_description
 3130|GSHG Singapore|Arif Nguyen|Checked Out|Checked out: the stay is finished
 3131|GSHG Bangkok|Chloe Nguyen|Checked Out|Checked out: the stay is finished
 3132|GSHG Bangkok|Daniel Nguyen|Checked Out|Checked out: the stay is finished
-3133|GSHG Kuala Lumpur|Farah Nguyen|Checked Out|Checked out: the stay is finished
+3133|GSHG Kuala Lumpur|Farah Nguyen|Cancelled|Cancelled: the booking was called off
 3134|GSHG Kuala Lumpur|Ganesh Nguyen|Checked Out|Checked out: the stay is finished
 3135|GSHG Kuala Lumpur|Hui Wen Nguyen|Checked Out|Checked out: the stay is finished
 3136|GSHG Kuala Lumpur|Imran Nguyen|Checked Out|Checked out: the stay is finished
@@ -1175,7 +1175,7 @@ reservation_id|hotel|booked_by|status|status_description
 3138|GSHG Penang|Kelvin Nguyen|Checked Out|Checked out: the stay is finished
 3139|GSHG Penang|Lakshmi Nguyen|Checked Out|Checked out: the stay is finished
 3140|GSHG Singapore|Marcus Nguyen|Checked Out|Checked out: the stay is finished
-3141|GSHG Singapore|Nadia Nguyen|Checked Out|Checked out: the stay is finished
+3141|GSHG Singapore|Nadia Nguyen|Cancelled|Cancelled: the booking was called off
 3142|GSHG Singapore|Oliver Nguyen|Checked Out|Checked out: the stay is finished
 3143|GSHG Bangkok|Pei Shan Nguyen|Checked Out|Checked out: the stay is finished
 3144|GSHG Kuala Lumpur|Qistina Nguyen|Checked Out|Checked out: the stay is finished
@@ -1183,10 +1183,10 @@ reservation_id|hotel|booked_by|status|status_description
 3146|GSHG Kuala Lumpur|Sophia Nguyen|Checked Out|Checked out: the stay is finished
 3147|GSHG Kuala Lumpur|Thomas Nguyen|Checked Out|Checked out: the stay is finished
 3148|GSHG Kuala Lumpur|Umairah Nguyen|Checked Out|Checked out: the stay is finished
-3149|GSHG Penang|Vincent Nguyen|Checked Out|Checked out: the stay is finished
+3149|GSHG Penang|Vincent Nguyen|Cancelled|Cancelled: the booking was called off
 3150|GSHG Penang|Wan Ying Nguyen|Checked Out|Checked out: the stay is finished
 3151|GSHG Singapore|Xavier Nguyen|Checked Out|Checked out: the stay is finished
-3152|GSHG Singapore|Yasmin Nguyen|Checked Out|Checked out: the stay is finished
+3152|GSHG Singapore|Yasmin Nguyen|NoShow|No-show: the guest did not arrive by the check-in deadline
 3153|GSHG Singapore|Zul Nguyen|Checked Out|Checked out: the stay is finished
 3154|GSHG Bangkok|Amelia Nguyen|Checked Out|Checked out: the stay is finished
 3155|GSHG Kuala Lumpur|Bryan Nguyen|Checked Out|Checked out: the stay is finished
@@ -1194,7 +1194,7 @@ reservation_id|hotel|booked_by|status|status_description
 3157|GSHG Kuala Lumpur|Dev Nguyen|Checked Out|Checked out: the stay is finished
 3158|GSHG Kuala Lumpur|Elaine Nguyen|Checked Out|Checked out: the stay is finished
 3159|GSHG Kuala Lumpur|Faizal Nguyen|Checked Out|Checked out: the stay is finished
-3160|GSHG Penang|Grace Nguyen|Checked Out|Checked out: the stay is finished
+3160|GSHG Penang|Grace Nguyen|Cancelled|Cancelled: the booking was called off
 3161|GSHG Penang|Aiman Tran|Checked Out|Checked out: the stay is finished
 3162|GSHG Singapore|Mei Ling Tran|Checked Out|Checked out: the stay is finished
 3163|GSHG Singapore|Ravi Tran|Checked Out|Checked out: the stay is finished
@@ -1202,7 +1202,7 @@ reservation_id|hotel|booked_by|status|status_description
 3165|GSHG Bangkok|Jason Tran|Checked Out|Checked out: the stay is finished
 3166|GSHG Kuala Lumpur|Nur Tran|Checked Out|Checked out: the stay is finished
 3167|GSHG Kuala Lumpur|Kavitha Tran|Checked Out|Checked out: the stay is finished
-3168|GSHG Kuala Lumpur|Wei Jie Tran|Checked Out|Checked out: the stay is finished
+3168|GSHG Kuala Lumpur|Wei Jie Tran|Cancelled|Cancelled: the booking was called off
 3169|GSHG Kuala Lumpur|Hannah Tran|Checked Out|Checked out: the stay is finished
 3170|GSHG Penang|Arif Tran|Checked Out|Checked out: the stay is finished
 3171|GSHG Penang|Chloe Tran|Checked Out|Checked out: the stay is finished
@@ -1213,7 +1213,7 @@ reservation_id|hotel|booked_by|status|status_description
 3176|GSHG Bangkok|Imran Tran|Checked Out|Checked out: the stay is finished
 3177|GSHG Kuala Lumpur|Jia Hui Tran|Checked Out|Checked out: the stay is finished
 3178|GSHG Kuala Lumpur|Kelvin Tran|Checked Out|Checked out: the stay is finished
-3179|GSHG Kuala Lumpur|Lakshmi Tran|Checked Out|Checked out: the stay is finished
+3179|GSHG Kuala Lumpur|Lakshmi Tran|NoShow|No-show: the guest did not arrive by the check-in deadline
 3180|GSHG Kuala Lumpur|Marcus Tran|Checked Out|Checked out: the stay is finished
 3181|GSHG Kuala Lumpur|Nadia Tran|Checked Out|Checked out: the stay is finished
 3182|GSHG Penang|Oliver Tran|Checked Out|Checked out: the stay is finished
@@ -1221,7 +1221,7 @@ reservation_id|hotel|booked_by|status|status_description
 3184|GSHG Penang|Qistina Tran|Checked Out|Checked out: the stay is finished
 3185|GSHG Singapore|Rizal Tran|Checked Out|Checked out: the stay is finished
 3186|GSHG Singapore|Sophia Tran|Checked Out|Checked out: the stay is finished
-3187|GSHG Bangkok|Thomas Tran|Checked Out|Checked out: the stay is finished
+3187|GSHG Bangkok|Thomas Tran|Cancelled|Cancelled: the booking was called off
 3188|GSHG Bangkok|Umairah Tran|Checked Out|Checked out: the stay is finished
 3189|GSHG Kuala Lumpur|Vincent Tran|Checked Out|Checked out: the stay is finished
 3190|GSHG Kuala Lumpur|Wan Ying Tran|Checked Out|Checked out: the stay is finished
@@ -1229,12 +1229,12 @@ reservation_id|hotel|booked_by|status|status_description
 3192|GSHG Kuala Lumpur|Yasmin Tran|Checked Out|Checked out: the stay is finished
 3193|GSHG Kuala Lumpur|Zul Tran|Checked Out|Checked out: the stay is finished
 3194|GSHG Penang|Amelia Tran|Checked Out|Checked out: the stay is finished
-3195|GSHG Penang|Bryan Tran|Checked Out|Checked out: the stay is finished
+3195|GSHG Penang|Bryan Tran|Cancelled|Cancelled: the booking was called off
 3196|GSHG Singapore|Charmaine Tran|Checked Out|Checked out: the stay is finished
 3197|GSHG Singapore|Dev Tran|Checked Out|Checked out: the stay is finished
 3198|GSHG Singapore|Elaine Tran|Checked Out|Checked out: the stay is finished
 3199|GSHG Bangkok|Faizal Tran|Checked Out|Checked out: the stay is finished
-3200|GSHG Kuala Lumpur|Grace Tran|Checked Out|Checked out: the stay is finished
+3200|GSHG Kuala Lumpur|Grace Tran|Cancelled|Cancelled: the booking was called off
 3201|GSHG Kuala Lumpur|Aiman Somsak|Checked Out|Checked out: the stay is finished
 3202|GSHG Kuala Lumpur|Mei Ling Somsak|Checked Out|Checked out: the stay is finished
 3203|GSHG Kuala Lumpur|Ravi Somsak|Checked Out|Checked out: the stay is finished
@@ -1242,10 +1242,10 @@ reservation_id|hotel|booked_by|status|status_description
 3205|GSHG Penang|Jason Somsak|Checked Out|Checked out: the stay is finished
 3206|GSHG Penang|Nur Somsak|Checked Out|Checked out: the stay is finished
 3207|GSHG Singapore|Kavitha Somsak|Checked Out|Checked out: the stay is finished
-3208|GSHG Singapore|Wei Jie Somsak|Checked Out|Checked out: the stay is finished
+3208|GSHG Singapore|Wei Jie Somsak|Cancelled|Cancelled: the booking was called off
 3209|GSHG Singapore|Hannah Somsak|Checked Out|Checked out: the stay is finished
 3210|GSHG Bangkok|Arif Somsak|Checked Out|Checked out: the stay is finished
-3211|GSHG Kuala Lumpur|Chloe Somsak|Checked Out|Checked out: the stay is finished
+3211|GSHG Kuala Lumpur|Chloe Somsak|NoShow|No-show: the guest did not arrive by the check-in deadline
 3212|GSHG Kuala Lumpur|Daniel Somsak|Checked Out|Checked out: the stay is finished
 3213|GSHG Kuala Lumpur|Farah Somsak|Checked Out|Checked out: the stay is finished
 3214|GSHG Kuala Lumpur|Ganesh Somsak|Checked Out|Checked out: the stay is finished
@@ -1253,7 +1253,7 @@ reservation_id|hotel|booked_by|status|status_description
 3216|GSHG Penang|Imran Somsak|Checked Out|Checked out: the stay is finished
 3217|GSHG Penang|Jia Hui Somsak|Checked Out|Checked out: the stay is finished
 3218|GSHG Singapore|Kelvin Somsak|Checked Out|Checked out: the stay is finished
-3219|GSHG Singapore|Lakshmi Somsak|Checked Out|Checked out: the stay is finished
+3219|GSHG Singapore|Lakshmi Somsak|Cancelled|Cancelled: the booking was called off
 3220|GSHG Bangkok|Marcus Somsak|Checked Out|Checked out: the stay is finished
 3221|GSHG Bangkok|Nadia Somsak|Checked Out|Checked out: the stay is finished
 3222|GSHG Kuala Lumpur|Oliver Somsak|Checked Out|Checked out: the stay is finished
@@ -1261,7 +1261,7 @@ reservation_id|hotel|booked_by|status|status_description
 3224|GSHG Kuala Lumpur|Qistina Somsak|Checked Out|Checked out: the stay is finished
 3225|GSHG Kuala Lumpur|Rizal Somsak|Checked Out|Checked out: the stay is finished
 3226|GSHG Penang|Sophia Somsak|Checked Out|Checked out: the stay is finished
-3227|GSHG Penang|Thomas Somsak|Checked Out|Checked out: the stay is finished
+3227|GSHG Penang|Thomas Somsak|Cancelled|Cancelled: the booking was called off
 3228|GSHG Penang|Umairah Somsak|Checked Out|Checked out: the stay is finished
 3229|GSHG Singapore|Vincent Somsak|Checked Out|Checked out: the stay is finished
 3230|GSHG Singapore|Wan Ying Somsak|Checked Out|Checked out: the stay is finished
@@ -1272,7 +1272,7 @@ reservation_id|hotel|booked_by|status|status_description
 3235|GSHG Kuala Lumpur|Bryan Somsak|Checked Out|Checked out: the stay is finished
 3236|GSHG Kuala Lumpur|Charmaine Somsak|Checked Out|Checked out: the stay is finished
 3237|GSHG Kuala Lumpur|Dev Somsak|Checked Out|Checked out: the stay is finished
-3238|GSHG Penang|Elaine Somsak|Checked Out|Checked out: the stay is finished
+3238|GSHG Penang|Elaine Somsak|NoShow|No-show: the guest did not arrive by the check-in deadline
 3239|GSHG Penang|Faizal Somsak|Checked Out|Checked out: the stay is finished
 3240|GSHG Penang|Grace Somsak|Checked Out|Checked out: the stay is finished
 3241|GSHG Singapore|Aiman Chaiyaporn|Checked Out|Checked out: the stay is finished
@@ -1280,7 +1280,7 @@ reservation_id|hotel|booked_by|status|status_description
 3243|GSHG Bangkok|Ravi Chaiyaporn|Checked Out|Checked out: the stay is finished
 3244|GSHG Bangkok|Siti Chaiyaporn|Checked Out|Checked out: the stay is finished
 3245|GSHG Kuala Lumpur|Jason Chaiyaporn|Checked Out|Checked out: the stay is finished
-3246|GSHG Kuala Lumpur|Nur Chaiyaporn|Checked Out|Checked out: the stay is finished
+3246|GSHG Kuala Lumpur|Nur Chaiyaporn|Cancelled|Cancelled: the booking was called off
 3247|GSHG Kuala Lumpur|Kavitha Chaiyaporn|Checked Out|Checked out: the stay is finished
 3248|GSHG Kuala Lumpur|Wei Jie Chaiyaporn|Checked Out|Checked out: the stay is finished
 3249|GSHG Kuala Lumpur|Hannah Chaiyaporn|Checked Out|Checked out: the stay is finished
@@ -1288,7 +1288,7 @@ reservation_id|hotel|booked_by|status|status_description
 3251|GSHG Penang|Chloe Chaiyaporn|Checked Out|Checked out: the stay is finished
 3252|GSHG Singapore|Daniel Chaiyaporn|Checked Out|Checked out: the stay is finished
 3253|GSHG Singapore|Farah Chaiyaporn|Checked Out|Checked out: the stay is finished
-3254|GSHG Singapore|Ganesh Chaiyaporn|Checked Out|Checked out: the stay is finished
+3254|GSHG Singapore|Ganesh Chaiyaporn|Cancelled|Cancelled: the booking was called off
 3255|GSHG Bangkok|Hui Wen Chaiyaporn|Checked Out|Checked out: the stay is finished
 3256|GSHG Kuala Lumpur|Imran Chaiyaporn|Checked Out|Checked out: the stay is finished
 3257|GSHG Kuala Lumpur|Jia Hui Chaiyaporn|Checked Out|Checked out: the stay is finished
@@ -1299,7 +1299,7 @@ reservation_id|hotel|booked_by|status|status_description
 3262|GSHG Penang|Oliver Chaiyaporn|Checked Out|Checked out: the stay is finished
 3263|GSHG Singapore|Pei Shan Chaiyaporn|Checked Out|Checked out: the stay is finished
 3264|GSHG Singapore|Qistina Chaiyaporn|Checked Out|Checked out: the stay is finished
-3265|GSHG Singapore|Rizal Chaiyaporn|Checked Out|Checked out: the stay is finished
+3265|GSHG Singapore|Rizal Chaiyaporn|Cancelled|Cancelled: the booking was called off
 3266|GSHG Bangkok|Sophia Chaiyaporn|Checked Out|Checked out: the stay is finished
 3267|GSHG Kuala Lumpur|Thomas Chaiyaporn|Checked Out|Checked out: the stay is finished
 3268|GSHG Kuala Lumpur|Umairah Chaiyaporn|Checked Out|Checked out: the stay is finished
@@ -1307,7 +1307,7 @@ reservation_id|hotel|booked_by|status|status_description
 3270|GSHG Kuala Lumpur|Wan Ying Chaiyaporn|Checked Out|Checked out: the stay is finished
 3271|GSHG Kuala Lumpur|Xavier Chaiyaporn|Checked Out|Checked out: the stay is finished
 3272|GSHG Penang|Yasmin Chaiyaporn|Checked Out|Checked out: the stay is finished
-3273|GSHG Penang|Zul Chaiyaporn|Checked Out|Checked out: the stay is finished
+3273|GSHG Penang|Zul Chaiyaporn|Cancelled|Cancelled: the booking was called off
 3274|GSHG Singapore|Amelia Chaiyaporn|Checked Out|Checked out: the stay is finished
 3275|GSHG Singapore|Bryan Chaiyaporn|Checked Out|Checked out: the stay is finished
 3276|GSHG Bangkok|Charmaine Chaiyaporn|Checked Out|Checked out: the stay is finished
@@ -1315,10 +1315,10 @@ reservation_id|hotel|booked_by|status|status_description
 3278|GSHG Kuala Lumpur|Elaine Chaiyaporn|Checked Out|Checked out: the stay is finished
 3279|GSHG Kuala Lumpur|Faizal Chaiyaporn|Checked Out|Checked out: the stay is finished
 3280|GSHG Kuala Lumpur|Grace Chaiyaporn|Checked Out|Checked out: the stay is finished
-3281|GSHG Kuala Lumpur|Aiman Santos|Checked Out|Checked out: the stay is finished
+3281|GSHG Kuala Lumpur|Aiman Santos|Cancelled|Cancelled: the booking was called off
 3282|GSHG Penang|Mei Ling Santos|Checked Out|Checked out: the stay is finished
 3283|GSHG Penang|Ravi Santos|Checked Out|Checked out: the stay is finished
-3284|GSHG Penang|Siti Santos|Checked Out|Checked out: the stay is finished
+3284|GSHG Penang|Siti Santos|NoShow|No-show: the guest did not arrive by the check-in deadline
 3285|GSHG Singapore|Jason Santos|Checked Out|Checked out: the stay is finished
 3286|GSHG Singapore|Nur Santos|Checked Out|Checked out: the stay is finished
 3287|GSHG Bangkok|Kavitha Santos|Checked Out|Checked out: the stay is finished
@@ -1326,7 +1326,7 @@ reservation_id|hotel|booked_by|status|status_description
 3289|GSHG Kuala Lumpur|Hannah Santos|Checked Out|Checked out: the stay is finished
 3290|GSHG Kuala Lumpur|Arif Santos|Checked Out|Checked out: the stay is finished
 3291|GSHG Kuala Lumpur|Chloe Santos|Checked Out|Checked out: the stay is finished
-3292|GSHG Kuala Lumpur|Daniel Santos|Checked Out|Checked out: the stay is finished
+3292|GSHG Kuala Lumpur|Daniel Santos|Cancelled|Cancelled: the booking was called off
 3293|GSHG Kuala Lumpur|Farah Santos|Checked Out|Checked out: the stay is finished
 3294|GSHG Penang|Ganesh Santos|Checked Out|Checked out: the stay is finished
 3295|GSHG Penang|Hui Wen Santos|Checked Out|Checked out: the stay is finished
@@ -1339,7 +1339,7 @@ reservation_id|hotel|booked_by|status|status_description
 3302|GSHG Kuala Lumpur|Oliver Santos|Checked Out|Checked out: the stay is finished
 3303|GSHG Kuala Lumpur|Pei Shan Santos|Checked Out|Checked out: the stay is finished
 3304|GSHG Kuala Lumpur|Qistina Santos|Checked Out|Checked out: the stay is finished
-3305|GSHG Kuala Lumpur|Rizal Santos|Checked Out|Checked out: the stay is finished
+3305|GSHG Kuala Lumpur|Rizal Santos|Cancelled|Cancelled: the booking was called off
 3306|GSHG Penang|Sophia Santos|Checked Out|Checked out: the stay is finished
 3307|GSHG Penang|Thomas Santos|Checked Out|Checked out: the stay is finished
 3308|GSHG Singapore|Umairah Santos|Checked Out|Checked out: the stay is finished
@@ -1347,7 +1347,7 @@ reservation_id|hotel|booked_by|status|status_description
 3310|GSHG Singapore|Wan Ying Santos|Checked Out|Checked out: the stay is finished
 3311|GSHG Bangkok|Xavier Santos|Checked Out|Checked out: the stay is finished
 3312|GSHG Kuala Lumpur|Yasmin Santos|Checked Out|Checked out: the stay is finished
-3313|GSHG Kuala Lumpur|Zul Santos|Checked Out|Checked out: the stay is finished
+3313|GSHG Kuala Lumpur|Zul Santos|Cancelled|Cancelled: the booking was called off
 3314|GSHG Kuala Lumpur|Amelia Santos|Checked Out|Checked out: the stay is finished
 3315|GSHG Kuala Lumpur|Bryan Santos|Checked Out|Checked out: the stay is finished
 3316|GSHG Kuala Lumpur|Charmaine Santos|Checked Out|Checked out: the stay is finished
@@ -1358,7 +1358,7 @@ reservation_id|hotel|booked_by|status|status_description
 3321|GSHG Singapore|Aiman Reyes|Checked Out|Checked out: the stay is finished
 3322|GSHG Bangkok|Mei Ling Reyes|Checked Out|Checked out: the stay is finished
 3323|GSHG Kuala Lumpur|Ravi Reyes|Checked Out|Checked out: the stay is finished
-3324|GSHG Kuala Lumpur|Siti Reyes|Checked Out|Checked out: the stay is finished
+3324|GSHG Kuala Lumpur|Siti Reyes|Cancelled|Cancelled: the booking was called off
 3325|GSHG Kuala Lumpur|Jason Reyes|Checked Out|Checked out: the stay is finished
 3326|GSHG Kuala Lumpur|Nur Reyes|Checked Out|Checked out: the stay is finished
 3327|GSHG Kuala Lumpur|Kavitha Reyes|Checked Out|Checked out: the stay is finished
@@ -1366,7 +1366,7 @@ reservation_id|hotel|booked_by|status|status_description
 3329|GSHG Penang|Hannah Reyes|Checked Out|Checked out: the stay is finished
 3330|GSHG Singapore|Arif Reyes|Checked Out|Checked out: the stay is finished
 3331|GSHG Singapore|Chloe Reyes|Checked Out|Checked out: the stay is finished
-3332|GSHG Bangkok|Daniel Reyes|Checked Out|Checked out: the stay is finished
+3332|GSHG Bangkok|Daniel Reyes|Cancelled|Cancelled: the booking was called off
 3333|GSHG Bangkok|Farah Reyes|Checked Out|Checked out: the stay is finished
 3334|GSHG Kuala Lumpur|Ganesh Reyes|Checked Out|Checked out: the stay is finished
 3335|GSHG Kuala Lumpur|Hui Wen Reyes|Checked Out|Checked out: the stay is finished
@@ -1374,10 +1374,10 @@ reservation_id|hotel|booked_by|status|status_description
 3337|GSHG Kuala Lumpur|Jia Hui Reyes|Checked Out|Checked out: the stay is finished
 3338|GSHG Penang|Kelvin Reyes|Checked Out|Checked out: the stay is finished
 3339|GSHG Penang|Lakshmi Reyes|Checked Out|Checked out: the stay is finished
-3340|GSHG Penang|Marcus Reyes|Checked Out|Checked out: the stay is finished
+3340|GSHG Penang|Marcus Reyes|Cancelled|Cancelled: the booking was called off
 3341|GSHG Singapore|Nadia Reyes|Checked Out|Checked out: the stay is finished
 3342|GSHG Singapore|Oliver Reyes|Checked Out|Checked out: the stay is finished
-3343|GSHG Bangkok|Pei Shan Reyes|Checked Out|Checked out: the stay is finished
+3343|GSHG Bangkok|Pei Shan Reyes|NoShow|No-show: the guest did not arrive by the check-in deadline
 3344|GSHG Bangkok|Qistina Reyes|Checked Out|Checked out: the stay is finished
 3345|GSHG Kuala Lumpur|Rizal Reyes|Checked Out|Checked out: the stay is finished
 3346|GSHG Kuala Lumpur|Sophia Reyes|Checked Out|Checked out: the stay is finished
@@ -1385,7 +1385,7 @@ reservation_id|hotel|booked_by|status|status_description
 3348|GSHG Kuala Lumpur|Umairah Reyes|Checked Out|Checked out: the stay is finished
 3349|GSHG Kuala Lumpur|Vincent Reyes|Checked Out|Checked out: the stay is finished
 3350|GSHG Penang|Wan Ying Reyes|Checked Out|Checked out: the stay is finished
-3351|GSHG Penang|Xavier Reyes|Checked Out|Checked out: the stay is finished
+3351|GSHG Penang|Xavier Reyes|Cancelled|Cancelled: the booking was called off
 3352|GSHG Penang|Yasmin Reyes|Checked Out|Checked out: the stay is finished
 3353|GSHG Singapore|Zul Reyes|Checked Out|Checked out: the stay is finished
 3354|GSHG Singapore|Amelia Reyes|Checked Out|Checked out: the stay is finished
@@ -1393,7 +1393,7 @@ reservation_id|hotel|booked_by|status|status_description
 3356|GSHG Bangkok|Charmaine Reyes|Checked Out|Checked out: the stay is finished
 3357|GSHG Kuala Lumpur|Dev Reyes|Checked Out|Checked out: the stay is finished
 3358|GSHG Kuala Lumpur|Elaine Reyes|Checked Out|Checked out: the stay is finished
-3359|GSHG Kuala Lumpur|Faizal Reyes|Checked Out|Checked out: the stay is finished
+3359|GSHG Kuala Lumpur|Faizal Reyes|Cancelled|Cancelled: the booking was called off
 3360|GSHG Kuala Lumpur|Grace Reyes|Checked Out|Checked out: the stay is finished
 3361|GSHG Kuala Lumpur|Aiman Garcia|Checked Out|Checked out: the stay is finished
 3362|GSHG Penang|Mei Ling Garcia|Checked Out|Checked out: the stay is finished
@@ -1401,10 +1401,10 @@ reservation_id|hotel|booked_by|status|status_description
 3364|GSHG Singapore|Siti Garcia|Checked Out|Checked out: the stay is finished
 3365|GSHG Singapore|Jason Garcia|Checked Out|Checked out: the stay is finished
 3366|GSHG Singapore|Nur Garcia|Checked Out|Checked out: the stay is finished
-3367|GSHG Bangkok|Kavitha Garcia|Checked Out|Checked out: the stay is finished
+3367|GSHG Bangkok|Kavitha Garcia|Cancelled|Cancelled: the booking was called off
 3368|GSHG Kuala Lumpur|Wei Jie Garcia|Checked Out|Checked out: the stay is finished
 3369|GSHG Kuala Lumpur|Hannah Garcia|Checked Out|Checked out: the stay is finished
-3370|GSHG Kuala Lumpur|Arif Garcia|Checked Out|Checked out: the stay is finished
+3370|GSHG Kuala Lumpur|Arif Garcia|NoShow|No-show: the guest did not arrive by the check-in deadline
 3371|GSHG Kuala Lumpur|Chloe Garcia|Checked Out|Checked out: the stay is finished
 3372|GSHG Kuala Lumpur|Daniel Garcia|Checked Out|Checked out: the stay is finished
 3373|GSHG Penang|Farah Garcia|Checked Out|Checked out: the stay is finished
@@ -1412,7 +1412,7 @@ reservation_id|hotel|booked_by|status|status_description
 3375|GSHG Singapore|Hui Wen Garcia|Checked Out|Checked out: the stay is finished
 3376|GSHG Singapore|Imran Garcia|Checked Out|Checked out: the stay is finished
 3377|GSHG Singapore|Jia Hui Garcia|Checked Out|Checked out: the stay is finished
-3378|GSHG Bangkok|Kelvin Garcia|Checked Out|Checked out: the stay is finished
+3378|GSHG Bangkok|Kelvin Garcia|Cancelled|Cancelled: the booking was called off
 3379|GSHG Kuala Lumpur|Lakshmi Garcia|Checked Out|Checked out: the stay is finished
 3380|GSHG Kuala Lumpur|Marcus Garcia|Checked Out|Checked out: the stay is finished
 3381|GSHG Kuala Lumpur|Nadia Garcia|Checked Out|Checked out: the stay is finished
@@ -1420,7 +1420,7 @@ reservation_id|hotel|booked_by|status|status_description
 3383|GSHG Kuala Lumpur|Pei Shan Garcia|Checked Out|Checked out: the stay is finished
 3384|GSHG Penang|Qistina Garcia|Checked Out|Checked out: the stay is finished
 3385|GSHG Penang|Rizal Garcia|Checked Out|Checked out: the stay is finished
-3386|GSHG Singapore|Sophia Garcia|Checked Out|Checked out: the stay is finished
+3386|GSHG Singapore|Sophia Garcia|Cancelled|Cancelled: the booking was called off
 3387|GSHG Singapore|Thomas Garcia|Checked Out|Checked out: the stay is finished
 3388|GSHG Bangkok|Umairah Garcia|Checked Out|Checked out: the stay is finished
 3389|GSHG Bangkok|Vincent Garcia|Checked Out|Checked out: the stay is finished
@@ -1431,12 +1431,12 @@ reservation_id|hotel|booked_by|status|status_description
 3394|GSHG Penang|Amelia Garcia|Checked Out|Checked out: the stay is finished
 3395|GSHG Penang|Bryan Garcia|Checked Out|Checked out: the stay is finished
 3396|GSHG Penang|Charmaine Garcia|Checked Out|Checked out: the stay is finished
-3397|GSHG Singapore|Dev Garcia|Checked Out|Checked out: the stay is finished
+3397|GSHG Singapore|Dev Garcia|NoShow|No-show: the guest did not arrive by the check-in deadline
 3398|GSHG Singapore|Elaine Garcia|Checked Out|Checked out: the stay is finished
 3399|GSHG Bangkok|Faizal Garcia|Checked Out|Checked out: the stay is finished
 3400|GSHG Bangkok|Grace Garcia|Checked Out|Checked out: the stay is finished
 3401|GSHG Kuala Lumpur|Aiman Muller|Checked Out|Checked out: the stay is finished
-3402|GSHG Kuala Lumpur|Mei Ling Muller|Checked Out|Checked out: the stay is finished
+3402|GSHG Kuala Lumpur|Mei Ling Muller|NoShow|No-show: the guest did not arrive by the check-in deadline
 3403|GSHG Kuala Lumpur|Ravi Muller|Checked Out|Checked out: the stay is finished
 3404|GSHG Kuala Lumpur|Siti Muller|Checked Out|Checked out: the stay is finished
 3405|GSHG Kuala Lumpur|Jason Muller|Checked Out|Checked out: the stay is finished
@@ -1444,7 +1444,7 @@ reservation_id|hotel|booked_by|status|status_description
 3407|GSHG Penang|Kavitha Muller|Checked Out|Checked out: the stay is finished
 3408|GSHG Penang|Wei Jie Muller|Checked Out|Checked out: the stay is finished
 3409|GSHG Singapore|Hannah Muller|Checked Out|Checked out: the stay is finished
-3410|GSHG Singapore|Arif Muller|Checked Out|Checked out: the stay is finished
+3410|GSHG Singapore|Arif Muller|Cancelled|Cancelled: the booking was called off
 3411|GSHG Bangkok|Chloe Muller|Checked Out|Checked out: the stay is finished
 3412|GSHG Bangkok|Daniel Muller|Checked Out|Checked out: the stay is finished
 3413|GSHG Kuala Lumpur|Farah Muller|Checked Out|Checked out: the stay is finished
@@ -1452,7 +1452,7 @@ reservation_id|hotel|booked_by|status|status_description
 3415|GSHG Kuala Lumpur|Hui Wen Muller|Checked Out|Checked out: the stay is finished
 3416|GSHG Kuala Lumpur|Imran Muller|Checked Out|Checked out: the stay is finished
 3417|GSHG Kuala Lumpur|Jia Hui Muller|Checked Out|Checked out: the stay is finished
-3418|GSHG Penang|Kelvin Muller|Checked Out|Checked out: the stay is finished
+3418|GSHG Penang|Kelvin Muller|Cancelled|Cancelled: the booking was called off
 3419|GSHG Penang|Lakshmi Muller|Checked Out|Checked out: the stay is finished
 3420|GSHG Singapore|Marcus Muller|Checked Out|Checked out: the stay is finished
 3421|GSHG Singapore|Nadia Muller|Checked Out|Checked out: the stay is finished
@@ -1460,10 +1460,10 @@ reservation_id|hotel|booked_by|status|status_description
 3423|GSHG Bangkok|Pei Shan Muller|Checked Out|Checked out: the stay is finished
 3424|GSHG Kuala Lumpur|Qistina Muller|Checked Out|Checked out: the stay is finished
 3425|GSHG Kuala Lumpur|Rizal Muller|Checked Out|Checked out: the stay is finished
-3426|GSHG Kuala Lumpur|Sophia Muller|Checked Out|Checked out: the stay is finished
+3426|GSHG Kuala Lumpur|Sophia Muller|Cancelled|Cancelled: the booking was called off
 3427|GSHG Kuala Lumpur|Thomas Muller|Checked Out|Checked out: the stay is finished
 3428|GSHG Kuala Lumpur|Umairah Muller|Checked Out|Checked out: the stay is finished
-3429|GSHG Penang|Vincent Muller|Checked Out|Checked out: the stay is finished
+3429|GSHG Penang|Vincent Muller|NoShow|No-show: the guest did not arrive by the check-in deadline
 3430|GSHG Penang|Wan Ying Muller|Checked Out|Checked out: the stay is finished
 3431|GSHG Singapore|Xavier Muller|Checked Out|Checked out: the stay is finished
 3432|GSHG Singapore|Yasmin Muller|Checked Out|Checked out: the stay is finished
@@ -1471,7 +1471,7 @@ reservation_id|hotel|booked_by|status|status_description
 3434|GSHG Bangkok|Amelia Muller|Checked Out|Checked out: the stay is finished
 3435|GSHG Kuala Lumpur|Bryan Muller|Checked Out|Checked out: the stay is finished
 3436|GSHG Kuala Lumpur|Charmaine Muller|Checked Out|Checked out: the stay is finished
-3437|GSHG Kuala Lumpur|Dev Muller|Checked Out|Checked out: the stay is finished
+3437|GSHG Kuala Lumpur|Dev Muller|Cancelled|Cancelled: the booking was called off
 3438|GSHG Kuala Lumpur|Elaine Muller|Checked Out|Checked out: the stay is finished
 3439|GSHG Kuala Lumpur|Faizal Muller|Checked Out|Checked out: the stay is finished
 3440|GSHG Penang|Grace Muller|Checked Out|Checked out: the stay is finished
@@ -1479,7 +1479,7 @@ reservation_id|hotel|booked_by|status|status_description
 3442|GSHG Singapore|Mei Ling Rossi|Checked Out|Checked out: the stay is finished
 3443|GSHG Singapore|Ravi Rossi|Checked Out|Checked out: the stay is finished
 3444|GSHG Bangkok|Siti Rossi|Checked Out|Checked out: the stay is finished
-3445|GSHG Bangkok|Jason Rossi|Checked Out|Checked out: the stay is finished
+3445|GSHG Bangkok|Jason Rossi|Cancelled|Cancelled: the booking was called off
 3446|GSHG Kuala Lumpur|Nur Rossi|Checked Out|Checked out: the stay is finished
 3447|GSHG Kuala Lumpur|Kavitha Rossi|Checked Out|Checked out: the stay is finished
 3448|GSHG Kuala Lumpur|Wei Jie Rossi|Checked Out|Checked out: the stay is finished
@@ -1490,7 +1490,7 @@ reservation_id|hotel|booked_by|status|status_description
 3453|GSHG Singapore|Farah Rossi|Checked Out|Checked out: the stay is finished
 3454|GSHG Singapore|Ganesh Rossi|Checked Out|Checked out: the stay is finished
 3455|GSHG Bangkok|Hui Wen Rossi|Checked Out|Checked out: the stay is finished
-3456|GSHG Bangkok|Imran Rossi|Checked Out|Checked out: the stay is finished
+3456|GSHG Bangkok|Imran Rossi|NoShow|No-show: the guest did not arrive by the check-in deadline
 3457|GSHG Kuala Lumpur|Jia Hui Rossi|Checked Out|Checked out: the stay is finished
 3458|GSHG Kuala Lumpur|Kelvin Rossi|Checked Out|Checked out: the stay is finished
 3459|GSHG Kuala Lumpur|Lakshmi Rossi|Checked Out|Checked out: the stay is finished
@@ -1498,7 +1498,7 @@ reservation_id|hotel|booked_by|status|status_description
 3461|GSHG Kuala Lumpur|Nadia Rossi|Checked Out|Checked out: the stay is finished
 3462|GSHG Penang|Oliver Rossi|Checked Out|Checked out: the stay is finished
 3463|GSHG Penang|Pei Shan Rossi|Checked Out|Checked out: the stay is finished
-3464|GSHG Penang|Qistina Rossi|Checked Out|Checked out: the stay is finished
+3464|GSHG Penang|Qistina Rossi|Cancelled|Cancelled: the booking was called off
 3465|GSHG Singapore|Rizal Rossi|Checked Out|Checked out: the stay is finished
 3466|GSHG Singapore|Sophia Rossi|Checked Out|Checked out: the stay is finished
 3467|GSHG Bangkok|Thomas Rossi|Checked Out|Checked out: the stay is finished
@@ -1506,7 +1506,7 @@ reservation_id|hotel|booked_by|status|status_description
 3469|GSHG Kuala Lumpur|Vincent Rossi|Checked Out|Checked out: the stay is finished
 3470|GSHG Kuala Lumpur|Wan Ying Rossi|Checked Out|Checked out: the stay is finished
 3471|GSHG Kuala Lumpur|Xavier Rossi|Checked Out|Checked out: the stay is finished
-3472|GSHG Kuala Lumpur|Yasmin Rossi|Checked Out|Checked out: the stay is finished
+3472|GSHG Kuala Lumpur|Yasmin Rossi|Cancelled|Cancelled: the booking was called off
 3473|GSHG Kuala Lumpur|Zul Rossi|Checked Out|Checked out: the stay is finished
 3474|GSHG Penang|Amelia Rossi|Checked Out|Checked out: the stay is finished
 3475|GSHG Penang|Bryan Rossi|Checked Out|Checked out: the stay is finished
@@ -1517,7 +1517,7 @@ reservation_id|hotel|booked_by|status|status_description
 3480|GSHG Kuala Lumpur|Grace Rossi|Checked Out|Checked out: the stay is finished
 3481|GSHG Kuala Lumpur|Aiman Dubois|Checked Out|Checked out: the stay is finished
 3482|GSHG Kuala Lumpur|Mei Ling Dubois|Checked Out|Checked out: the stay is finished
-3483|GSHG Kuala Lumpur|Ravi Dubois|Checked Out|Checked out: the stay is finished
+3483|GSHG Kuala Lumpur|Ravi Dubois|Cancelled|Cancelled: the booking was called off
 3484|GSHG Kuala Lumpur|Siti Dubois|Checked Out|Checked out: the stay is finished
 3485|GSHG Penang|Jason Dubois|Checked Out|Checked out: the stay is finished
 3486|GSHG Penang|Nur Dubois|Checked Out|Checked out: the stay is finished
@@ -1525,7 +1525,7 @@ reservation_id|hotel|booked_by|status|status_description
 3488|GSHG Singapore|Wei Jie Dubois|Checked Out|Checked out: the stay is finished
 3489|GSHG Singapore|Hannah Dubois|Checked Out|Checked out: the stay is finished
 3490|GSHG Bangkok|Arif Dubois|Checked Out|Checked out: the stay is finished
-3491|GSHG Kuala Lumpur|Chloe Dubois|Checked Out|Checked out: the stay is finished
+3491|GSHG Kuala Lumpur|Chloe Dubois|Cancelled|Cancelled: the booking was called off
 3492|GSHG Kuala Lumpur|Daniel Dubois|Checked Out|Checked out: the stay is finished
 3493|GSHG Kuala Lumpur|Farah Dubois|Checked Out|Checked out: the stay is finished
 3494|GSHG Kuala Lumpur|Ganesh Dubois|Checked Out|Checked out: the stay is finished
@@ -1533,12 +1533,12 @@ reservation_id|hotel|booked_by|status|status_description
 3496|GSHG Penang|Imran Dubois|Checked Out|Checked out: the stay is finished
 3497|GSHG Penang|Jia Hui Dubois|Checked Out|Checked out: the stay is finished
 3498|GSHG Singapore|Kelvin Dubois|Checked Out|Checked out: the stay is finished
-3499|GSHG Singapore|Lakshmi Dubois|Checked Out|Checked out: the stay is finished
+3499|GSHG Singapore|Lakshmi Dubois|Cancelled|Cancelled: the booking was called off
 3500|GSHG Bangkok|Marcus Dubois|Checked Out|Checked out: the stay is finished
 3501|GSHG Bangkok|Nadia Dubois|Checked Out|Checked out: the stay is finished
 3502|GSHG Kuala Lumpur|Oliver Dubois|Checked Out|Checked out: the stay is finished
 3503|GSHG Kuala Lumpur|Pei Shan Dubois|Checked Out|Checked out: the stay is finished
-3504|GSHG Kuala Lumpur|Qistina Dubois|Checked Out|Checked out: the stay is finished
+3504|GSHG Kuala Lumpur|Qistina Dubois|Cancelled|Cancelled: the booking was called off
 3505|GSHG Kuala Lumpur|Rizal Dubois|Checked Out|Checked out: the stay is finished
 3506|GSHG Penang|Sophia Dubois|Checked Out|Checked out: the stay is finished
 3507|GSHG Penang|Thomas Dubois|Checked Out|Checked out: the stay is finished
@@ -1549,7 +1549,7 @@ reservation_id|hotel|booked_by|status|status_description
 3512|GSHG Bangkok|Yasmin Dubois|Checked Out|Checked out: the stay is finished
 3513|GSHG Kuala Lumpur|Zul Dubois|Checked Out|Checked out: the stay is finished
 3514|GSHG Kuala Lumpur|Amelia Dubois|Checked Out|Checked out: the stay is finished
-3515|GSHG Kuala Lumpur|Bryan Dubois|Checked Out|Checked out: the stay is finished
+3515|GSHG Kuala Lumpur|Bryan Dubois|NoShow|No-show: the guest did not arrive by the check-in deadline
 3516|GSHG Kuala Lumpur|Charmaine Dubois|Checked Out|Checked out: the stay is finished
 3517|GSHG Kuala Lumpur|Dev Dubois|Checked Out|Checked out: the stay is finished
 3518|GSHG Penang|Elaine Dubois|Checked Out|Checked out: the stay is finished
@@ -1557,7 +1557,7 @@ reservation_id|hotel|booked_by|status|status_description
 3520|GSHG Penang|Grace Dubois|Checked Out|Checked out: the stay is finished
 3521|GSHG Singapore|Aiman Haddad|Checked Out|Checked out: the stay is finished
 3522|GSHG Singapore|Mei Ling Haddad|Checked Out|Checked out: the stay is finished
-3523|GSHG Bangkok|Ravi Haddad|Checked Out|Checked out: the stay is finished
+3523|GSHG Bangkok|Ravi Haddad|Cancelled|Cancelled: the booking was called off
 3524|GSHG Bangkok|Siti Haddad|Checked Out|Checked out: the stay is finished
 3525|GSHG Kuala Lumpur|Jason Haddad|Checked Out|Checked out: the stay is finished
 3526|GSHG Kuala Lumpur|Nur Haddad|Checked Out|Checked out: the stay is finished
@@ -1565,7 +1565,7 @@ reservation_id|hotel|booked_by|status|status_description
 3528|GSHG Kuala Lumpur|Wei Jie Haddad|Checked Out|Checked out: the stay is finished
 3529|GSHG Kuala Lumpur|Hannah Haddad|Checked Out|Checked out: the stay is finished
 3530|GSHG Penang|Arif Haddad|Checked Out|Checked out: the stay is finished
-3531|GSHG Penang|Chloe Haddad|Checked Out|Checked out: the stay is finished
+3531|GSHG Penang|Chloe Haddad|Cancelled|Cancelled: the booking was called off
 3532|GSHG Singapore|Daniel Haddad|Checked Out|Checked out: the stay is finished
 3533|GSHG Singapore|Farah Haddad|Checked Out|Checked out: the stay is finished
 3534|GSHG Singapore|Ganesh Haddad|Checked Out|Checked out: the stay is finished
@@ -1576,7 +1576,7 @@ reservation_id|hotel|booked_by|status|status_description
 3539|GSHG Kuala Lumpur|Lakshmi Haddad|Checked Out|Checked out: the stay is finished
 3540|GSHG Kuala Lumpur|Marcus Haddad|Checked Out|Checked out: the stay is finished
 3541|GSHG Penang|Nadia Haddad|Checked Out|Checked out: the stay is finished
-3542|GSHG Penang|Oliver Haddad|Checked Out|Checked out: the stay is finished
+3542|GSHG Penang|Oliver Haddad|Cancelled|Cancelled: the booking was called off
 3543|GSHG Singapore|Pei Shan Haddad|Checked Out|Checked out: the stay is finished
 3544|GSHG Singapore|Qistina Haddad|Checked Out|Checked out: the stay is finished
 3545|GSHG Singapore|Rizal Haddad|Checked Out|Checked out: the stay is finished
@@ -1584,7 +1584,7 @@ reservation_id|hotel|booked_by|status|status_description
 3547|GSHG Kuala Lumpur|Thomas Haddad|Checked Out|Checked out: the stay is finished
 3548|GSHG Kuala Lumpur|Umairah Haddad|Checked Out|Checked out: the stay is finished
 3549|GSHG Kuala Lumpur|Vincent Haddad|Checked Out|Checked out: the stay is finished
-3550|GSHG Kuala Lumpur|Wan Ying Haddad|Checked Out|Checked out: the stay is finished
+3550|GSHG Kuala Lumpur|Wan Ying Haddad|Cancelled|Cancelled: the booking was called off
 3551|GSHG Kuala Lumpur|Xavier Haddad|Checked Out|Checked out: the stay is finished
 3552|GSHG Penang|Yasmin Haddad|Checked Out|Checked out: the stay is finished
 3553|GSHG Penang|Zul Haddad|Checked Out|Checked out: the stay is finished
@@ -1592,10 +1592,10 @@ reservation_id|hotel|booked_by|status|status_description
 3555|GSHG Singapore|Bryan Haddad|Checked Out|Checked out: the stay is finished
 3556|GSHG Bangkok|Charmaine Haddad|Checked Out|Checked out: the stay is finished
 3557|GSHG Bangkok|Dev Haddad|Checked Out|Checked out: the stay is finished
-3558|GSHG Kuala Lumpur|Elaine Haddad|Checked Out|Checked out: the stay is finished
+3558|GSHG Kuala Lumpur|Elaine Haddad|Cancelled|Cancelled: the booking was called off
 3559|GSHG Kuala Lumpur|Faizal Haddad|Checked Out|Checked out: the stay is finished
 3560|GSHG Kuala Lumpur|Grace Haddad|Checked Out|Checked out: the stay is finished
-3561|GSHG Kuala Lumpur|Aiman Rahman|Checked Out|Checked out: the stay is finished
+3561|GSHG Kuala Lumpur|Aiman Rahman|NoShow|No-show: the guest did not arrive by the check-in deadline
 3562|GSHG Penang|Mei Ling Rahman|Checked Out|Checked out: the stay is finished
 3563|GSHG Penang|Ravi Rahman|Checked Out|Checked out: the stay is finished
 3564|GSHG Penang|Siti Rahman|Checked Out|Checked out: the stay is finished
@@ -1603,7 +1603,7 @@ reservation_id|hotel|booked_by|status|status_description
 3566|GSHG Singapore|Nur Rahman|Checked Out|Checked out: the stay is finished
 3567|GSHG Bangkok|Kavitha Rahman|Checked Out|Checked out: the stay is finished
 3568|GSHG Bangkok|Wei Jie Rahman|Checked Out|Checked out: the stay is finished
-3569|GSHG Kuala Lumpur|Hannah Rahman|Checked Out|Checked out: the stay is finished
+3569|GSHG Kuala Lumpur|Hannah Rahman|Cancelled|Cancelled: the booking was called off
 3570|GSHG Kuala Lumpur|Arif Rahman|Checked Out|Checked out: the stay is finished
 3571|GSHG Kuala Lumpur|Chloe Rahman|Checked Out|Checked out: the stay is finished
 3572|GSHG Kuala Lumpur|Daniel Rahman|Checked Out|Checked out: the stay is finished
@@ -1611,7 +1611,7 @@ reservation_id|hotel|booked_by|status|status_description
 3574|GSHG Penang|Ganesh Rahman|Checked Out|Checked out: the stay is finished
 3575|GSHG Penang|Hui Wen Rahman|Checked Out|Checked out: the stay is finished
 3576|GSHG Penang|Imran Rahman|Checked Out|Checked out: the stay is finished
-3577|GSHG Singapore|Jia Hui Rahman|Checked Out|Checked out: the stay is finished
+3577|GSHG Singapore|Jia Hui Rahman|Cancelled|Cancelled: the booking was called off
 3578|GSHG Singapore|Kelvin Rahman|Checked Out|Checked out: the stay is finished
 3579|GSHG Bangkok|Lakshmi Rahman|Checked Out|Checked out: the stay is finished
 3580|GSHG Bangkok|Marcus Rahman|Checked Out|Checked out: the stay is finished
@@ -1619,10 +1619,10 @@ reservation_id|hotel|booked_by|status|status_description
 3582|GSHG Kuala Lumpur|Oliver Rahman|Checked Out|Checked out: the stay is finished
 3583|GSHG Kuala Lumpur|Pei Shan Rahman|Checked Out|Checked out: the stay is finished
 3584|GSHG Kuala Lumpur|Qistina Rahman|Checked Out|Checked out: the stay is finished
-3585|GSHG Kuala Lumpur|Rizal Rahman|Checked Out|Checked out: the stay is finished
+3585|GSHG Kuala Lumpur|Rizal Rahman|Cancelled|Cancelled: the booking was called off
 3586|GSHG Penang|Sophia Rahman|Checked Out|Checked out: the stay is finished
 3587|GSHG Penang|Thomas Rahman|Checked Out|Checked out: the stay is finished
-3588|GSHG Singapore|Umairah Rahman|Checked Out|Checked out: the stay is finished
+3588|GSHG Singapore|Umairah Rahman|NoShow|No-show: the guest did not arrive by the check-in deadline
 3589|GSHG Singapore|Vincent Rahman|Checked Out|Checked out: the stay is finished
 3590|GSHG Singapore|Wan Ying Rahman|Checked Out|Checked out: the stay is finished
 3591|GSHG Bangkok|Xavier Rahman|Checked Out|Checked out: the stay is finished
@@ -1630,12 +1630,12 @@ reservation_id|hotel|booked_by|status|status_description
 3593|GSHG Kuala Lumpur|Zul Rahman|Checked Out|Checked out: the stay is finished
 3594|GSHG Kuala Lumpur|Amelia Rahman|Checked Out|Checked out: the stay is finished
 3595|GSHG Kuala Lumpur|Bryan Rahman|Checked Out|Checked out: the stay is finished
-3596|GSHG Kuala Lumpur|Charmaine Rahman|Checked Out|Checked out: the stay is finished
+3596|GSHG Kuala Lumpur|Charmaine Rahman|Cancelled|Cancelled: the booking was called off
 3597|GSHG Penang|Dev Rahman|Checked Out|Checked out: the stay is finished
 3598|GSHG Penang|Elaine Rahman|Checked Out|Checked out: the stay is finished
 3599|GSHG Singapore|Faizal Rahman|Checked Out|Checked out: the stay is finished
 3600|GSHG Singapore|Grace Rahman|Checked Out|Checked out: the stay is finished
-3601|GSHG Singapore|Aiman Aziz|Checked Out|Checked out: the stay is finished
+3601|GSHG Singapore|Aiman Aziz|Cancelled|Cancelled: the booking was called off
 3602|GSHG Bangkok|Mei Ling Aziz|Checked Out|Checked out: the stay is finished
 3603|GSHG Kuala Lumpur|Ravi Aziz|Checked Out|Checked out: the stay is finished
 3604|GSHG Kuala Lumpur|Siti Aziz|Checked Out|Checked out: the stay is finished
@@ -1643,7 +1643,7 @@ reservation_id|hotel|booked_by|status|status_description
 3606|GSHG Kuala Lumpur|Nur Aziz|Checked Out|Checked out: the stay is finished
 3607|GSHG Kuala Lumpur|Kavitha Aziz|Checked Out|Checked out: the stay is finished
 3608|GSHG Penang|Wei Jie Aziz|Checked Out|Checked out: the stay is finished
-3609|GSHG Penang|Hannah Aziz|Checked Out|Checked out: the stay is finished
+3609|GSHG Penang|Hannah Aziz|Cancelled|Cancelled: the booking was called off
 3610|GSHG Singapore|Arif Aziz|Checked Out|Checked out: the stay is finished
 3611|GSHG Singapore|Chloe Aziz|Checked Out|Checked out: the stay is finished
 3612|GSHG Bangkok|Daniel Aziz|Checked Out|Checked out: the stay is finished
@@ -1651,10 +1651,10 @@ reservation_id|hotel|booked_by|status|status_description
 3614|GSHG Kuala Lumpur|Ganesh Aziz|Checked Out|Checked out: the stay is finished
 3615|GSHG Kuala Lumpur|Hui Wen Aziz|Checked Out|Checked out: the stay is finished
 3616|GSHG Kuala Lumpur|Imran Aziz|Checked Out|Checked out: the stay is finished
-3617|GSHG Kuala Lumpur|Jia Hui Aziz|Checked Out|Checked out: the stay is finished
+3617|GSHG Kuala Lumpur|Jia Hui Aziz|Cancelled|Cancelled: the booking was called off
 3618|GSHG Penang|Kelvin Aziz|Checked Out|Checked out: the stay is finished
 3619|GSHG Penang|Lakshmi Aziz|Checked Out|Checked out: the stay is finished
-3620|GSHG Penang|Marcus Aziz|Checked Out|Checked out: the stay is finished
+3620|GSHG Penang|Marcus Aziz|NoShow|No-show: the guest did not arrive by the check-in deadline
 3621|GSHG Singapore|Nadia Aziz|Checked Out|Checked out: the stay is finished
 3622|GSHG Singapore|Oliver Aziz|Checked Out|Checked out: the stay is finished
 3623|GSHG Bangkok|Pei Shan Aziz|Checked Out|Checked out: the stay is finished
@@ -1662,7 +1662,7 @@ reservation_id|hotel|booked_by|status|status_description
 3625|GSHG Kuala Lumpur|Rizal Aziz|Checked Out|Checked out: the stay is finished
 3626|GSHG Kuala Lumpur|Sophia Aziz|Checked Out|Checked out: the stay is finished
 3627|GSHG Kuala Lumpur|Thomas Aziz|Checked Out|Checked out: the stay is finished
-3628|GSHG Kuala Lumpur|Umairah Aziz|Checked Out|Checked out: the stay is finished
+3628|GSHG Kuala Lumpur|Umairah Aziz|Cancelled|Cancelled: the booking was called off
 3629|GSHG Kuala Lumpur|Vincent Aziz|Checked Out|Checked out: the stay is finished
 3630|GSHG Penang|Wan Ying Aziz|Checked Out|Checked out: the stay is finished
 3631|GSHG Penang|Xavier Aziz|Checked Out|Checked out: the stay is finished
@@ -1670,7 +1670,7 @@ reservation_id|hotel|booked_by|status|status_description
 3633|GSHG Singapore|Zul Aziz|Checked Out|Checked out: the stay is finished
 3634|GSHG Singapore|Amelia Aziz|Checked Out|Checked out: the stay is finished
 3635|GSHG Bangkok|Bryan Aziz|Checked Out|Checked out: the stay is finished
-3636|GSHG Bangkok|Charmaine Aziz|Checked Out|Checked out: the stay is finished
+3636|GSHG Bangkok|Charmaine Aziz|Cancelled|Cancelled: the booking was called off
 3637|GSHG Kuala Lumpur|Dev Aziz|Checked Out|Checked out: the stay is finished
 3638|GSHG Kuala Lumpur|Elaine Aziz|Checked Out|Checked out: the stay is finished
 3639|GSHG Kuala Lumpur|Faizal Aziz|Checked Out|Checked out: the stay is finished
@@ -1678,10 +1678,10 @@ reservation_id|hotel|booked_by|status|status_description
 3641|GSHG Kuala Lumpur|Aiman Osman|Checked Out|Checked out: the stay is finished
 3642|GSHG Penang|Mei Ling Osman|Checked Out|Checked out: the stay is finished
 3643|GSHG Penang|Ravi Osman|Checked Out|Checked out: the stay is finished
-3644|GSHG Singapore|Siti Osman|Checked Out|Checked out: the stay is finished
+3644|GSHG Singapore|Siti Osman|Cancelled|Cancelled: the booking was called off
 3645|GSHG Singapore|Jason Osman|Checked Out|Checked out: the stay is finished
 3646|GSHG Singapore|Nur Osman|Checked Out|Checked out: the stay is finished
-3647|GSHG Bangkok|Kavitha Osman|Checked Out|Checked out: the stay is finished
+3647|GSHG Bangkok|Kavitha Osman|NoShow|No-show: the guest did not arrive by the check-in deadline
 3648|GSHG Kuala Lumpur|Wei Jie Osman|Checked Out|Checked out: the stay is finished
 3649|GSHG Kuala Lumpur|Hannah Osman|Checked Out|Checked out: the stay is finished
 3650|GSHG Kuala Lumpur|Arif Osman|Checked Out|Checked out: the stay is finished
@@ -1689,7 +1689,7 @@ reservation_id|hotel|booked_by|status|status_description
 3652|GSHG Kuala Lumpur|Daniel Osman|Checked Out|Checked out: the stay is finished
 3653|GSHG Penang|Farah Osman|Checked Out|Checked out: the stay is finished
 3654|GSHG Penang|Ganesh Osman|Checked Out|Checked out: the stay is finished
-3655|GSHG Singapore|Hui Wen Osman|Checked Out|Checked out: the stay is finished
+3655|GSHG Singapore|Hui Wen Osman|Cancelled|Cancelled: the booking was called off
 3656|GSHG Singapore|Imran Osman|Checked Out|Checked out: the stay is finished
 3657|GSHG Singapore|Jia Hui Osman|Checked Out|Checked out: the stay is finished
 3658|GSHG Bangkok|Kelvin Osman|Checked Out|Checked out: the stay is finished
@@ -1697,7 +1697,7 @@ reservation_id|hotel|booked_by|status|status_description
 3660|GSHG Kuala Lumpur|Marcus Osman|Checked Out|Checked out: the stay is finished
 3661|GSHG Kuala Lumpur|Nadia Osman|Checked Out|Checked out: the stay is finished
 3662|GSHG Kuala Lumpur|Oliver Osman|Checked Out|Checked out: the stay is finished
-3663|GSHG Kuala Lumpur|Pei Shan Osman|Checked Out|Checked out: the stay is finished
+3663|GSHG Kuala Lumpur|Pei Shan Osman|Cancelled|Cancelled: the booking was called off
 3664|GSHG Penang|Qistina Osman|Checked Out|Checked out: the stay is finished
 3665|GSHG Penang|Rizal Osman|Checked Out|Checked out: the stay is finished
 3666|GSHG Singapore|Sophia Osman|Checked Out|Checked out: the stay is finished
@@ -1708,7 +1708,7 @@ reservation_id|hotel|booked_by|status|status_description
 3671|GSHG Kuala Lumpur|Xavier Osman|Checked Out|Checked out: the stay is finished
 3672|GSHG Kuala Lumpur|Yasmin Osman|Checked Out|Checked out: the stay is finished
 3673|GSHG Kuala Lumpur|Zul Osman|Checked Out|Checked out: the stay is finished
-3674|GSHG Penang|Amelia Osman|Checked Out|Checked out: the stay is finished
+3674|GSHG Penang|Amelia Osman|NoShow|No-show: the guest did not arrive by the check-in deadline
 3675|GSHG Penang|Bryan Osman|Checked Out|Checked out: the stay is finished
 3676|GSHG Penang|Charmaine Osman|Checked Out|Checked out: the stay is finished
 3677|GSHG Singapore|Dev Osman|Checked Out|Checked out: the stay is finished
@@ -1716,7 +1716,7 @@ reservation_id|hotel|booked_by|status|status_description
 3679|GSHG Bangkok|Faizal Osman|Checked Out|Checked out: the stay is finished
 3680|GSHG Bangkok|Grace Osman|Checked Out|Checked out: the stay is finished
 3681|GSHG Kuala Lumpur|Aiman Salleh|Checked Out|Checked out: the stay is finished
-3682|GSHG Kuala Lumpur|Mei Ling Salleh|Checked Out|Checked out: the stay is finished
+3682|GSHG Kuala Lumpur|Mei Ling Salleh|Cancelled|Cancelled: the booking was called off
 3683|GSHG Kuala Lumpur|Ravi Salleh|Checked Out|Checked out: the stay is finished
 3684|GSHG Kuala Lumpur|Siti Salleh|Checked Out|Checked out: the stay is finished
 3685|GSHG Kuala Lumpur|Jason Salleh|Checked Out|Checked out: the stay is finished
@@ -1724,7 +1724,7 @@ reservation_id|hotel|booked_by|status|status_description
 3687|GSHG Penang|Kavitha Salleh|Checked Out|Checked out: the stay is finished
 3688|GSHG Penang|Wei Jie Salleh|Checked Out|Checked out: the stay is finished
 3689|GSHG Singapore|Hannah Salleh|Checked Out|Checked out: the stay is finished
-3690|GSHG Singapore|Arif Salleh|Checked Out|Checked out: the stay is finished
+3690|GSHG Singapore|Arif Salleh|Cancelled|Cancelled: the booking was called off
 3691|GSHG Bangkok|Chloe Salleh|Checked Out|Checked out: the stay is finished
 3692|GSHG Bangkok|Daniel Salleh|Checked Out|Checked out: the stay is finished
 3693|GSHG Kuala Lumpur|Farah Salleh|Checked Out|Checked out: the stay is finished
@@ -1737,10 +1737,10 @@ reservation_id|hotel|booked_by|status|status_description
 3700|GSHG Singapore|Marcus Salleh|Checked Out|Checked out: the stay is finished
 3701|GSHG Singapore|Nadia Salleh|Checked Out|Checked out: the stay is finished
 3702|GSHG Singapore|Oliver Salleh|Checked Out|Checked out: the stay is finished
-3703|GSHG Bangkok|Pei Shan Salleh|Checked Out|Checked out: the stay is finished
+3703|GSHG Bangkok|Pei Shan Salleh|Cancelled|Cancelled: the booking was called off
 3704|GSHG Kuala Lumpur|Qistina Salleh|Checked Out|Checked out: the stay is finished
 3705|GSHG Kuala Lumpur|Rizal Salleh|Checked Out|Checked out: the stay is finished
-3706|GSHG Kuala Lumpur|Sophia Salleh|Checked Out|Checked out: the stay is finished
+3706|GSHG Kuala Lumpur|Sophia Salleh|NoShow|No-show: the guest did not arrive by the check-in deadline
 3707|GSHG Kuala Lumpur|Thomas Salleh|Checked Out|Checked out: the stay is finished
 3708|GSHG Kuala Lumpur|Umairah Salleh|Checked Out|Checked out: the stay is finished
 3709|GSHG Penang|Vincent Salleh|Checked Out|Checked out: the stay is finished
@@ -1748,7 +1748,7 @@ reservation_id|hotel|booked_by|status|status_description
 3711|GSHG Singapore|Xavier Salleh|Checked Out|Checked out: the stay is finished
 3712|GSHG Singapore|Yasmin Salleh|Checked Out|Checked out: the stay is finished
 3713|GSHG Singapore|Zul Salleh|Checked Out|Checked out: the stay is finished
-3714|GSHG Bangkok|Amelia Salleh|Checked Out|Checked out: the stay is finished
+3714|GSHG Bangkok|Amelia Salleh|Cancelled|Cancelled: the booking was called off
 3715|GSHG Kuala Lumpur|Bryan Salleh|Checked Out|Checked out: the stay is finished
 3716|GSHG Kuala Lumpur|Charmaine Salleh|Checked Out|Checked out: the stay is finished
 3717|GSHG Kuala Lumpur|Dev Salleh|Checked Out|Checked out: the stay is finished
@@ -1756,7 +1756,7 @@ reservation_id|hotel|booked_by|status|status_description
 3719|GSHG Kuala Lumpur|Faizal Salleh|Checked Out|Checked out: the stay is finished
 3720|GSHG Penang|Grace Salleh|Checked Out|Checked out: the stay is finished
 3721|GSHG Penang|Aiman Yeoh|Checked Out|Checked out: the stay is finished
-3722|GSHG Singapore|Mei Ling Yeoh|Checked Out|Checked out: the stay is finished
+3722|GSHG Singapore|Mei Ling Yeoh|Cancelled|Cancelled: the booking was called off
 3723|GSHG Singapore|Ravi Yeoh|Checked Out|Checked out: the stay is finished
 3724|GSHG Bangkok|Siti Yeoh|Checked Out|Checked out: the stay is finished
 3725|GSHG Bangkok|Jason Yeoh|Checked Out|Checked out: the stay is finished
@@ -1767,7 +1767,7 @@ reservation_id|hotel|booked_by|status|status_description
 3730|GSHG Penang|Arif Yeoh|Checked Out|Checked out: the stay is finished
 3731|GSHG Penang|Chloe Yeoh|Checked Out|Checked out: the stay is finished
 3732|GSHG Penang|Daniel Yeoh|Checked Out|Checked out: the stay is finished
-3733|GSHG Singapore|Farah Yeoh|Checked Out|Checked out: the stay is finished
+3733|GSHG Singapore|Farah Yeoh|NoShow|No-show: the guest did not arrive by the check-in deadline
 3734|GSHG Singapore|Ganesh Yeoh|Checked Out|Checked out: the stay is finished
 3735|GSHG Bangkok|Hui Wen Yeoh|Checked Out|Checked out: the stay is finished
 3736|GSHG Bangkok|Imran Yeoh|Checked Out|Checked out: the stay is finished
@@ -1775,7 +1775,7 @@ reservation_id|hotel|booked_by|status|status_description
 3738|GSHG Kuala Lumpur|Kelvin Yeoh|Checked Out|Checked out: the stay is finished
 3739|GSHG Kuala Lumpur|Lakshmi Yeoh|Checked Out|Checked out: the stay is finished
 3740|GSHG Kuala Lumpur|Marcus Yeoh|Checked Out|Checked out: the stay is finished
-3741|GSHG Kuala Lumpur|Nadia Yeoh|Checked Out|Checked out: the stay is finished
+3741|GSHG Kuala Lumpur|Nadia Yeoh|Cancelled|Cancelled: the booking was called off
 3742|GSHG Penang|Oliver Yeoh|Checked Out|Checked out: the stay is finished
 3743|GSHG Penang|Pei Shan Yeoh|Checked Out|Checked out: the stay is finished
 3744|GSHG Penang|Qistina Yeoh|Checked Out|Checked out: the stay is finished
@@ -1783,7 +1783,7 @@ reservation_id|hotel|booked_by|status|status_description
 3746|GSHG Singapore|Sophia Yeoh|Checked Out|Checked out: the stay is finished
 3747|GSHG Bangkok|Thomas Yeoh|Checked Out|Checked out: the stay is finished
 3748|GSHG Bangkok|Umairah Yeoh|Checked Out|Checked out: the stay is finished
-3749|GSHG Kuala Lumpur|Vincent Yeoh|Checked Out|Checked out: the stay is finished
+3749|GSHG Kuala Lumpur|Vincent Yeoh|Cancelled|Cancelled: the booking was called off
 3750|GSHG Kuala Lumpur|Wan Ying Yeoh|Checked Out|Checked out: the stay is finished
 3751|GSHG Kuala Lumpur|Xavier Yeoh|Checked Out|Checked out: the stay is finished
 3752|GSHG Kuala Lumpur|Yasmin Yeoh|Checked Out|Checked out: the stay is finished
@@ -1794,7 +1794,7 @@ reservation_id|hotel|booked_by|status|status_description
 3757|GSHG Singapore|Dev Yeoh|Checked Out|Checked out: the stay is finished
 3758|GSHG Singapore|Elaine Yeoh|Checked Out|Checked out: the stay is finished
 3759|GSHG Bangkok|Faizal Yeoh|Checked Out|Checked out: the stay is finished
-3760|GSHG Kuala Lumpur|Grace Yeoh|Checked Out|Checked out: the stay is finished
+3760|GSHG Kuala Lumpur|Grace Yeoh|Cancelled|Cancelled: the booking was called off
 3761|GSHG Kuala Lumpur|Aiman Foo|Checked Out|Checked out: the stay is finished
 3762|GSHG Kuala Lumpur|Mei Ling Foo|Checked Out|Checked out: the stay is finished
 3763|GSHG Kuala Lumpur|Ravi Foo|Checked Out|Checked out: the stay is finished
@@ -1802,7 +1802,7 @@ reservation_id|hotel|booked_by|status|status_description
 3765|GSHG Penang|Jason Foo|Checked Out|Checked out: the stay is finished
 3766|GSHG Penang|Nur Foo|Checked Out|Checked out: the stay is finished
 3767|GSHG Singapore|Kavitha Foo|Checked Out|Checked out: the stay is finished
-3768|GSHG Singapore|Wei Jie Foo|Checked Out|Checked out: the stay is finished
+3768|GSHG Singapore|Wei Jie Foo|Cancelled|Cancelled: the booking was called off
 3769|GSHG Singapore|Hannah Foo|Checked Out|Checked out: the stay is finished
 3770|GSHG Bangkok|Arif Foo|Checked Out|Checked out: the stay is finished
 3771|GSHG Kuala Lumpur|Chloe Foo|Checked Out|Checked out: the stay is finished
@@ -1810,10 +1810,10 @@ reservation_id|hotel|booked_by|status|status_description
 3773|GSHG Kuala Lumpur|Farah Foo|Checked Out|Checked out: the stay is finished
 3774|GSHG Kuala Lumpur|Ganesh Foo|Checked Out|Checked out: the stay is finished
 3775|GSHG Kuala Lumpur|Hui Wen Foo|Checked Out|Checked out: the stay is finished
-3776|GSHG Penang|Imran Foo|Checked Out|Checked out: the stay is finished
+3776|GSHG Penang|Imran Foo|Cancelled|Cancelled: the booking was called off
 3777|GSHG Penang|Jia Hui Foo|Checked Out|Checked out: the stay is finished
 3778|GSHG Singapore|Kelvin Foo|Checked Out|Checked out: the stay is finished
-3779|GSHG Singapore|Lakshmi Foo|Checked Out|Checked out: the stay is finished
+3779|GSHG Singapore|Lakshmi Foo|NoShow|No-show: the guest did not arrive by the check-in deadline
 3780|GSHG Bangkok|Marcus Foo|Checked Out|Checked out: the stay is finished
 3781|GSHG Bangkok|Nadia Foo|Checked Out|Checked out: the stay is finished
 3782|GSHG Kuala Lumpur|Oliver Foo|Checked Out|Checked out: the stay is finished
@@ -1821,7 +1821,7 @@ reservation_id|hotel|booked_by|status|status_description
 3784|GSHG Kuala Lumpur|Qistina Foo|Checked Out|Checked out: the stay is finished
 3785|GSHG Kuala Lumpur|Rizal Foo|Checked Out|Checked out: the stay is finished
 3786|GSHG Penang|Sophia Foo|Checked Out|Checked out: the stay is finished
-3787|GSHG Penang|Thomas Foo|Checked Out|Checked out: the stay is finished
+3787|GSHG Penang|Thomas Foo|Cancelled|Cancelled: the booking was called off
 3788|GSHG Penang|Umairah Foo|Checked Out|Checked out: the stay is finished
 3789|GSHG Singapore|Vincent Foo|Checked Out|Checked out: the stay is finished
 3790|GSHG Singapore|Wan Ying Foo|Checked Out|Checked out: the stay is finished
@@ -1829,12 +1829,12 @@ reservation_id|hotel|booked_by|status|status_description
 3792|GSHG Bangkok|Yasmin Foo|Checked Out|Checked out: the stay is finished
 3793|GSHG Kuala Lumpur|Zul Foo|Checked Out|Checked out: the stay is finished
 3794|GSHG Kuala Lumpur|Amelia Foo|Checked Out|Checked out: the stay is finished
-3795|GSHG Kuala Lumpur|Bryan Foo|Checked Out|Checked out: the stay is finished
+3795|GSHG Kuala Lumpur|Bryan Foo|Cancelled|Cancelled: the booking was called off
 3796|GSHG Kuala Lumpur|Charmaine Foo|Checked Out|Checked out: the stay is finished
 3797|GSHG Kuala Lumpur|Dev Foo|Checked Out|Checked out: the stay is finished
 3798|GSHG Penang|Elaine Foo|Checked Out|Checked out: the stay is finished
 3799|GSHG Penang|Faizal Foo|Checked Out|Checked out: the stay is finished
-3800|GSHG Penang|Grace Foo|Checked Out|Checked out: the stay is finished
+3800|GSHG Penang|Grace Foo|Cancelled|Cancelled: the booking was called off
 3801|GSHG Singapore|Aiman Liew|Checked Out|Checked out: the stay is finished
 3802|GSHG Singapore|Mei Ling Liew|Checked Out|Checked out: the stay is finished
 3803|GSHG Bangkok|Ravi Liew|Checked Out|Checked out: the stay is finished
@@ -1842,7 +1842,7 @@ reservation_id|hotel|booked_by|status|status_description
 3805|GSHG Kuala Lumpur|Jason Liew|Checked Out|Checked out: the stay is finished
 3806|GSHG Kuala Lumpur|Nur Liew|Checked Out|Checked out: the stay is finished
 3807|GSHG Kuala Lumpur|Kavitha Liew|Checked Out|Checked out: the stay is finished
-3808|GSHG Kuala Lumpur|Wei Jie Liew|Checked Out|Checked out: the stay is finished
+3808|GSHG Kuala Lumpur|Wei Jie Liew|Cancelled|Cancelled: the booking was called off
 3809|GSHG Kuala Lumpur|Hannah Liew|Checked Out|Checked out: the stay is finished
 3810|GSHG Penang|Arif Liew|Checked Out|Checked out: the stay is finished
 3811|GSHG Penang|Chloe Liew|Checked Out|Checked out: the stay is finished
@@ -1853,7 +1853,7 @@ reservation_id|hotel|booked_by|status|status_description
 3816|GSHG Kuala Lumpur|Imran Liew|Checked Out|Checked out: the stay is finished
 3817|GSHG Kuala Lumpur|Jia Hui Liew|Checked Out|Checked out: the stay is finished
 3818|GSHG Kuala Lumpur|Kelvin Liew|Checked Out|Checked out: the stay is finished
-3819|GSHG Kuala Lumpur|Lakshmi Liew|Checked Out|Checked out: the stay is finished
+3819|GSHG Kuala Lumpur|Lakshmi Liew|Cancelled|Cancelled: the booking was called off
 3820|GSHG Kuala Lumpur|Marcus Liew|Checked Out|Checked out: the stay is finished
 3821|GSHG Penang|Nadia Liew|Checked Out|Checked out: the stay is finished
 3822|GSHG Penang|Oliver Liew|Checked Out|Checked out: the stay is finished
@@ -1861,7 +1861,7 @@ reservation_id|hotel|booked_by|status|status_description
 3824|GSHG Singapore|Qistina Liew|Checked Out|Checked out: the stay is finished
 3825|GSHG Singapore|Rizal Liew|Checked Out|Checked out: the stay is finished
 3826|GSHG Bangkok|Sophia Liew|Checked Out|Checked out: the stay is finished
-3827|GSHG Kuala Lumpur|Thomas Liew|Checked Out|Checked out: the stay is finished
+3827|GSHG Kuala Lumpur|Thomas Liew|Cancelled|Cancelled: the booking was called off
 3828|GSHG Kuala Lumpur|Umairah Liew|Checked Out|Checked out: the stay is finished
 3829|GSHG Kuala Lumpur|Vincent Liew|Checked Out|Checked out: the stay is finished
 3830|GSHG Kuala Lumpur|Wan Ying Liew|Checked Out|Checked out: the stay is finished
@@ -1869,10 +1869,10 @@ reservation_id|hotel|booked_by|status|status_description
 3832|GSHG Penang|Yasmin Liew|Checked Out|Checked out: the stay is finished
 3833|GSHG Penang|Zul Liew|Checked Out|Checked out: the stay is finished
 3834|GSHG Singapore|Amelia Liew|Checked Out|Checked out: the stay is finished
-3835|GSHG Singapore|Bryan Liew|Checked Out|Checked out: the stay is finished
+3835|GSHG Singapore|Bryan Liew|Cancelled|Cancelled: the booking was called off
 3836|GSHG Bangkok|Charmaine Liew|Checked Out|Checked out: the stay is finished
 3837|GSHG Bangkok|Dev Liew|Checked Out|Checked out: the stay is finished
-3838|GSHG Kuala Lumpur|Elaine Liew|Checked Out|Checked out: the stay is finished
+3838|GSHG Kuala Lumpur|Elaine Liew|NoShow|No-show: the guest did not arrive by the check-in deadline
 3839|GSHG Kuala Lumpur|Faizal Liew|Checked Out|Checked out: the stay is finished
 3840|GSHG Kuala Lumpur|Grace Liew|Checked Out|Checked out: the stay is finished
 3841|GSHG Kuala Lumpur|Aiman Choo|Checked Out|Checked out: the stay is finished
@@ -1880,7 +1880,7 @@ reservation_id|hotel|booked_by|status|status_description
 3843|GSHG Penang|Ravi Choo|Checked Out|Checked out: the stay is finished
 3844|GSHG Penang|Siti Choo|Checked Out|Checked out: the stay is finished
 3845|GSHG Singapore|Jason Choo|Checked Out|Checked out: the stay is finished
-3846|GSHG Singapore|Nur Choo|Checked Out|Checked out: the stay is finished
+3846|GSHG Singapore|Nur Choo|Cancelled|Cancelled: the booking was called off
 3847|GSHG Bangkok|Kavitha Choo|Checked Out|Checked out: the stay is finished
 3848|GSHG Bangkok|Wei Jie Choo|Checked Out|Checked out: the stay is finished
 3849|GSHG Kuala Lumpur|Hannah Choo|Checked Out|Checked out: the stay is finished
@@ -1888,7 +1888,7 @@ reservation_id|hotel|booked_by|status|status_description
 3851|GSHG Kuala Lumpur|Chloe Choo|Checked Out|Checked out: the stay is finished
 3852|GSHG Kuala Lumpur|Daniel Choo|Checked Out|Checked out: the stay is finished
 3853|GSHG Kuala Lumpur|Farah Choo|Checked Out|Checked out: the stay is finished
-3854|GSHG Penang|Ganesh Choo|Checked Out|Checked out: the stay is finished
+3854|GSHG Penang|Ganesh Choo|Cancelled|Cancelled: the booking was called off
 3855|GSHG Penang|Hui Wen Choo|Checked Out|Checked out: the stay is finished
 3856|GSHG Penang|Imran Choo|Checked Out|Checked out: the stay is finished
 3857|GSHG Singapore|Jia Hui Choo|Checked Out|Checked out: the stay is finished
@@ -1896,10 +1896,10 @@ reservation_id|hotel|booked_by|status|status_description
 3859|GSHG Bangkok|Lakshmi Choo|Checked Out|Checked out: the stay is finished
 3860|GSHG Bangkok|Marcus Choo|Checked Out|Checked out: the stay is finished
 3861|GSHG Kuala Lumpur|Nadia Choo|Checked Out|Checked out: the stay is finished
-3862|GSHG Kuala Lumpur|Oliver Choo|Checked Out|Checked out: the stay is finished
+3862|GSHG Kuala Lumpur|Oliver Choo|Cancelled|Cancelled: the booking was called off
 3863|GSHG Kuala Lumpur|Pei Shan Choo|Checked Out|Checked out: the stay is finished
 3864|GSHG Kuala Lumpur|Qistina Choo|Checked Out|Checked out: the stay is finished
-3865|GSHG Kuala Lumpur|Rizal Choo|Checked Out|Checked out: the stay is finished
+3865|GSHG Kuala Lumpur|Rizal Choo|NoShow|No-show: the guest did not arrive by the check-in deadline
 3866|GSHG Penang|Sophia Choo|Checked Out|Checked out: the stay is finished
 3867|GSHG Penang|Thomas Choo|Checked Out|Checked out: the stay is finished
 3868|GSHG Singapore|Umairah Choo|Checked Out|Checked out: the stay is finished
@@ -1907,7 +1907,7 @@ reservation_id|hotel|booked_by|status|status_description
 3870|GSHG Singapore|Wan Ying Choo|Checked Out|Checked out: the stay is finished
 3871|GSHG Bangkok|Xavier Choo|Checked Out|Checked out: the stay is finished
 3872|GSHG Kuala Lumpur|Yasmin Choo|Checked Out|Checked out: the stay is finished
-3873|GSHG Kuala Lumpur|Zul Choo|Checked Out|Checked out: the stay is finished
+3873|GSHG Kuala Lumpur|Zul Choo|Cancelled|Cancelled: the booking was called off
 3874|GSHG Kuala Lumpur|Amelia Choo|Checked Out|Checked out: the stay is finished
 3875|GSHG Kuala Lumpur|Bryan Choo|Checked Out|Checked out: the stay is finished
 3876|GSHG Kuala Lumpur|Charmaine Choo|Checked Out|Checked out: the stay is finished
@@ -1915,7 +1915,7 @@ reservation_id|hotel|booked_by|status|status_description
 3878|GSHG Penang|Elaine Choo|Checked Out|Checked out: the stay is finished
 3879|GSHG Singapore|Faizal Choo|Checked Out|Checked out: the stay is finished
 3880|GSHG Singapore|Grace Choo|Checked Out|Checked out: the stay is finished
-3881|GSHG Singapore|Aiman Tay|Checked Out|Checked out: the stay is finished
+3881|GSHG Singapore|Aiman Tay|Cancelled|Cancelled: the booking was called off
 3882|GSHG Bangkok|Mei Ling Tay|Checked Out|Checked out: the stay is finished
 3883|GSHG Kuala Lumpur|Ravi Tay|Checked Out|Checked out: the stay is finished
 3884|GSHG Kuala Lumpur|Siti Tay|Checked Out|Checked out: the stay is finished
@@ -1926,7 +1926,7 @@ reservation_id|hotel|booked_by|status|status_description
 3889|GSHG Penang|Hannah Tay|Checked Out|Checked out: the stay is finished
 3890|GSHG Singapore|Arif Tay|Checked Out|Checked out: the stay is finished
 3891|GSHG Singapore|Chloe Tay|Checked Out|Checked out: the stay is finished
-3892|GSHG Bangkok|Daniel Tay|Checked Out|Checked out: the stay is finished
+3892|GSHG Bangkok|Daniel Tay|NoShow|No-show: the guest did not arrive by the check-in deadline
 3893|GSHG Bangkok|Farah Tay|Checked Out|Checked out: the stay is finished
 3894|GSHG Kuala Lumpur|Ganesh Tay|Checked Out|Checked out: the stay is finished
 3895|GSHG Kuala Lumpur|Hui Wen Tay|Checked Out|Checked out: the stay is finished
@@ -1939,7 +1939,7 @@ reservation_id|hotel|booked_by|status|status_description
 3902|GSHG Singapore|Oliver Tay|Checked Out|Checked out: the stay is finished
 3903|GSHG Bangkok|Pei Shan Tay|Checked Out|Checked out: the stay is finished
 3904|GSHG Bangkok|Qistina Tay|Checked Out|Checked out: the stay is finished
-3905|GSHG Kuala Lumpur|Rizal Tay|Checked Out|Checked out: the stay is finished
+3905|GSHG Kuala Lumpur|Rizal Tay|Cancelled|Cancelled: the booking was called off
 3906|GSHG Kuala Lumpur|Sophia Tay|Checked Out|Checked out: the stay is finished
 3907|GSHG Kuala Lumpur|Thomas Tay|Checked Out|Checked out: the stay is finished
 3908|GSHG Kuala Lumpur|Umairah Tay|Checked Out|Checked out: the stay is finished
@@ -1947,7 +1947,7 @@ reservation_id|hotel|booked_by|status|status_description
 3910|GSHG Penang|Wan Ying Tay|Checked Out|Checked out: the stay is finished
 3911|GSHG Penang|Xavier Tay|Checked Out|Checked out: the stay is finished
 3912|GSHG Penang|Yasmin Tay|Checked Out|Checked out: the stay is finished
-3913|GSHG Singapore|Zul Tay|Checked Out|Checked out: the stay is finished
+3913|GSHG Singapore|Zul Tay|Cancelled|Cancelled: the booking was called off
 3914|GSHG Singapore|Amelia Tay|Checked Out|Checked out: the stay is finished
 3915|GSHG Bangkok|Bryan Tay|Checked Out|Checked out: the stay is finished
 3916|GSHG Bangkok|Charmaine Tay|Checked Out|Checked out: the stay is finished
@@ -1955,10 +1955,10 @@ reservation_id|hotel|booked_by|status|status_description
 3918|GSHG Kuala Lumpur|Elaine Tay|Checked Out|Checked out: the stay is finished
 3919|GSHG Kuala Lumpur|Faizal Tay|Checked Out|Checked out: the stay is finished
 3920|GSHG Kuala Lumpur|Grace Tay|Checked Out|Checked out: the stay is finished
-3921|GSHG Kuala Lumpur|Aiman Leong|Checked Out|Checked out: the stay is finished
+3921|GSHG Kuala Lumpur|Aiman Leong|Cancelled|Cancelled: the booking was called off
 3922|GSHG Penang|Mei Ling Leong|Checked Out|Checked out: the stay is finished
 3923|GSHG Penang|Ravi Leong|Checked Out|Checked out: the stay is finished
-3924|GSHG Singapore|Siti Leong|Checked Out|Checked out: the stay is finished
+3924|GSHG Singapore|Siti Leong|NoShow|No-show: the guest did not arrive by the check-in deadline
 3925|GSHG Singapore|Jason Leong|Checked Out|Checked out: the stay is finished
 3926|GSHG Singapore|Nur Leong|Checked Out|Checked out: the stay is finished
 3927|GSHG Bangkok|Kavitha Leong|Checked Out|Checked out: the stay is finished
@@ -1966,7 +1966,7 @@ reservation_id|hotel|booked_by|status|status_description
 3929|GSHG Kuala Lumpur|Hannah Leong|Checked Out|Checked out: the stay is finished
 3930|GSHG Kuala Lumpur|Arif Leong|Checked Out|Checked out: the stay is finished
 3931|GSHG Kuala Lumpur|Chloe Leong|Checked Out|Checked out: the stay is finished
-3932|GSHG Kuala Lumpur|Daniel Leong|Checked Out|Checked out: the stay is finished
+3932|GSHG Kuala Lumpur|Daniel Leong|Cancelled|Cancelled: the booking was called off
 3933|GSHG Penang|Farah Leong|Checked Out|Checked out: the stay is finished
 3934|GSHG Penang|Ganesh Leong|Checked Out|Checked out: the stay is finished
 3935|GSHG Singapore|Hui Wen Leong|Checked Out|Checked out: the stay is finished
@@ -1974,7 +1974,7 @@ reservation_id|hotel|booked_by|status|status_description
 3937|GSHG Singapore|Jia Hui Leong|Checked Out|Checked out: the stay is finished
 3938|GSHG Bangkok|Kelvin Leong|Checked Out|Checked out: the stay is finished
 3939|GSHG Kuala Lumpur|Lakshmi Leong|Checked Out|Checked out: the stay is finished
-3940|GSHG Kuala Lumpur|Marcus Leong|Checked Out|Checked out: the stay is finished
+3940|GSHG Kuala Lumpur|Marcus Leong|Cancelled|Cancelled: the booking was called off
 3941|GSHG Kuala Lumpur|Nadia Leong|Checked Out|Checked out: the stay is finished
 3942|GSHG Kuala Lumpur|Oliver Leong|Checked Out|Checked out: the stay is finished
 3943|GSHG Kuala Lumpur|Pei Shan Leong|Checked Out|Checked out: the stay is finished
