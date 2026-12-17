@@ -1,0 +1,34 @@
+# M4 Changes, cancellations and no-shows: constraint, procedure, function, trigger, optimisation, queries xxii-xxviii
+
+Owner slot: M4  (Melvin)
+Blocked by: none (needs `lim/design-v2` and `lim/harness` merged to `main` first: PRs #9, #10); the optimisation part waits for Lim's choice (spec section 3)
+Touches: `M4_Changes_Cancellations_NoShows/M4_objects.sql`, `M4_Changes_Cancellations_NoShows/M4_tests.sql` (from `M4_tests.todo.sql`), `M4_Changes_Cancellations_NoShows/M4_queries.sql`, `M4_Changes_Cancellations_NoShows/results/`, `M4_Changes_Cancellations_NoShows/M4_viva.md`
+
+## What
+Brief: "A cancellation made less than 48 hours before the scheduled check-in time incurs a charge equal to the first night's room rate" and "Guests may change their stay dates or room category, subject to availability and any price difference." Build `CK_RESERVATION_status`, `fn_CancellationCharge`, `usp_CancelReservation` (status first, then the CANCELLATION subtype row, D6) and `trg_Stay_LogChange` (logs to RESERVATION_CHANGE and re-prices STAY_NIGHT), the chosen W10 strategy, then queries xxii-xxviii. Full spec: `docs/plans/tickets/M4-spec.md`.
+
+## Acceptance tests
+Each is a numbered block in `M4_tests.sql` (start from `M4_tests.todo.sql`) that prints `PASS n` or `FAIL n`; `scripts/verify.sh` must exit 0.
+- [ ] T1-T2 `CK_RESERVATION_status`: 'Unknown' -> error contains "CK_RESERVATION_status"; Pending -> Confirmed accepted
+- [ ] T3 `fn_CancellationCharge(1019, ...)`: 2027-02-09 20:00 -> 418.00; 2027-02-08 14:00 (exactly 48 h) -> 0.00; 2027-01-05 -> 0.00
+- [ ] T4 `usp_CancelReservation` 1019 at 2027-02-09 20:00 -> OUTPUT 418.00, status Cancelled, CANCELLATION row 418.00
+- [ ] T5 `usp_CancelReservation` 1020 at 2027-01-05 10:00 -> 0.00
+- [ ] T6-T7 cancel 1001 (Checked Out) or 1019 after check-in time -> error contains "cannot be cancelled", nothing changed
+- [ ] T8 stay 5022 checkout +1 day -> RESERVATION_CHANGE row, price_difference 572.00, 4 nights
+- [ ] T9 stay 5022 Family -> Suite -> price_difference 1254.00, nights total 2970.00
+- [ ] T10 update of `accessible_requested` only -> no change row
+- [ ] T11 change stay 5001 (Checked Out) -> error contains "cannot be changed"
+- [ ] T12 move stay 5022 to Jan 2028 -> error contains "no rate"
+- [ ] T13 one UPDATE of 5022 and 5023 -> two change rows (572.00 and 275.00)
+- [ ] T14 (add after Lim's decision) the optimisation is in place and kept in sync
+
+## Done when
+- [ ] Acceptance tests pass in CI.
+- [ ] `gshg-sql-review` pass with no blocking findings.
+- [ ] Optimisation before/after evidence saved in `results/`.
+- [ ] Queries xxii-xxviii run with results saved; plain SQL only; xxvii states its rate formula.
+- [ ] Report section drafted (`report-section` skill) and viva sheet written.
+- [ ] First commit by 29 Dec (D2 fallback), done by 2 Jan.
+
+## Notes
+Lecture: W2 s17-29 (EER subtypes), W5, W6 (audit trigger, `labs/lab7.sql`), W10. Decisions: D2, D6, D11, D12; DECISION FOR LIM on the optimisation (spec section 3). Glossary terms used: cancellation, no-show, cancellation rate, active stay.
