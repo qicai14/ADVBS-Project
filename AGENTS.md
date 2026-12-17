@@ -8,7 +8,7 @@ The brief (`brief/assignment-brief.md`, from `brief/*.docx`) wins over every oth
 
 ## Verify
 - `scripts/verify.sh` (Mac/Linux, Docker) or `scripts/verify.ps1` (Windows: local SQL Server, or `-Container gshg-sql`).
-  It rebuilds the database and runs `sql/01_tables.sql`, `sql/02_data.sql`, `M1_objects.sql`, the other `M#_objects.sql`, then every `M#_tests.sql`. Exit 0 means no error and no `FAIL` line. Stub files are skipped.
+  It rebuilds the base database `GSHG` (`sql/01_tables.sql`, `sql/02_data.sql`), then, when `sql/opt/` exists, the optimisation copy `GSHG_OPT` (`sql/opt/00_create_opt_db.sql`, `sql/opt/01_volume_data.sql`, every `M#_optimisation.sql`; D13), then `M1_objects.sql`, the other `M#_objects.sql`, `sql/04_base_tests.sql` and every `M#_tests.sql`. Exit 0 means no error and no `FAIL` line. Stub files are skipped.
 - CI runs the same script on every pull request. Show the verify output as evidence when you say SQL works.
 - After editing `.agents/skills/`, run `scripts/sync-skills.sh` (or `.ps1`); CI fails if `.claude/skills` differs.
 

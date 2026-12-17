@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 function Fail($msg) { Write-Host "VERIFY FAILED: $msg"; exit 1 }
 
 # ---- 1. Static checks --------------------------------------------------------
-$sqlFiles = @(Get-ChildItem sql/*.sql) + @(Get-ChildItem -Path . -Directory -Filter "M*_*" | ForEach-Object { Get-ChildItem $_.FullName -Filter *.sql })
+$sqlFiles = @(Get-ChildItem sql/*.sql) + @(Get-ChildItem sql/opt/*.sql -ErrorAction SilentlyContinue) + @(Get-ChildItem -Path . -Directory -Filter "M*_*" | ForEach-Object { Get-ChildItem $_.FullName -Filter *.sql })
 $nonAscii = $sqlFiles | Where-Object { [IO.File]::ReadAllBytes($_.FullName) | Where-Object { $_ -gt 127 } | Select-Object -First 1 }
 if ($nonAscii) { Fail "non-ASCII characters in: $($nonAscii.Name -join ', ') (docs/sql-conventions.md)" }
 
@@ -58,9 +58,18 @@ function Test-Stub([string]$File) {
     return -not ($t -match '\S')
 }
 
+# Order: base GSHG (01, 02); then GSHG_OPT (D13), copied from that fresh base
+# before any member object, its volume data and each member's optimisation;
+# then member objects, base tests and member tests on GSHG.
 $files = @("sql/01_tables.sql", "sql/02_data.sql")
-$candidates = @(Get-ChildItem -Path M1_*/M1_objects.sql) +
+$candidates = @()
+if (Test-Path sql/opt/00_create_opt_db.sql) {
+    $candidates += @(Get-ChildItem -Path sql/opt/*.sql | Where-Object { $_.Name -match '^\d\d_' } | Sort-Object Name) +
+                   @(Get-ChildItem -Path M*_*/M*_optimisation.sql -ErrorAction SilentlyContinue | Sort-Object FullName)
+}
+$candidates += @(Get-ChildItem -Path M1_*/M1_objects.sql) +
               @(Get-ChildItem -Path M*_*/M*_objects.sql | Where-Object { $_.Name -ne "M1_objects.sql" } | Sort-Object FullName) +
+              @(Get-ChildItem -Path sql/04_base_tests.sql -ErrorAction SilentlyContinue) +
               @(Get-ChildItem -Path M*_*/M*_tests.sql | Sort-Object FullName)
 foreach ($c in $candidates) {
     $rel = (Resolve-Path -Relative $c.FullName) -replace "^\.[\\/]", "" -replace "\\", "/"
