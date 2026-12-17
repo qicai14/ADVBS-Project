@@ -11,10 +11,13 @@
    your objects until every line prints PASS. Change a test only if the
    spec changes; add your own tests at the end.
 
-   Run after sql/01_tables.sql, sql/02_data.sql, sql/03_volume_data.sql,
+   Run on the base GSHG (demo data, no volume rows) after sql/01_tables.sql,
+   sql/02_data.sql,
    M1_objects.sql and M2_objects.sql. Each test runs in its own
    transaction and is always rolled back. Every test prints PASS or FAIL.
    Ages are whole years on the stay's check-in date (GLOSSARY.md).
+   The age_category optimisation is NOT tested here: it lives in the
+   separate database GSHG_OPT (D13), checked by M2_optimisation.sql.
    ===================================================================== */
 
 USE GSHG;
@@ -70,24 +73,20 @@ BEGIN CATCH
 END CATCH;
 GO
 
-/* ---------- Test 4: optimisation column is filled for existing occupants ----------
-   M2_objects.sql adds STAY_OCCUPANT.age_category and backfills it. */
+/* ---------- Test 4: second constraint rejects a malformed email ----------
+   CK_GUEST_email: email is NULL (children) or looks like name@domain.tld. */
+BEGIN TRANSACTION;
 BEGIN TRY
-    DECLARE @ok INT = 0;
-    SELECT @ok = COUNT(*)
-    FROM   STAY_OCCUPANT
-    WHERE  (stay_id = 5002 AND guest_id = 4  AND age_category = N'Child')
-       OR  (stay_id = 5002 AND guest_id = 5  AND age_category = N'Infant')
-       OR  (stay_id = 5004 AND guest_id = 9  AND age_category = N'Teen')
-       OR  (stay_id = 5010 AND guest_id = 16 AND age_category = N'Adult');
-    IF @ok = 4 AND NOT EXISTS (SELECT 1 FROM STAY_OCCUPANT WHERE age_category IS NULL)
-        PRINT 'PASS 4  age_category backfilled for every occupant';
-    ELSE
-        PRINT 'FAIL 4  age_category: ' + CAST(@ok AS VARCHAR(2)) + ' of 4 sample rows right, or some rows NULL';
+    INSERT INTO GUEST (full_name, dob, email) VALUES (N'Bad Email', '1990-01-01', N'not-an-email');
+    PRINT 'FAIL 4  malformed email was accepted';
 END TRY
 BEGIN CATCH
-    PRINT 'FAIL 4  raised: ' + ERROR_MESSAGE();
+    IF ERROR_MESSAGE() LIKE '%CK_GUEST_email%'
+        PRINT 'PASS 4  malformed email rejected by CK_GUEST_email';
+    ELSE
+        PRINT 'FAIL 4  unexpected: ' + ERROR_MESSAGE();
 END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
 /* ---------- Test 5: usp_AddOccupant adds a child to a room with an adult ----------
@@ -98,7 +97,7 @@ BEGIN TRY
     DECLARE @cat NVARCHAR(10), @rc INT;
     EXEC @rc = usp_AddOccupant @stay_id = 5024, @guest_id = 26, @age_category = @cat OUTPUT;
     IF @rc = 0 AND @cat = N'Child'
-       AND EXISTS (SELECT 1 FROM STAY_OCCUPANT WHERE stay_id = 5024 AND guest_id = 26 AND age_category = N'Child')
+       AND EXISTS (SELECT 1 FROM STAY_OCCUPANT WHERE stay_id = 5024 AND guest_id = 26)
         PRINT 'PASS 5  usp_AddOccupant added guest 26 as Child';
     ELSE
         PRINT 'FAIL 5  usp_AddOccupant: rc=' + ISNULL(CAST(@rc AS VARCHAR(5)), 'NULL') + ' category=' + ISNULL(@cat, 'NULL');
@@ -207,15 +206,14 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
-/* ---------- Test 12: a direct INSERT (not through the procedure) still gets age_category ----------
-   Guest 27 (born 2020-12-25) is 6 on 20 Feb 2027 -> Child. */
+/* ---------- Test 12: CK_GUEST_email accepts a NULL email (a child) ----------
+   Guest 27 (born 2020-12-25) is a child with no email; a direct INSERT of
+   the child next to adult guest 29 in stay 5024 is also accepted. */
 BEGIN TRANSACTION;
 BEGIN TRY
+    INSERT INTO GUEST (full_name, dob, email) VALUES (N'Child No Email', '2019-05-05', NULL);
     INSERT INTO STAY_OCCUPANT (stay_id, guest_id) VALUES (5024, 27);
-    IF (SELECT age_category FROM STAY_OCCUPANT WHERE stay_id = 5024 AND guest_id = 27) = N'Child'
-        PRINT 'PASS 12 trigger filled age_category on a direct insert';
-    ELSE
-        PRINT 'FAIL 12 age_category not filled on a direct insert';
+    PRINT 'PASS 12 NULL email accepted; direct child insert next to an adult accepted';
 END TRY
 BEGIN CATCH
     PRINT 'FAIL 12 raised: ' + ERROR_MESSAGE();

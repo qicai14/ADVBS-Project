@@ -10,7 +10,8 @@
    (replacing the stub), run scripts/verify.sh (or verify.ps1), and fix
    your objects until every line prints PASS.
 
-   Run after sql/01_tables.sql, sql/02_data.sql, sql/03_volume_data.sql,
+   Run on the base GSHG (demo data, no volume rows) after sql/01_tables.sql,
+   sql/02_data.sql,
    M1_objects.sql and M5_objects.sql. Each test runs in its own
    transaction and is always rolled back. Every test prints PASS or FAIL.
    Outstanding balance (design/erd.md assumption 8):
@@ -273,11 +274,6 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
-/* ---------- Test 15: PAYMENT is split into yearly partitions (optimisation) ---------- */
-IF (SELECT COUNT(DISTINCT p.partition_number)
-    FROM   sys.partitions p
-    WHERE  p.object_id = OBJECT_ID('dbo.PAYMENT') AND p.index_id IN (0, 1)) >= 3
-    PRINT 'PASS 15 PAYMENT is partitioned by year';
-ELSE
-    PRINT 'FAIL 15 PAYMENT is not partitioned';
-GO
+/* Test 15 (PAYMENT partitioned) moved to M5_optimisation.sql: the
+   partitioning is simulated in GSHG_OPT only (D13); base PAYMENT keeps its
+   clustered primary key. */

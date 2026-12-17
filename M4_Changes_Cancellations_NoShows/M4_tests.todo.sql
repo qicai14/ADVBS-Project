@@ -8,10 +8,12 @@
    file is skipped and cannot break CI. When your objects are ready:
      git mv M4_Changes_Cancellations_NoShows/M4_tests.todo.sql M4_Changes_Cancellations_NoShows/M4_tests.sql
    (replacing the stub), run scripts/verify.sh (or verify.ps1), and fix
-   your objects until every line prints PASS. Add a test for your
-   optimisation once Lim has chosen it (spec section 3).
+   your objects until every line prints PASS. The optimisation is not
+   tested here: it lives in the separate database GSHG_OPT (D13), checked
+   by M4_optimisation.sql.
 
-   Run after sql/01_tables.sql, sql/02_data.sql, sql/03_volume_data.sql,
+   Run on the base GSHG (demo data, no volume rows) after sql/01_tables.sql,
+   sql/02_data.sql,
    M1_objects.sql and M4_objects.sql. Each test runs in its own
    transaction and is always rolled back. Every test prints PASS or FAIL.
    Rates used (period from 2026-07-01, Flexible plan, KL):
@@ -252,4 +254,31 @@ BEGIN CATCH
     PRINT 'FAIL 13 raised: ' + ERROR_MESSAGE();
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- Test 14: second constraint rejects a change that changes nothing ----------
+   CK_RESERVATION_CHANGE_real: new check-out after new check-in, and at
+   least one of dates or category differs. */
+BEGIN TRANSACTION;
+BEGIN TRY
+    INSERT INTO RESERVATION_CHANGE (stay_id, old_category_id, new_category_id, old_checkin, old_checkout,
+                                    new_checkin, new_checkout, price_difference)
+    VALUES (5022, 3, 3, '2027-03-01 14:00', '2027-03-04 12:00', '2027-03-01 14:00', '2027-03-04 12:00', 0);
+    PRINT 'FAIL 14 no-op change row accepted';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%CK_RESERVATION_CHANGE%'
+        PRINT 'PASS 14 no-op change rejected by CK_RESERVATION_CHANGE_real';
+    ELSE
+        PRINT 'FAIL 14 unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- Test 15: the existing logged changes satisfy the constraint ---------- */
+IF EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_RESERVATION_CHANGE_real' AND is_not_trusted = 0)
+   AND (SELECT COUNT(*) FROM RESERVATION_CHANGE) >= 1
+    PRINT 'PASS 15 CK_RESERVATION_CHANGE_real is trusted (WITH CHECK) over the seed changes';
+ELSE
+    PRINT 'FAIL 15 CK_RESERVATION_CHANGE_real missing or not checked against existing rows';
 GO
