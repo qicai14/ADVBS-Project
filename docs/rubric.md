@@ -63,4 +63,15 @@ Paraphrased from the recording (`ADVBS-Assignment-Tips-17Nov-Lecture.wav`, whisp
 
 ## Lecture recording tips
 
-TODO: tips from the ten lecture recordings (24 Sep - 9 Dec), with timestamps. Filled by the transcription pass (plan Phase 0b).
+High-confidence points from the ten recorded lectures (24 Sep - 9 Dec) that bear on marking. Full table with timestamps, conflicts and open questions: `docs/lecture-tips.md`.
+
+- **Explain everything.** Work that cannot be explained fails; he may ask for a live code change. Each member brings a laptop and runs their own database, procedure and trigger (22 Oct, 29 Oct, 24 Nov).
+- **Marks are individual.** Even workload and good explanations give equal marks; inactive or weak members are marked down (24 Nov 1:12).
+- **Procedure must do a task** (charge calculation, overlap check, no-show update); a plain `SELECT *` procedure scores zero (15 Oct 1:34:55). One procedure and one trigger per member, each different; constraints: at least one each, more earns more, including FK `ON DELETE`/`ON UPDATE` (29 Oct 0:02).
+- **Every query must return rows**, or he assumes it is wrong. Queries are SELECT/JOIN only; query 5 uses ROLLUP or CUBE and each member must say which is better and why (22 Oct 0:52; 24 Nov 1:06). The 7th query is our own, useful to hotel management.
+- **Design part:** ERD only, no dictionary or normalisation steps; constraint, procedure, trigger and optimisation are explained, no code. Show bridge entities for M:N, one/many marks on every line, no fan or chasm trap; the design must match the final system (24 Sep, 1 Oct, 29 Oct).
+- **Implementation part:** screenshot code (not paste; Turnitin), add the SSMS database diagram, show test data and before/after results, label your name (29 Oct 0:07-0:11; 24 Nov 1:04).
+- **Optimisation:** one strategy per member, all different (combine 1:1, duplicate non-key attribute or FK, repeating group of at most two, horizontal or vertical partition, index); built in a separate database to simulate it; prove it is faster and state the trade-off. Needs enough rows to show an effect (29 Oct 0:14, 0:23; 9 Dec 0:07-0:32).
+- **Data:** about 10-15 rows per table (up to 20), varied: cancellations under 48 h, discounts, extra services, no-shows, refunds (15 Oct 1:27; 29 Oct 0:15).
+- **Submission:** one Word (or PDF) document per group plus a zip of all `.sql` files, through Moodle. Submission 3 Jan and presentation weeks of 4 and 11 Jan per 15 Oct 1:13 (conflicts with D1; unresolved).
+- **Vocabulary he marks:** supertype/subtype, discriminator, disjoint/overlap, total/partial, fan trap, chasm trap, bridge entity, AFTER vs INSTEAD OF, shared (read) vs exclusive (write) lock; `SELECT` not "read", never `GRANT ALL`.
