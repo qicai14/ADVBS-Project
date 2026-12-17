@@ -50,3 +50,8 @@ Smaller: M2 "duplicated attribute" is really derived data (judge C); M4 category
 > Run scripts/verify.sh and re-run the judge agent against docs/rubric.md.
 > Refresh the PR bodies, then draft the next report sections with doc-writer.
 > Do not merge, post issues, or touch main; commit with no Claude attribution.
+
+## Update 18 Dec, end of autopilot
+- Judge pass 2 (`docs/plans/judge-2026-12-18.md`, last section): M1 is about 90%; the group is about 55% until M2/M4/M5 are built. Every remaining top fix needs Lim.
+- The stack merges cleanly: #10 now contains #9, and #11 contains both. Merge #9 → #10 → #11 in order; CI is green on #9 and #10.
+- The autopilot log, with every decision made without Lim, is at `~/Projects/ADVBS/autopilot-log.md` (outside the repo).
