@@ -27,7 +27,7 @@ Everything outside your folder. If something there is wrong or missing (a table,
 ## How to run (SSMS 22)
 
 1. Open and run `sql/01_tables.sql` (creates the `GSHG` database from scratch, with the group's base rules).
-2. Run `sql/02_data.sql` (scenario test data; the header lists every scenario), then `sql/03_volume_data.sql` (about 2,000 generated past stays for optimisation evidence).
+2. Run `sql/02_data.sql` (scenario test data, 10-20 rows per table; the header lists every scenario). Optimisation work uses a separate database (D13): right after 01 and 02, run `sql/opt/00_create_opt_db.sql` (copies GSHG to `GSHG_OPT`) and `sql/opt/01_volume_data.sql` (about 2,000 generated past stays, `GSHG_OPT` only), then each `M#_*/M#_optimisation.sql`.
 3. Run `M1_Reservations_Availability/M1_objects.sql` (it adds a column your scripts may rely on), then your own `M#_objects.sql`, then your queries and tests. `sql/04_base_tests.sql` tests the base rules.
 
 Rerun steps 1–3 any time to get a clean database. The test data's "today" is 19 Oct 2026: use a `@as_of DATE = '2026-10-19'` parameter, not `GETDATE()`, in date-sensitive queries.

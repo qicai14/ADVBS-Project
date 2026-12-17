@@ -1,7 +1,7 @@
 /* =====================================================================
    02_data.sql  -  GSHG test data
    Owner: Lim Qi Cai (shared base script, group work; only Lim edits it)
-   Run after 01_tables.sql, then 03_volume_data.sql. Valid data only:
+   Run after 01_tables.sql. Valid data only:
    rows that must be REJECTED (overlaps, over-occupancy, maintenance
    clashes) belong in each member's own tests script.
 
@@ -23,7 +23,7 @@
      nightly rate; infants under 2 are free (vw_StayNightCharge).
    - Service charges are computed by trg_ReservationService_Charge.
    - IDs are fixed so scripts can refer to them: reservations 1001+,
-     stays 5001+. The generated history in 03_volume_data.sql uses
+     stays 5001+. The generated history in sql/opt/01_volume_data.sql (GSHG_OPT only) uses
      guests 101+, reservations 2001+ and stays 10001+.
 
    Scenarios built in (reservation IDs):

@@ -37,7 +37,9 @@
 
    NOT here: each member's constraint, denormalisation, procedure,
    function and trigger (M1_.. to M5_.. folders). M1_objects.sql adds
-   STAY.hotel_id (M1's W10 strategy).
+   STAY.hotel_id (M1's W10 strategy). No volume data and no optimisation
+   experiments here: those run in the separate database GSHG_OPT
+   (sql/opt/, decision D13).
    ===================================================================== */
 
 USE master;
@@ -388,7 +390,8 @@ GO
    Supporting indexes. SQL Server indexes PK and UNIQUE columns only;
    these cover the FK lookups and date-range searches the triggers and
    queries make. RESERVATION(hotel_id) and STAY(hotel_id) are left
-   unindexed on purpose: M1's W10 comparison measures that path.
+   unindexed on purpose: M1's W10 comparison (in GSHG_OPT) measures that
+   path.
    ===================================================================== */
 
 CREATE INDEX IX_STAY_room_dates         ON STAY (room_id, scheduled_checkin) INCLUDE (scheduled_checkout, reservation_id);

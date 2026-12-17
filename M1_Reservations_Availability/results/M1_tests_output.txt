@@ -1,8 +1,8 @@
 Changed database context to 'GSHG'.
-PASS 1  valid 3-room booking: reservation 3950, total RM 3102.00
+PASS 1  valid 3-room booking: reservation 1024, total RM 3102.00
 PASS 2  overlap rejected, nothing saved: Reservation not created: Room 201 at GSHG Kuala Lumpur is already booked from 2027-02-10 14:00 to 2027-02-14 12:00 (stay 5020).
 PASS 3  overlapping update rejected: Room 201 at GSHG Kuala Lumpur is already booked from 2027-02-10 14:00 to 2027-02-14 12:00 (stay 5020).
-PASS 4  back-to-back stay accepted (reservation 3952)
+PASS 4  back-to-back stay accepted (reservation 1026)
 PASS 5  overlap with a cancelled stay accepted
 PASS 6  wrong-hotel room rejected: Room 101 (GSHG Singapore) is not a room of GSHG Kuala Lumpur, the hotel of this reservation.
 PASS 7  CK_STAY_dates rejected check-out = check-in

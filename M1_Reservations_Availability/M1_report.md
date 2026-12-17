@@ -117,7 +117,7 @@ EXEC sp_settriggerorder @triggername = 'trg_Stay_SyncHotel', @order = 'First', @
 
 `trg_Reservation_SyncStayHotel` (section 2.6.1) covers the other direction, when a reservation moves hotel.
 
-To measure the effect, query iv (most-booked category at Kuala Lumpur in 2026) was run twice on SQL Server 2022 after a clean rebuild of the database: once in its final form, which filters on `s.hotel_id` (section 3.6.1), and once in the normalised form kept as a comment in `M1_queries.sql`, which needs the join to RESERVATION:
+To measure the effect, the strategy was simulated in a separate database, as the lecturer asked: `GSHG_OPT` is a copy of the base database with about 2,000 generated past stays added (`sql/opt/00_create_opt_db.sql`, `sql/opt/01_volume_data.sql`), because an optimisation shows no effect on 10-20 demo rows. `M1_optimisation.sql` runs query iv (most-booked category at Kuala Lumpur, 2024-2026) in the normalised form, which needs the join to RESERVATION, then adds `STAY.hotel_id` with its sync triggers and runs the form that filters on `s.hotel_id` (section 3.6.1). The base database `GSHG` keeps the demo data. Normalised form:
 
 ```sql
 SELECT TOP (1) WITH TIES rc.category_name, COUNT(*)
@@ -133,20 +133,20 @@ ORDER BY COUNT(*) DESC;
 
 `SET STATISTICS IO ON` gave the logical reads and `SET SHOWPLAN_TEXT ON` the plans.
 
-*Table 3.3.1: Query iv before and after the M1 optimisation (SQL Server 2022, test data).*
+*Table 3.3.1: Query iv before and after the M1 optimisation (SQL Server 2022, `GSHG_OPT`, 1,974 stays).*
 
 | Measure | Before (normalised, joins RESERVATION) | After (reads `STAY.hotel_id`) |
 |---|---|---|
-| Result | Deluxe, 3 | Deluxe, 3 |
-| Logical reads: STAY | 9 | 9 |
-| Logical reads: RESERVATION | 36 | not read |
-| Logical reads: ROOM_CATEGORY | 2 | 2 |
-| Logical reads: total | 47 | 11 |
+| Result | Deluxe, 282 | Deluxe, 282 |
+| Logical reads: STAY | 15 | 27 |
+| Logical reads: RESERVATION | 16 | not read |
+| Logical reads: ROOM_CATEGORY | 1,690 | 4 |
+| Logical reads: total | 1,721 | 31 |
 | Join operators in the plan | 2 Nested Loops | 1 Nested Loops |
 | Access to RESERVATION | Clustered Index Seek on `PK_RESERVATION`, repeated for each qualifying STAY row (outer reference `s.reservation_id`) | none |
 | Hotel filter | residual predicate `hotel_id = 1` on the RESERVATION seek, checked once per STAY row | predicate `hotel_id = 1` in the Clustered Index Scan of STAY |
 
-Both versions return the same answer. The optimised plan drops a whole Nested Loops join and the seek into RESERVATION, and total logical reads fall from 47 to 11, about 77% fewer. The test data is small, so the absolute numbers are small too. What the comparison shows is that the per-stay lookup into RESERVATION has gone, and that lookup is the cost that grows with the number of stays.
+Both versions return the same answer (`M1_optimisation.sql` checks this and prints PASS). Total logical reads fall from 1,721 to 31: the join to RESERVATION is gone, and with it the per-row lookups into ROOM_CATEGORY that the larger join plan made. STAY itself costs a few more pages after the change, because every row is now four bytes wider; that is part of the trade-off, with the sync triggers' extra write on every insert. Full output: `results/optimisation_query_iv.txt`. Plan details in the table rows below the reads were taken on the earlier small-data run and must be re-checked in SSMS on `GSHG_OPT` before the screenshot.
 
 [Screenshot: execution plans of query iv before/after, SSMS]
 
