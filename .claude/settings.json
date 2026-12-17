@@ -1,5 +1,28 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ],
+    "allow": [
+      "Bash(scripts/verify.sh)",
+      "Bash(./scripts/verify.sh)",
+      "Bash(scripts/sync-skills.sh)",
+      "Bash(scripts/sync-skills.sh --check)",
+      "Bash(docker ps:*)",
+      "Bash(docker logs:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr checks:*)"
+    ]
+  },
   "extraKnownMarketplaces": {
     "academic-research-skills": {
       "source": { "source": "github", "repo": "Imbad0202/academic-research-skills" }
