@@ -1,11 +1,11 @@
 # M4 Changes, cancellations and no-shows: constraint, procedure, function, trigger, optimisation, queries xxii-xxviii
 
 Owner slot: M4  (Melvin)
-Blocked by: none (needs `lim/design-v2` and `lim/harness` merged to `main` first: PRs #9, #10); the optimisation part waits for Lim's choice (spec section 3)
-Touches: `M4_Changes_Cancellations_NoShows/M4_objects.sql`, `M4_Changes_Cancellations_NoShows/M4_tests.sql` (from `M4_tests.todo.sql`), `M4_Changes_Cancellations_NoShows/M4_queries.sql`, `M4_Changes_Cancellations_NoShows/results/`, `M4_Changes_Cancellations_NoShows/M4_viva.md`
+Blocked by: none (needs `lim/design-v2` and `lim/harness` merged to `main` first: PRs #9, #10)
+Touches: `M4_Changes_Cancellations_NoShows/M4_objects.sql`, `M4_Changes_Cancellations_NoShows/M4_optimisation.sql`, `M4_Changes_Cancellations_NoShows/M4_tests.sql` (from `M4_tests.todo.sql`), `M4_Changes_Cancellations_NoShows/M4_queries.sql`, `M4_Changes_Cancellations_NoShows/results/`, `M4_Changes_Cancellations_NoShows/M4_viva.md`
 
 ## What
-Brief: "A cancellation made less than 48 hours before the scheduled check-in time incurs a charge equal to the first night's room rate" and "Guests may change their stay dates or room category, subject to availability and any price difference." Build `CK_RESERVATION_status`, `fn_CancellationCharge`, `usp_CancelReservation` (status first, then the CANCELLATION subtype row, D6) and `trg_Stay_LogChange` (logs to RESERVATION_CHANGE and re-prices STAY_NIGHT), the chosen W10 strategy, then queries xxii-xxviii. Full spec: `docs/plans/tickets/M4-spec.md`.
+Brief: "A cancellation made less than 48 hours before the scheduled check-in time incurs a charge equal to the first night's room rate" and "Guests may change their stay dates or room category, subject to availability and any price difference." Build `CK_RESERVATION_status` and `CK_RESERVATION_CHANGE_real` (two constraints), `fn_CancellationCharge`, `usp_CancelReservation` (status first, then the CANCELLATION subtype row, D6) and `trg_Stay_LogChange` (logs to RESERVATION_CHANGE and re-prices STAY_NIGHT), then simulate the W10 strategy (combining the 1:1 outcome tables into RESERVATION) in the separate database `GSHG_OPT` (D13), and write queries xxii-xxviii (7 of the group's 28), each returning rows on the base data. Full spec: `docs/plans/tickets/M4-spec.md`.
 
 ## Acceptance tests
 Each is a numbered block in `M4_tests.sql` (start from `M4_tests.todo.sql`) that prints `PASS n` or `FAIL n`; `scripts/verify.sh` must exit 0.
@@ -20,15 +20,17 @@ Each is a numbered block in `M4_tests.sql` (start from `M4_tests.todo.sql`) that
 - [ ] T11 change stay 5001 (Checked Out) -> error contains "cannot be changed"
 - [ ] T12 move stay 5022 to Jan 2028 -> error contains "no rate"
 - [ ] T13 one UPDATE of 5022 and 5023 -> two change rows (572.00 and 275.00)
-- [ ] T14 (add after Lim's decision) the optimisation is in place and kept in sync
+- [ ] T14 `CK_RESERVATION_CHANGE_real`: change row with nothing changed -> error contains "CK_RESERVATION_CHANGE"
+- [ ] T15 `CK_RESERVATION_CHANGE_real` trusted (`WITH CHECK`) over the seed changes
+- [ ] `M4_optimisation.sql` in `GSHG_OPT`: PASS same rows before/after; outcome columns filled exactly for Cancelled/NoShow
 
 ## Done when
 - [ ] Acceptance tests pass in CI.
 - [ ] `gshg-sql-review` pass with no blocking findings.
-- [ ] Optimisation before/after evidence saved in `results/`.
-- [ ] Queries xxii-xxviii run with results saved; plain SQL only; xxvii states its rate formula.
-- [ ] Report section drafted (`report-section` skill) and viva sheet written.
+- [ ] Optimisation before/after evidence from `GSHG_OPT` saved in `results/`; base `GSHG` keeps the EER subtypes.
+- [ ] Queries xxii-xxviii run on base data, every one returns rows, results saved; plain SELECT/JOIN only; xxvii states its rate formula.
+- [ ] Report section drafted (`report-section` skill; code as SSMS screenshots) and viva sheet written with the live-modify drills (spec section 6), rehearsed on your own laptop.
 - [ ] First commit by 29 Dec (D2 fallback), done by 2 Jan.
 
 ## Notes
-Lecture: W2 s17-29 (EER subtypes), W5, W6 (audit trigger, `labs/lab7.sql`), W10. Decisions: D2, D6, D11, D12; DECISION FOR LIM on the optimisation (spec section 3). Glossary terms used: cancellation, no-show, cancellation rate, active stay.
+Lecture: W2 s17-29 (EER subtypes), W5, W6 (audit trigger, `labs/lab7.sql`), W10. Decisions: D2, D6, D12, D13 (optimisation revised 18 Dec, spec section 3). Glossary terms used: cancellation, no-show, cancellation rate, active stay.

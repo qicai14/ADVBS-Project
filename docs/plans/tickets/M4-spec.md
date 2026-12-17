@@ -3,7 +3,8 @@
 Owner slot: **M4 Melvin**. Folder: `M4_Changes_Cancellations_NoShows/`. Drafted 18 Dec 2026 for Lim to review; posted as an issue from `M4-issue.md` (D10).
 Read first: `AGENTS.md`, `GLOSSARY.md` (cancellation, no-show, active stay), `design/erd.md` section 2 (the EER outcome subtypes), `docs/sql-conventions.md`, the `member-slot` skill, and `M1_Reservations_Availability/` as the worked example.
 
-Dates: first commit by **29 Dec** (D2 fallback cut-off). Slot done by **2 Jan** (D1).
+Dates: first commit by **29 Dec** (D2 fallback cut-off). Slot done by **2 Jan** (D1; hand-in may be 3 Jan, see D1 DISPUTED).
+Your 7 queries are part of the group's **28** (4 members x 7; M3 dropped).
 
 ## 1. Scope from the brief
 
@@ -21,10 +22,11 @@ Rules already in the base that you build on:
 
 All in `M4_objects.sql`, rerunnable, each with a header comment: owner slot, business rule (quote the brief), inputs, tables, errors.
 
-### 2.1 Constraint: `CK_RESERVATION_status`
-- `CHECK (status IN (N'Pending', N'Confirmed', N'Checked In', N'Checked Out', N'Cancelled', N'NoShow'))` on `RESERVATION`. The base schema leaves this list to you (`01_tables.sql` comment). `NoShow` is added to the brief's five values because of D6.
-- `DROP CONSTRAINT IF EXISTS`, then `ALTER TABLE ... WITH CHECK ADD CONSTRAINT`.
-- Viva angle: the status is also the EER discriminator; without this list a typo such as `Canceled` would silently make a reservation "active" again.
+### 2.1 Constraints (two; the lecturer gives more marks for more than one, 29 Oct 0:02)
+- **`CK_RESERVATION_status`**: `CHECK (status IN (N'Pending', N'Confirmed', N'Checked In', N'Checked Out', N'Cancelled', N'NoShow'))` on `RESERVATION`. The base schema leaves this list to you (`01_tables.sql` comment). `NoShow` is added to the brief's five values because of D6.
+- **`CK_RESERVATION_CHANGE_real`**: a logged change must be a real, valid change ("guests may change their stay dates or room category"): `CHECK (new_checkout > new_checkin AND (old_checkin <> new_checkin OR old_checkout <> new_checkout OR old_category_id <> new_category_id))` on `RESERVATION_CHANGE`. The four seed changes pass (checked 18 Dec).
+- For each: `DROP CONSTRAINT IF EXISTS`, then `ALTER TABLE ... WITH CHECK ADD CONSTRAINT`.
+- Viva angle: the status is also the EER discriminator; without this list a typo such as `Canceled` would silently make a reservation "active" again. The second one guards the audit table your trigger writes, so a bug in the trigger cannot log a no-op change.
 
 ### 2.2 Function (D12): `dbo.fn_CancellationCharge(@reservation_id INT, @cancelled_at DATETIME2(0)) RETURNS DECIMAL(10,2)`
 - First check-in = `MIN(STAY.scheduled_checkin)` of the reservation.
@@ -55,24 +57,23 @@ All in `M4_objects.sql`, rerunnable, each with a header comment: owner slot, bus
 - Tables: reads `inserted`, `deleted`, `RESERVATION`, `ROOM_RATE`; writes `STAY_NIGHT`, `RESERVATION_CHANGE`. This is the W6 "audit" pattern (`labs/lab7.sql` Q2) plus "make changes to other tables" (W6 s21).
 - Why a trigger and not only a procedure: the change is logged whatever path changes the dates (a front-desk UPDATE, a script, another procedure).
 
-## 3. Optimisation strategy (W10): DECISION FOR LIM
+## 3. Optimisation strategy (W10): combining 1:1 relationships, simulated in `GSHG_OPT`
 
-The October plan was **combining 1:1 relationships**: merge `CANCELLATION` and `NO_SHOW` into `RESERVATION` columns. That contradicts D6 and `design/erd.md` v2, which keep them as EER disjoint subtypes with their own tables. The five W10 techniques are taken as: M1 duplicating FK attributes, M2 duplicating non-key attributes, M5 partitioning. Options:
+**Revisited 18 Dec after the lecture recordings.** The optimisation is simulated in the separate database `GSHG_OPT` (D13; lecture 29 Oct: "use a separate database to simulate"), never in the base `GSHG`. That removes the earlier conflict: the October plan (merge the 1:1 outcome tables into RESERVATION) contradicted D6 only while it changed the base schema. In `GSHG_OPT` the base keeps its EER subtypes and the copy shows the denormalised alternative, which is the lecturer's own first technique ("combine 1:1 relationships", 9 Dec 0:07).
 
-| | Option | What M4 builds | Pros | Cons |
-|---|---|---|---|---|
-| A | **Introducing repeating groups** (W10 s17) | `CANCELLATION_MONTHLY (hotel_id, yr, m01 ... m12)`: one row per hotel and year, a fixed group of 12 monthly counts, kept up to date by an AFTER INSERT/DELETE trigger on `CANCELLATION`. Queries xxvi/xxvii read 4 rows per year instead of scanning and grouping every cancellation. | The last unused W10 technique, so the group covers all five distinct strategies. Fits s17's conditions: the number of items (12 months) is known and static. Leaves D6 untouched. | A second trigger for M4 to explain. The group exceeds s17's "typically not more than 10" guide. Derived data can drift if the trigger is bypassed. xxvi must still show ROLLUP, so the "after" version unpivots the 12 columns (`CROSS APPLY (VALUES ...)`), which is harder to read. |
-| B | **Combining 1:1 relationships**, adjusted to D6 | Keep the EER subtypes in the design, but implement them as one table `RESERVATION_OUTCOME (reservation_id PK, status 'Cancelled' or 'NoShow', outcome_at, charge_amount)`, still FK `(reservation_id, status)`. Cancellation-rate and no-show queries read one table. | Literally the technique W10 names (s9-10, and s5 "two relations combined into one"). Disjointness still holds (one row per reservation, status discriminator). | Changes the base schema Lim owns and contradicts the ERD v2 figure; the gain is small (the two tables are already narrow). The marker may read it as undoing the EER design. |
-| C | **Clustered index on the date column** (Lab 10) | Rebuild `CANCELLATION` and `NO_SHOW` with a non-clustered PK and a clustered index on `cancelled_at` / `recorded_at`, so year/month queries become range seeks. | Easiest to build and explain; taught in Lab 10 with the same `SET STATISTICS IO` evidence; no new data to keep in sync. | Not one of the five W10 denormalisation techniques; `CLAUDE.md` says "optimisation strategy = W10 denormalisation", so it risks marks. |
+**Recommendation: combine CANCELLATION and NO_SHOW into RESERVATION in `GSHG_OPT`** (W10 s9-10, "two relations combined into one"):
+- Where: `M4_Changes_Cancellations_NoShows/M4_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M4_objects.sql` holds no optimisation DDL.
+- Apply: add `outcome_at DATETIME2(0) NULL` and `outcome_charge DECIMAL(10,2) NULL` to RESERVATION; fill them from CANCELLATION (`cancelled_at`, `charge_amount`) and NO_SHOW (`recorded_at`, `charge_amount`); add `CHECK ((status IN (N'Cancelled', N'NoShow')) = (outcome_at IS NOT NULL))` written as two `OR` branches. The status stays the discriminator, so disjointness still holds (one row per reservation). Leave the subtype tables in place in the copy (the before query needs them); the after query reads RESERVATION only.
+- Frequent query measured: xxvi (cancellations by hotel and month, ROLLUP) or xxii; BEFORE joins CANCELLATION to RESERVATION, AFTER reads RESERVATION alone. `GSHG_OPT` has generated cancellations (about 10%) and no-shows (about 3%) in 2024-2025 (`sql/opt/01_volume_data.sql`), so pick 2025.
+- Trade-off to write up (9 Dec lecture): gain = one join less on every outcome report; loss = two mostly-NULL columns on every active reservation (wasted space, the NULL issues of 24 Sep), and the subtype's own constraints move into a CHECK. Say why the base design keeps the subtypes anyway (EER, D6).
+- PASS checks in the file: same rows before and after; every Cancelled/NoShow reservation has `outcome_at`, no other does.
 
-**Recommendation: A**, with C as the fallback if Melvin has no commit by 29 Dec. Whichever is chosen:
-- Evidence: `M4_Changes_Cancellations_NoShows/results/optimisation_query_xxvi.sql` + `.txt`, before/after with `SET STATISTICS IO, TIME ON` and the actual plan, same result rows.
-- **Volume gap:** `03_volume_data.sql` has no cancellations or no-shows, so any before/after on M4 queries compares 5 rows. Lim to add generated cancelled (about 10-15%) and no-show (about 3%) reservations in 2024-2025 to `03_volume_data.sql`; they do not touch the 2026 scenario answers. Until then M4 can generate rows inside a rolled-back transaction in the evidence script.
-- Add an acceptance test for the chosen strategy to the tests file (e.g. A: cancelling 1019 adds 1 to KL 2027 m02).
+Fallback if Melvin has no commit by 29 Dec: same file, Lim drafts it (D2). Repeating groups (a 12-month count table) remains possible but adds a second trigger to explain; the clustered-index option is not one of the W10 denormalisation techniques. Distinct from M1 (duplicating an FK), M2 (duplicating a non-key attribute) and M5 (partitioning).
 
 ## 4. Queries xxii-xxviii (`M4_queries.sql`)
 
-Plain SQL only (no procedure or trigger calls; 17 Nov tips 05:39). Parameters `DECLARE`d at the top; copy M1's block-comment layout. Expected results on 01+02+03 data.
+Plain SELECT and JOIN (ROLLUP/CUBE in xxvi); window functions allowed but not required (22 Oct 0:56); no procedure or trigger calls. Parameters `DECLARE`d at the top; copy M1's block-comment layout.
+**Every query must return rows on the base data** (01+02, no volume rows), or the lecturer assumes it is wrong (22 Oct 0:48; he named "cancelled under 48 hours" as an example). The expected results below are on base data; if a query returns nothing, ask Lim for a seed row.
 
 | # | Question (brief) | Output shape | Tables | Hints | Expected (seed) |
 |---|---|---|---|---|---|
@@ -98,6 +99,9 @@ Plain SQL only (no procedure or trigger calls; 17 Nov tips 05:39). Parameters `D
 | 10 | trigger | unrelated column update not logged |
 | 11, 12 | trigger | finished stay (`cannot be changed`) and dates with no rate (`no rate`) rejected |
 | 13 | trigger | two stays changed in one UPDATE give two log rows |
+| 14, 15 | CK_RESERVATION_CHANGE_real | no-op change row rejected; constraint trusted over the seed changes |
+
+The optimisation checks are in `M4_optimisation.sql` and run in `GSHG_OPT`, not in the tests file.
 
 ## 6. Viva questions you should be able to answer
 1. Why is a cancellation a separate table and not a few nullable columns in RESERVATION? (EER subtype, D6; W2 s17-29.)
@@ -109,20 +113,29 @@ Plain SQL only (no procedure or trigger calls; 17 Nov tips 05:39). Parameters `D
 7. Why `fn_CancellationCharge` as a function and not inside the procedure?
 8. In xxvi, what are the NULL rows and how does `GROUPING()` label them? Why ROLLUP and not CUBE?
 9. State the cancellation-rate formula in xxvii. Why that denominator? What changes if you use check-in year?
-10. Which W10 technique is yours, why is it different from the other members', and what is the cost?
+10. Which W10 technique is yours, why is it different from the other members', and what is the cost? Why is it in `GSHG_OPT` while the demo database keeps the subtypes?
+
+### Live-modify drills (the lecturer may ask you to change code in the demo; 22 Oct 0:18, 24 Nov 1:13)
+Rehearse each on your own laptop with the full script set loaded; know the exact line and rerun the relevant test.
+1. "Make the late-cancellation window 24 hours": change `-48` in `fn_CancellationCharge`; rerun test 3 and query xxii and explain which reservations change.
+2. "Charge 50% of the first night instead of 100%": edit the function's return; rerun tests 3-4.
+3. "Also allow cancelling a Checked In reservation": edit the procedure's status check; explain why that breaks the no-show rule.
+4. "Do not log changes made by the system user" / "log only date changes": edit the trigger's `IF UPDATE(...)` list; rerun tests 8-10.
+5. "Show only 2026 in xxvi" or "use CUBE instead of ROLLUP": change the parameter or the GROUP BY and explain the extra rows.
 
 ## 7. Definition of done
-- [ ] `M4_objects.sql`: CK_RESERVATION_status, fn_CancellationCharge, usp_CancelReservation, trg_Stay_LogChange, and the chosen optimisation; rerunnable; header comments.
-- [ ] `M4_tests.todo.sql` renamed to `M4_tests.sql`, plus a test for the optimisation; every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
+- [ ] `M4_objects.sql`: CK_RESERVATION_status, CK_RESERVATION_CHANGE_real, fn_CancellationCharge, usp_CancelReservation, trg_Stay_LogChange; rerunnable; header comments; no optimisation DDL.
+- [ ] `M4_optimisation.sql` (`USE GSHG_OPT`): combined outcome columns, before/after, PASS checks; verify runs it.
+- [ ] `M4_tests.todo.sql` renamed to `M4_tests.sql`; every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
 - [ ] Optimisation evidence saved in `M4_Changes_Cancellations_NoShows/results/`.
-- [ ] Queries xxii-xxviii run; results saved; none calls a procedure or trigger.
+- [ ] Queries xxii-xxviii run on base data and **each returns rows**; results saved; none calls a procedure or trigger.
 - [ ] `gshg-sql-review` pass with no Blocking findings.
-- [ ] Report sections (design without SQL; implementation with code, tests, queries and results), labelled with your name.
-- [ ] Viva sheet `M4_Changes_Cancellations_NoShows/M4_viva.md`, rehearsed once aloud.
+- [ ] Report sections (design without SQL; implementation with code as SSMS screenshots, test data before/after, each query with its result grid), labelled with your name.
+- [ ] Viva sheet `M4_Changes_Cancellations_NoShows/M4_viva.md` with the live-modify drills, rehearsed once aloud on your own laptop.
 - [ ] Fallback: no commit by 29 Dec -> Lim drafts from this spec (D2).
 
 ## 8. Open points for Lim
-- **DECISION FOR LIM:** optimisation option A, B or C (section 3). Recommended: A.
-- Add cancellation and no-show volume to `03_volume_data.sql` (section 3).
+- Confirm the optimisation: combining 1:1 in `GSHG_OPT` (section 3, revised 18 Dec; was option A).
+- Done: cancellation and no-show volume is in `sql/opt/01_volume_data.sql` (`GSHG_OPT` only).
 - Confirm the cancellation-rate definition (created-year cohort) in `GLOSSARY.md`.
 - Multi-room late-cancellation charge: earliest single night (as seeded) or each room's first night.
