@@ -1,6 +1,6 @@
 # GSHG hotel reservation database (APU CT004-3-3 Advanced Database Systems, group assignment)
 
-Microsoft SQL Server / T-SQL only. Hand-in **10 Jan 2027** (the brief says 3 Jan; see `docs/decisions.md` D1).
+Microsoft SQL Server / T-SQL only. Hand-in: Lim chose **10 Jan 2027**, but the brief and the 15 Oct lecture say **3 Jan**; plan to 3 Jan until the lecturer confirms (`docs/decisions.md` D1, DISPUTED).
 Group of 4 on a brief written for 5: M1 Lim Qi Cai, M2 Brosnan, M4 Melvin, M5 Shawn. M3 is dropped (lecturer agreed).
 Teammates work on Windows with SSMS and use any assistant (Copilot, Antigravity, Codex, Claude Code); this file is the shared rule set for all of them.
 
