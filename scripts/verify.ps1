@@ -63,7 +63,7 @@ if (-not $Container) {
 
 # Write a BOM-free UTF-8 copy so sqlcmd (-f 65001) never sees a BOM.
 function Get-CleanCopy([string]$File) {
-    $dest = Join-Path $RunDir ((($File -replace '[\\/]', '__')))
+    $dest = Join-Path $RunDir ($File -replace '[:\\/]+', '__')
     [IO.File]::WriteAllText($dest, (Read-SqlText $File), $Utf8)
     return $dest
 }
