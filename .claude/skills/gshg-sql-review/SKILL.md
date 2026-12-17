@@ -5,7 +5,7 @@ description: Review GSHG T-SQL (a member's M#_objects.sql, M#_queries.sql, M#_te
 
 # GSHG SQL review
 
-Review against the brief, the lectures and this repo's rules, not general best practice: the marker grades lecture vocabulary (W5 procedures, W6 triggers and integrity, W3/W4 queries, W10 optimisation). Read `docs/sql-conventions.md` and `GLOSSARY.md` first, and the slot's ticket or `design/design-review.md` row.
+Review against the brief, the lectures and this repo's rules, not general best practice: the marker grades lecture vocabulary (W5 procedures, W6 triggers and integrity, W3/W4 queries, W10 optimisation). Read `docs/sql-conventions.md` and `GLOSSARY.md` first, and the slot's spec `docs/plans/tickets/M#-spec.md`.
 
 ## Steps
 1. Run `scripts/verify.sh` (or `verify.ps1`). Quote the summary lines. A red verify is the first finding; keep reviewing anyway.

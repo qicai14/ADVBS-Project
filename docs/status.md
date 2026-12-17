@@ -1,6 +1,6 @@
 # Status
 
-As of 18 Dec 2026. Hand-in 10 Jan 2027 (D1). Current only: decisions live in `docs/decisions.md`, the plan in `docs/plans/revamp-plan.md`.
+As of 18 Dec 2026. Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disputed — Lim to confirm with lecturer. Current only: decisions live in `docs/decisions.md`, the plan in `docs/plans/revamp-plan.md`.
 
 | Area | State | Next |
 |---|---|---|
@@ -12,7 +12,7 @@ As of 18 Dec 2026. Hand-in 10 Jan 2027 (D1). Current only: decisions live in `do
 | Report | OneDrive `.docx` master is a scaffold that still lists M3. | Phase 4 from 24 Dec. |
 
 Open questions (owner: Lim unless noted):
-- Lecturer to confirm the hand-in date in writing: 15 Oct recording says 3 Jan, D1 says 10 Jan (D1 DISPUTED; plan to 3 Jan). "Separate database" for optimisation is settled by D13 (29 Oct recording).
+- Lim to confirm the hand-in date with the lecturer in writing: 15 Oct recording says 3 Jan, D1 says 10 Jan (disputed; plan to 3 Jan). "Separate database" for optimisation is settled by D13 (29 Oct recording).
 - Full names, TP numbers, intake code and lecturer name for the cover page.
 - Lowest SQL Server engine version in the team (`SELECT @@VERSION;`); sets the T-SQL feature floor.
 - Ages 12-17 category (M2), cancellation rate and completed stay definitions (`GLOSSARY.md` TODOs; proposals in the M2, M4, M5 specs).
