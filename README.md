@@ -15,10 +15,14 @@ We are 4, so M3 (rates and services) is not done (lecturer agreed).
 
 **Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disputed — Lim to confirm with lecturer.** Your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
 
-Your folder has three files (plus `M#_report.md` if you draft report sections in Markdown):
-- `M#_objects.sql`: your constraint, optimisation, stored procedure, function and trigger.
-- `M#_queries.sql`: your 7 queries (already listed in the file).
+Your folder has these files (`M#` is your slot):
+- `M#_objects.sql`: your constraint, stored procedure, function and trigger. No optimisation here.
 - `M#_tests.sql`: shows your procedure, trigger and constraint working and rejecting bad data.
+- `M#_queries.sql`: your 7 queries; output saved in `results/`.
+- `M#_optimisation.sql`: your optimisation strategy, run in the separate database GSHG_OPT.
+- `results/`: saved output of your queries and optimisation runs.
+- `M#_viva.md`: your viva sheet.
+- `M#_report.md`: your report sections in Markdown.
 
 What to build for your role: your spec `docs/plans/tickets/M#-spec.md` (or the GitHub issue). Shared terms (active stay, no-show, age bands): `GLOSSARY.md`.
 
@@ -61,3 +65,5 @@ Before each new piece of work: `git checkout main`, `git pull`, `git checkout m2
 - SQL style: `docs/sql-conventions.md`. Report style: `docs/documentation-style.md`.
 - Using an AI assistant? Copilot, Antigravity, Codex and Cursor read `AGENTS.md` and the skills in `.agents/skills/` automatically. Claude Code reads `CLAUDE.md` (which imports `AGENTS.md`) and turns on two plugins (`academic-research-skills`, `humanizer`) after the folder-trust prompt.
 - Whatever drafts your code or text, you must be able to explain every line in the demo: unexplained work scores zero.
+
+Note: `.vscode/settings.json` ships a Mac/Docker-only connection (localhost,1433, sa, container `gshg-sql`). On Windows, create your own SSMS connection instead.

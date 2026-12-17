@@ -4,11 +4,11 @@ As of 18 Dec 2026. Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disput
 
 | Area | State | Next |
 |---|---|---|
-| M1 (Lim) | Objects, 16 tests (PASS in `scripts/verify.sh`), queries i-vii, report draft and reflection merged. v2 fixes (as-of date, query vii) unmerged and unrun. | Port v2 fixes onto the Phase 2 base (D8). |
-| M2, M4, M5 | Starter stubs only. | Specs and tickets (`docs/plans/tickets/`); owners build; fallback cut-off 29 Dec (D2). |
-| Design | ERD and logical design in `design/erd.md`; no conceptual ERD or EER fragment yet. | Phase 2 on `lim/design-v2` (D5, D6). |
+| M1 (Lim) | Objects, 24 tests, queries i-vii, optimisation evidence and report synced to v2 on PRs #9-#11 (open, unmerged). | Merge #9, #10, #11; fill 12 report screenshots. |
+| M2, M4, M5 | Starter stubs; specs in `docs/plans/tickets/` (PR #11, open). | Owners build; fallback cut-off 29 Dec (D2). |
+| Design | ERD v2 and logical design in `design/erd.md` (PR #10, `lim/design-v2`, open). | Merge #10. |
 | Base scripts | `sql/01_tables.sql`, `sql/02_data.sql` run clean on SQL Server 2022. Orphaned M3 rules unowned until D4 lands. | Phase 2. |
-| Harness | AGENTS.md, skills, judge, verify scripts and CI (this PR). | Lim reviews; make `verify` a required check on `main`. |
+| Harness | AGENTS.md, skills, judge, verify scripts and CI (PR #9, open). | Lim reviews; make `verify` required on `main`. |
 | Report | OneDrive `.docx` master is a scaffold that still lists M3. | Phase 4 from 24 Dec. |
 
 Open questions (owner: Lim unless noted):
