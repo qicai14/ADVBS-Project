@@ -8,3 +8,6 @@ Thumbs.db
 .claude/settings.local.json
 # Local secrets (SA password)
 .env
+# Personal Claude notes and worktrees
+CLAUDE.local.md
+.claude/worktrees/
