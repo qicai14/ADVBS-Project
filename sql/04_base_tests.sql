@@ -1,7 +1,7 @@
 /* =====================================================================
    04_base_tests.sql  -  tests of the base (group) rules in 01_tables.sql
    Owner: Lim Qi Cai (shared base script, group work)
-   Run after 01, 02 and 03 (and after any member objects; the results do
+   Run after 01 and 02 (and after any member objects; the results do
    not depend on them). Each test runs in its own transaction and is
    rolled back, so the data never changes. Every test prints PASS or FAIL.
    ===================================================================== */
@@ -248,5 +248,45 @@ BEGIN TRY UPDATE MAINTENANCE SET actual_end_date = '2026-01-01' WHERE maintenanc
 BEGIN CATCH IF ERROR_MESSAGE() LIKE '%CK_MAINTENANCE_actual_end%' SET @passes += 1; END CATCH;
 IF @passes = 5 PRINT 'PASS B7 base CHECKs (negative rate, check-out without check-in, charge basis, discount > 100%, maintenance end)';
 ELSE PRINT 'FAIL B7 only ' + CAST(@passes AS VARCHAR(2)) + ' of 5 CHECKs fired';
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- B8: FK referential actions (01_tables.sql header) ----------
+   a) Deleting a pending reservation with no money attached cascades to
+      its owned rows (stays, nights, services).
+   b) Deleting a billed reservation is blocked by FK_BILL_RESERVATION
+      (NO ACTION protects history). */
+BEGIN TRANSACTION;
+BEGIN TRY
+    INSERT INTO RESERVATION_SERVICE (reservation_id, service_id, stay_id, service_date, quantity)
+    SELECT TOP (1) 1021, sv.service_id, s.stay_id, CAST(s.scheduled_checkin AS DATE), 1
+    FROM   STAY s
+    JOIN   RESERVATION r ON r.reservation_id = s.reservation_id
+    JOIN   SERVICE sv    ON sv.hotel_id = r.hotel_id
+    WHERE  s.reservation_id = 1021
+    ORDER BY s.stay_id, sv.service_id;
+    DELETE FROM RESERVATION WHERE reservation_id = 1021;
+    IF NOT EXISTS (SELECT 1 FROM STAY WHERE reservation_id = 1021)
+       AND NOT EXISTS (SELECT 1 FROM RESERVATION_SERVICE WHERE reservation_id = 1021)
+       AND NOT EXISTS (SELECT 1 FROM STAY_NIGHT sn WHERE sn.stay_id NOT IN (SELECT stay_id FROM STAY))
+        PRINT 'PASS B8a pending reservation 1021 deleted; stays, nights and services cascaded';
+    ELSE PRINT 'FAIL B8a child rows left behind';
+END TRY
+BEGIN CATCH
+    PRINT 'FAIL B8a rejected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+BEGIN TRANSACTION;
+BEGIN TRY
+    DELETE FROM RESERVATION WHERE reservation_id = 1001;
+    PRINT 'FAIL B8b billed reservation 1001 deleted';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%FK_BILL_RESERVATION%' OR ERROR_MESSAGE() LIKE '%FK_PAYMENT_RESERVATION%'
+        PRINT 'PASS B8b billed reservation 1001 kept (NO ACTION): ' + ERROR_MESSAGE();
+    ELSE PRINT 'FAIL B8b unexpected: ' + ERROR_MESSAGE();
+END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
