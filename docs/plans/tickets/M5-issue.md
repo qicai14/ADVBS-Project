@@ -2,10 +2,10 @@
 
 Owner slot: M5  (Shawn)
 Blocked by: none (needs `lim/design-v2` and `lim/harness` merged to `main` first: PRs #9, #10)
-Touches: `M5_Billing_Payments_Maintenance/M5_objects.sql`, `M5_Billing_Payments_Maintenance/M5_tests.sql` (from `M5_tests.todo.sql`), `M5_Billing_Payments_Maintenance/M5_queries.sql`, `M5_Billing_Payments_Maintenance/results/`, `M5_Billing_Payments_Maintenance/M5_viva.md`
+Touches: `M5_Billing_Payments_Maintenance/M5_objects.sql`, `M5_Billing_Payments_Maintenance/M5_optimisation.sql`, `M5_Billing_Payments_Maintenance/M5_tests.sql` (from `M5_tests.todo.sql`), `M5_Billing_Payments_Maintenance/M5_queries.sql`, `M5_Billing_Payments_Maintenance/results/`, `M5_Billing_Payments_Maintenance/M5_viva.md`
 
 ## What
-Brief: "At check-out, the final bill includes room charges, optional services, applicable discounts, and any additional charges. Payments and refunds must be recorded so that the outstanding balance can be determined. Rooms taken out of service for maintenance cannot be assigned to reservations during the maintenance period." Build `CK_PAYMENT_amount_type` and `CK_MAINTENANCE_dates`, `fn_OutstandingBalance`, `usp_CheckOutAndBill`, `trg_Stay_BlockMaintenance`, yearly horizontal partitioning of PAYMENT (W10), then queries xxix-xxxv. Full spec: `docs/plans/tickets/M5-spec.md`.
+Brief: "At check-out, the final bill includes room charges, optional services, applicable discounts, and any additional charges. Payments and refunds must be recorded so that the outstanding balance can be determined. Rooms taken out of service for maintenance cannot be assigned to reservations during the maintenance period." Build `CK_PAYMENT_amount_type` and `CK_MAINTENANCE_dates`, `fn_OutstandingBalance`, `usp_CheckOutAndBill`, `trg_Stay_BlockMaintenance`, then simulate yearly horizontal partitioning of PAYMENT (W10) in the separate database `GSHG_OPT` only (D13; base PAYMENT is not re-keyed), and write queries xxix-xxxv (7 of the group's 28), each returning rows on the base data. Full spec: `docs/plans/tickets/M5-spec.md`.
 
 ## Acceptance tests
 Each is a numbered block in `M5_tests.sql` (start from `M5_tests.todo.sql`) that prints `PASS n` or `FAIL n`; `scripts/verify.sh` must exit 0.
@@ -19,15 +19,15 @@ Each is a numbered block in `M5_tests.sql` (start from `M5_tests.todo.sql`) that
 - [ ] T11 stay 5023 to room 2 -> accepted
 - [ ] T13 room 9 on 16-17 Jan 2026 (job overran to 18 Jan) -> rejected
 - [ ] T14 room 4 (open job, expected end passed) in Mar 2027 -> rejected
-- [ ] T15 PAYMENT has at least 3 partitions
+- [ ] `M5_optimisation.sql` in `GSHG_OPT`: PASS same rows before/after; PAYMENT has at least 3 partitions (former T15)
 
 ## Done when
 - [ ] Acceptance tests pass in CI.
 - [ ] `gshg-sql-review` pass with no blocking findings.
-- [ ] Partitioning before/after evidence (reads, plan, partition count) saved in `results/`.
-- [ ] Queries xxix-xxxv run with results saved; plain SQL only.
-- [ ] Report section drafted (`report-section` skill) and viva sheet written.
+- [ ] Partitioning before/after evidence from `GSHG_OPT` (reads, plan, partition count) saved in `results/`; base `GSHG` unchanged.
+- [ ] Queries xxix-xxxv run on base data, every one returns rows, results saved; plain SELECT/JOIN only.
+- [ ] Report section drafted (`report-section` skill; code as SSMS screenshots) and viva sheet written with the live-modify drills (spec section 5), rehearsed on your own laptop.
 - [ ] First commit by 29 Dec (D2 fallback), done by 2 Jan.
 
 ## Notes
-Lecture: W5, W6, W10 s18-19 (partitioning), Lab 9-10 (STATISTICS IO evidence). Decisions: D2, D11, D12. Glossary terms used: blocked room, outstanding balance, completed stay, money, as-of date.
+Lecture: W5, W6, W10 s18-19 (partitioning), Lab 9-10 (STATISTICS IO evidence). Decisions: D2, D12, D13. Glossary terms used: blocked room, outstanding balance, completed stay, money, as-of date.
