@@ -7,7 +7,7 @@ Every reading of the brief and every choice that is not obvious from the repo, w
 
 | # | Decision | Evidence | Date |
 |---|---|---|---|
-| D1 | Hand-in is **10 Jan 2027**. Schedule: slots done by 2 Jan, report by 6 Jan, judge and rehearsal 7-9 Jan. | Lim, 18 Dec. The 17 Nov tips recording says "10th of January" twice; the brief still says 3 Jan 2027. Get the lecturer's confirmation in writing. | 18 Dec |
+| D1 | Hand-in is **10 Jan 2027**. Schedule: slots done by 2 Jan, report by 6 Jan, judge and rehearsal 7-9 Jan. | Lim, 18 Dec. The 17 Nov tips recording says "10th of January" twice; the brief still says 3 Jan 2027. Get the lecturer's confirmation in writing. **DISPUTED (note added 18 Dec, not Lim's text):** the 15 Oct lecture (1:13:06-1:14:13) says submit 3 Jan, with presentations in the weeks of 4 and 11 Jan; the 17 Nov "10th" is garbled audio (`docs/lecture-tips.md` conflict 6). Schedule to **3 Jan** until Lim confirms 10 Jan with the lecturer. | 18 Dec |
 | D2 | Hybrid build: each owner builds their own slot from a spec and starter tests. Fallback cut-off **29 Dec**: no commit by then means Lim (with an assistant) drafts it and the owner learns it from a viva sheet. | Lim, 18 Dec. Brief: work the group cannot explain scores zero. | 18 Dec |
 | D3 | Skills live in `.agents/skills/`. `scripts/sync-skills.sh` (`.ps1`) copies them into `.claude/skills/`; CI fails if the copies differ. No symlinks. | Lim, 18 Dec. Claude Code reads only `.claude/skills`; Copilot, Antigravity and Codex read `.agents/skills`; Windows checkouts break symlinks. | 18 Dec |
 | D4 | The rules M3 owned (rate-period overlap, service charging) go into the base scripts in `sql/`, owned by Lim as group work. | Lim, 18 Dec. | 18 Dec |
@@ -17,8 +17,9 @@ Every reading of the brief and every choice that is not obvious from the repo, w
 | D8 | M1 v2 branch (`academics/advbs-m1-polish-m5-options`): run it, port the proven fixes onto the new base, keep the judge notes, then close the branch. | Lim, 18 Dec. | 18 Dec |
 | D9 | The OneDrive `.docx` is the master report. Lim drafts his sections in Markdown and imports them. `report/` holds Markdown drafts only, not a build pipeline. | Lim, 18 Dec. | 18 Dec |
 | D10 | Ticket drafts are written locally in `docs/plans/tickets/`; Lim posts them as GitHub issues. | Lim, 18 Dec. | 18 Dec |
-| D11 | **Open:** what "separate database" means for the optimisation work. Check the lecture recordings before building optimisation. | 17 Nov tips 04:39-04:51, 06:37-06:57 (garbled). | 18 Dec |
+| D11 | ~~Open:~~ what "separate database" means for the optimisation work. **Resolved by D13.** | 17 Nov tips 04:39-04:51, 06:37-06:57 (garbled). | 18 Dec |
 | D12 | Each slot adds one T-SQL function as well as its stored procedure. | Lim, 18 Dec. Brief: "create and use T-SQL feature (choose from: stored procedure; or function)". | 18 Dec |
+| D13 | Optimisation is **simulated in a separate database** (`GSHG_OPT`), built by `sql/opt/00_create_opt_db.sql` from the same `01_tables.sql` and `02_data.sql` plus the volume generator. Each member's strategy (denormalised column, combined or partitioned table, index) and its before/after evidence live there. The base database `GSHG` keeps the 10-20 row demo data and no optimisation DDL, with one exception: `STAY.hotel_id` (M1) stays in base because it is also the direct STAY-HOTEL relationship against the chasm trap and M2/M4/M5 use it; M1's gain is still measured in `GSHG_OPT` (`M1_optimisation.sql`). Resolves D11. | Lecture 29 Oct 0:14:24, 0:22:00, 0:23:31 ("use a separate database to simulate"); 15 Oct 1:27 and 29 Oct 0:15 (10-15 rows per table); 9 Dec 0:17 (effect needs big tables). `docs/lecture-tips.md` conflicts 1 and 4. | 18 Dec |
 
 ## Earlier decisions (Oct-Nov 2026)
 
@@ -32,5 +33,5 @@ Every reading of the brief and every choice that is not obvious from the repo, w
 | O6 | STAY triggers: `trg_Stay_SyncHotel` (M1) runs first and updates STAY, so other AFTER UPDATE triggers on STAY act only when their own columns changed. | `M1_objects.sql`. | 23 Oct |
 | O7 | Test-data assumptions (state them in the report): money is Malaysian ringgit, shown as RM, `currency_code` keeps ISO `MYR`; `noshow_charge_pct` is a % of the booked room charge; a no-show is status `Cancelled` plus a `NO_SHOW` row (replaced by D6). | `sql/02_data.sql` header. | 19 Oct |
 | O8 | Cite peer-reviewed sources found on Google Scholar, verified by DOI or ISBN; never cite lecture slides. Prefer sources from the last 5 years. | `docs/documentation-style.md`; commit `e06b7a8`. | 22 Oct |
-| O9 | Each member's 7 queries are plain SQL (SELECT, JOIN, window functions); no procedures or triggers inside them. | 17 Nov tips 05:39-06:05. | 17 Nov |
+| O9 | Each member's 7 queries are plain SELECT and JOIN (query 5 adds ROLLUP or CUBE); no procedures or triggers inside them. Window functions are allowed but not required. With M3 dropped the group delivers 28 queries. | 17 Nov tips 05:39-06:05; 22 Oct 0:56-0:58 ("select, join"). | 17 Nov |
 | O10 | One group document; each member's parts labelled with their name and slot. | 17 Nov tips 01:49-02:08, 05:00-05:36. | 17 Nov |

@@ -1,6 +1,6 @@
 # GSHG hotel reservation database (APU CT004-3-3 Advanced Database Systems, group assignment)
 
-Microsoft SQL Server / T-SQL only. Hand-in **10 Jan 2027** (the brief says 3 Jan; see `docs/decisions.md` D1).
+Microsoft SQL Server / T-SQL only. Hand-in: Lim chose **10 Jan 2027**, but the brief and the 15 Oct lecture say **3 Jan**; plan to 3 Jan until the lecturer confirms (`docs/decisions.md` D1, DISPUTED).
 Group of 4 on a brief written for 5: M1 Lim Qi Cai, M2 Brosnan, M4 Melvin, M5 Shawn. M3 is dropped (lecturer agreed).
 Teammates work on Windows with SSMS and use any assistant (Copilot, Antigravity, Codex, Claude Code); this file is the shared rule set for all of them.
 
@@ -8,7 +8,7 @@ The brief (`brief/assignment-brief.md`, from `brief/*.docx`) wins over every oth
 
 ## Verify
 - `scripts/verify.sh` (Mac/Linux, Docker) or `scripts/verify.ps1` (Windows: local SQL Server, or `-Container gshg-sql`).
-  It rebuilds the database and runs `sql/01_tables.sql`, `02_data.sql`, `03_volume_data.sql`, `M1_objects.sql`, the other `M#_objects.sql`, `sql/04_base_tests.sql`, then every `M#_tests.sql`. Exit 0 means no error and no `FAIL` line. Stub files and starter tests named `M#_tests.todo.sql` are skipped.
+  It rebuilds the base database `GSHG` (`sql/01_tables.sql`, `sql/02_data.sql`), then, when `sql/opt/` exists, the optimisation copy `GSHG_OPT` (`sql/opt/00_create_opt_db.sql`, `sql/opt/01_volume_data.sql`, every `M#_optimisation.sql`; D13), then `M1_objects.sql`, the other `M#_objects.sql`, `sql/04_base_tests.sql` and every `M#_tests.sql`. Exit 0 means no error and no `FAIL` line. Stub files and starter tests named `M#_tests.todo.sql` are skipped.
 - CI runs the same script on every pull request. Show the verify output as evidence when you say SQL works.
 - After editing `.agents/skills/`, run `scripts/sync-skills.sh` (or `.ps1`); CI fails if `.claude/skills` differs.
 

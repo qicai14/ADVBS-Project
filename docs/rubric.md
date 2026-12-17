@@ -33,7 +33,7 @@ Document the constraints in your system. Explain how they support the business r
 - Each group member is required to create and use T-SQL feature (choose from: stored procedure; or function) to support a business requirement or enhance usability. One good quality example is sufficient, but you must be able to explain why and how you would use this feature and what benefits it offers compared to other possible implementation approaches. Features which function but which the group cannot explain will receive zero marks.  Some marks may be rewarded for features which are not fully functional, but where the group can explain the issues.
 - Create the following queries – Groups must be able to explain the queries and justify the approach taken. Marks will be reduced where groups cannot explain how they have arrived at their solutions.
 
-Each member's seven queries are listed under their slot in the brief (`### Member 1` onwards). Member 3 is dropped (O1).
+Each member's seven queries are listed under their slot in the brief (`### Member 1` onwards). Member 3 is dropped (O1), so the group delivers 28 queries (M1, M2, M4, M5 x 7).
 
 ## 3. Group-level requirements (brief)
 
@@ -48,7 +48,7 @@ Paraphrased from the recording (`ADVBS-Assignment-Tips-17Nov-Lecture.wav`, whisp
 
 | Time | Tip | Confidence |
 |---|---|---|
-| 00:00-00:05 | "10th of January" said twice, no context (now taken as the hand-in date, D1). | Low |
+| 00:00-00:05 | "10th of January" said twice, no context (D1; disputed by the 15 Oct recording, which says submit 3 Jan). | Low |
 | 00:29-01:11 | Design part: show the ERD diagram only. No attribute-by-attribute explanation, no data dictionary, no table of attributes and data types. | High |
 | 01:13-01:44 | Do not show the normalisation process; make sure the ERD is already normalised. Keep a one-line justification for any deliberate denormalisation (brief: 3NF unless justified). | High |
 | 01:49-02:08 | One document per group, compiling everyone's work: ERD first, optimisation later. | High |
@@ -56,10 +56,10 @@ Paraphrased from the recording (`ADVBS-Assignment-Tips-17Nov-Lecture.wav`, whisp
 | 02:43-03:58 | The create-tables and insert-data script is shared, because everyone uses the same database. | High |
 | 04:03-04:08 | Small changes to the shared tables while writing a procedure are fine. | Medium |
 | 04:19-04:30 | Own procedures and triggers can be in separate `.sql` files. | High |
-| 04:39-04:51, 06:37-06:57 | Optimisation is taught in labs 9 and 10; the optimisation work uses a "separate database" (garbled; D11). | Medium |
+| 04:39-04:51, 06:37-06:57 | Optimisation is taught in labs 9 and 10; the optimisation work uses a "separate database" (confirmed 29 Oct 0:14:24; D13). | High |
 | 05:00-05:36 | Test your own procedure and trigger: share the code, explain it, supply test data showing it working, and label your name in the document. | High |
-| 05:39-06:05 | The seven queries are individual and plain: SELECT, JOIN, window functions such as LAG. No procedures or triggers inside queries. | High |
-| 06:07-06:26 | With fewer than five members, choose any slots. | High |
+| 05:39-06:05 | The seven queries are individual and plain SELECT and JOIN (plus the ROLLUP/CUBE the brief asks for in query 5). No procedures or triggers inside queries. Window functions are allowed but not required; he never named them (22 Oct 0:56). | High |
+| 06:07-06:26 | With fewer than five members, choose any slots. Our four slots give **28 queries** (4 x 7), not 35 ("any four of five": 15 Oct, 22 Oct, 24 Nov). | High |
 
 ## Lecture recording tips
 

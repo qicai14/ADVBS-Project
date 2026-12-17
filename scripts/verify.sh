@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # verify.sh - rebuild the GSHG database and run every member's tests.
 # Exit 0 only if every script ran without an error and no test printed FAIL.
+# Builds both databases (D13): the base GSHG (demo data) and, when sql/opt/
+# exists, the optimisation copy GSHG_OPT (volume data, M#_optimisation.sql).
 #
 # Uses the SQL Server container from docker-compose.yml (gshg-sql). The SA
 # password is read inside the container from its own MSSQL_SA_PASSWORD, so
@@ -20,7 +22,8 @@ say() { printf '%s\n' "$*"; }
 die() { say "VERIFY FAILED: $*"; exit 1; }
 
 # ---- 1. Static checks -------------------------------------------------------
-nonascii="$(perl -ne 'if (/[^\x00-\x7F]/) { print "$ARGV\n"; close ARGV }' sql/*.sql M*_*/*.sql)"
+shopt -s nullglob
+nonascii="$(perl -ne 'if (/[^\x00-\x7F]/) { print "$ARGV\n"; close ARGV }' sql/*.sql sql/opt/*.sql M*_*/*.sql)"
 [ -z "$nonascii" ] || die "non-ASCII characters in: $nonascii (docs/sql-conventions.md)"
 
 # ---- 2. Make sure SQL Server is up ------------------------------------------
@@ -57,18 +60,21 @@ is_stub() {
   perl -0777 -ne 's{/\*.*?\*/}{}gs; s{--[^\n]*}{}g; s{\bUSE\s+\w+\s*;?}{}gi; s{^\s*GO\s*$}{}gmi; exit(/\S/ ? 1 : 0)' "$1"
 }
 
-# Base scripts, then member objects, then the base tests, then member tests.
+# Order: base GSHG (01, 02); then GSHG_OPT, copied from that fresh base before
+# any member object (sql/opt/00 refuses otherwise), its volume data and each
+# member's optimisation; then member objects, base tests and member tests on GSHG.
 # Starter tests named M#_tests.todo.sql do not match *_tests.sql, so they never run.
-files=(sql/01_tables.sql sql/02_data.sql sql/03_volume_data.sql)
-add_members() {
+files=(sql/01_tables.sql sql/02_data.sql)
+add() {
   for f in "$@"; do
     [ -f "$f" ] || continue
     if is_stub "$f"; then say "skip  $f (stub)"; else files+=("$f"); fi
   done
 }
-add_members M1_*/M1_objects.sql M[2-9]_*/M*_objects.sql
-files+=(sql/04_base_tests.sql)
-add_members M*_*/M*_tests.sql
+if [ -f sql/opt/00_create_opt_db.sql ]; then
+  add sql/opt/[0-9][0-9]_*.sql M*_*/M*_optimisation.sql
+fi
+add M1_*/M1_objects.sql M[2-9]_*/M*_objects.sql sql/04_base_tests.sql M*_*/M*_tests.sql
 
 failed=0
 for f in "${files[@]}"; do
