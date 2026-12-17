@@ -3,7 +3,8 @@
 Owner slot: **M2 Brosnan**. Folder: `M2_Guests_Occupancy/`. Drafted 18 Dec 2026 for Lim to review; posted as an issue from `M2-issue.md` (D10).
 Read first: `AGENTS.md`, `GLOSSARY.md` (age band, active stay), `docs/sql-conventions.md`, the `member-slot` skill, and `M1_Reservations_Availability/` as the worked example.
 
-Dates: first commit by **29 Dec** (D2 fallback cut-off: no commit by then means Lim drafts the slot and you learn it from a viva sheet). Slot done by **2 Jan** (D1).
+Dates: first commit by **29 Dec** (D2 fallback cut-off: no commit by then means Lim drafts the slot and you learn it from a viva sheet). Slot done by **2 Jan** (D1; hand-in may be 3 Jan, see D1 DISPUTED).
+Your 7 queries are part of the group's **28** (4 members x 7; M3 dropped).
 
 ## 1. Scope from the brief
 
@@ -26,23 +27,25 @@ Infants count towards `max_occupancy` (every person staying must be recorded; se
 
 All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, business rule (quote the brief), inputs, tables, errors.
 
-### 2.1 Constraint: `CK_GUEST_dob`
-- Rule: ages are worked out from the date of birth, so it must be a real past date. `CHECK (dob <= CAST(GETDATE() AS DATE) AND dob >= '1900-01-01')` on `GUEST`.
-- `ALTER TABLE GUEST DROP CONSTRAINT IF EXISTS CK_GUEST_dob;` then `ALTER TABLE GUEST WITH CHECK ADD CONSTRAINT ...` (Lab 3 style). All seed and volume guests pass.
-- Viva angle: why a CHECK (single row, single column) and not a trigger; the composite PK on `STAY_OCCUPANT` already stops the same guest being in one room twice.
+### 2.1 Constraints (two; the lecturer gives more marks for more than one, 29 Oct 0:02)
+- **`CK_GUEST_dob`**: ages are worked out from the date of birth, so it must be a real past date. `CHECK (dob <= CAST(GETDATE() AS DATE) AND dob >= '1900-01-01')` on `GUEST`.
+- **`CK_GUEST_email`**: "every person staying must be recorded", and the booker must be reachable: `CHECK (email IS NULL OR email LIKE N'%_@_%._%')`. NULL stays allowed because children have no email (the nullable column is justified in `design/erd.md`). All seed guests pass (checked 18 Dec).
+- For each: `ALTER TABLE GUEST DROP CONSTRAINT IF EXISTS ...;` then `ALTER TABLE GUEST WITH CHECK ADD CONSTRAINT ...` (Lab 3 style).
+- Viva angle: why a CHECK (single row) and not a trigger; why `LIKE` is only a shape check, not real validation; the composite PK on `STAY_OCCUPANT` already stops the same guest being in one room twice.
 
 ### 2.2 Function (D12): `dbo.fn_AgeCategory(@dob DATE, @on_date DATE) RETURNS NVARCHAR(10)`
 - Returns `Infant`, `Child`, `Teen` or `Adult` from whole years on `@on_date`.
 - Correct age: `(CONVERT(INT, CONVERT(CHAR(8), @on_date, 112)) - CONVERT(INT, CONVERT(CHAR(8), @dob, 112))) / 10000` (the base view uses the same idiom), or `DATEDIFF(YEAR, ...)` minus 1 when the birthday has not come yet.
-- Used by the procedure, the trigger and the backfill: one definition of the age bands instead of four copies.
+- Used by the procedure, the trigger, query xi/xii and the optimisation backfill: one definition of the age bands instead of several copies.
 - Why a function and not a procedure: it returns one value and can be called inside `SELECT`/`UPDATE`/`WHERE`; a procedure cannot.
 
-### 2.3 Optimisation strategy (W10): duplicating a non-key attribute in a 1:* relationship
-- `STAY_OCCUPANT.age_category NVARCHAR(10) NULL` with `CHECK (age_category IN (N'Infant', N'Child', N'Teen', N'Adult'))`, fixed at the stay's check-in date. It is derived from `GUEST.dob` (GUEST 1:* STAY_OCCUPANT) and `STAY.scheduled_checkin`, so queries xi and xii and the adult rule read it directly instead of joining `GUEST` and computing an age per row (W10 s11-12, and s20 "precompute derived data").
-- Add it like M1 adds `STAY.hotel_id`: `IF COL_LENGTH('dbo.STAY_OCCUPANT', 'age_category') IS NULL ALTER TABLE ... ADD ...`, then backfill with `fn_AgeCategory`.
-- Kept in sync by your trigger (2.5) on every insert. Known limit to state in the report: if a stay's check-in date later moves across a birthday (M4's date change) or a dob is corrected, the stored category is stale; say how you would handle it (re-run the backfill for that stay, or a small trigger on `GUEST`/`STAY`), even if you do not build it.
-- Distinct from M1 (duplicating an FK), M4 and M5.
-- Evidence (`M2_Guests_Occupancy/results/optimisation_query_xii.sql` + `.txt`, like M1's `results/optimisation_query_iv.*`): run query xii twice on the full data (01, 02, 03 loaded: about 2,000 occupants): "before" computes the age from `GUEST.dob` with the join, "after" reads `age_category`. Use `SET STATISTICS IO, TIME ON` (Lab 9/10 idiom) and the actual execution plan; record logical reads per table and the plan shape (the GUEST access disappears). Same result rows both ways. Pick a date in 2025 (volume data) so the row count is meaningful. D11 ("separate database") is still open; run it in GSHG unless Lim says otherwise.
+### 2.3 Optimisation strategy (W10): duplicating a non-key attribute in a 1:* relationship, simulated in `GSHG_OPT`
+- Where: the separate optimisation database `GSHG_OPT` (D13; lecture 29 Oct: "use a separate database to simulate"), never the base `GSHG`. File `M2_Guests_Occupancy/M2_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M2_objects.sql` holds no optimisation DDL.
+- What: `STAY_OCCUPANT.age_category NVARCHAR(10) NULL` with `CHECK (age_category IN (N'Infant', N'Child', N'Teen', N'Adult'))`, fixed at the stay's check-in date. It is derived from `GUEST.dob` (GUEST 1:* STAY_OCCUPANT) and `STAY.scheduled_checkin`, so query xii reads it directly instead of joining `GUEST` and computing an age per row (W10 s11-12, and s20 "precompute derived data").
+- Apply step: add the column, backfill with `fn_AgeCategory` (create the function in `GSHG_OPT` too, or inline the age expression), and a small AFTER INSERT trigger on `STAY_OCCUPANT` in `GSHG_OPT` that fills it (the sync cost). Known limit to state in the report: if a stay's check-in date later moves across a birthday (M4's date change) or a dob is corrected, the stored category is stale; say how you would handle it.
+- Trade-off to write up (9 Dec lecture): gain = no GUEST join or per-row age calculation; loss = redundancy, an extra write per occupant, a stale-value risk.
+- Distinct from M1 (duplicating an FK), M4 (combining 1:1) and M5 (partitioning).
+- Evidence (`results/optimisation_query_xii.txt`, the output of `M2_optimisation.sql`): run query xii BEFORE (age from `GUEST.dob` with the join) and AFTER (reads `age_category`) for a 2025 date (about 2,000 generated occupants in `GSHG_OPT`). `SET STATISTICS IO, TIME ON` (Lab 9/10 idiom) and the actual execution plan; record logical reads per table and the plan shape. PASS checks: same rows both ways; no NULL `age_category`; samples 5002/4 Child, 5002/5 Infant, 5004/9 Teen, 5010/16 Adult (moved here from the base tests).
 
 ### 2.4 Stored procedure (W5): `usp_AddOccupant`
 - `@stay_id INT, @guest_id INT, @age_category NVARCHAR(10) OUTPUT`; returns 0 on success.
@@ -51,13 +54,12 @@ All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, 
   - guest exists;
   - the stay's reservation is active and not finished (status `Pending`, `Confirmed` or `Checked In`), else message contains **`not active`**;
   - guest is not already in that room (message contains `already`).
-- Then, in one transaction: insert into `STAY_OCCUPANT` with `age_category = dbo.fn_AgeCategory(dob, CAST(scheduled_checkin AS DATE))`; set `@age_category`. Capacity and adult rules are left to the trigger so they hold on every path.
+- Then, in one transaction: insert into `STAY_OCCUPANT`; set `@age_category = dbo.fn_AgeCategory(dob, CAST(scheduled_checkin AS DATE))`. Capacity and adult rules are left to the trigger so they hold on every path.
 - Tables: reads `STAY`, `RESERVATION`, `GUEST`; writes `STAY_OCCUPANT`.
 
 ### 2.5 Trigger (W6): `trg_StayOccupant_Rules` (AFTER INSERT, UPDATE, DELETE on `STAY_OCCUPANT`)
-- Step 1 (INSERT/UPDATE): fill `age_category` for the `inserted` rows from `fn_AgeCategory` (so a direct INSERT is also correct).
-- Step 2: for every stay touched (`inserted` UNION `deleted`) that has an assigned room: occupants <= `ROOM.max_occupancy`, else message contains **`maximum occupancy`**. Stays with `room_id IS NULL` are skipped (no room yet).
-- Step 3: every touched stay that still has at least one occupant has at least one `Adult`, else message contains **`adult`**. A room emptied completely is fine.
+- Step 1: for every stay touched (`inserted` UNION `deleted`) that has an assigned room: occupants <= `ROOM.max_occupancy`, else message contains **`maximum occupancy`**. Stays with `room_id IS NULL` are skipped (no room yet).
+- Step 2: every touched stay that still has at least one occupant has at least one `Adult` (by `dbo.fn_AgeCategory(g.dob, CAST(s.scheduled_checkin AS DATE))`), else message contains **`adult`**. A room emptied completely is fine.
 - Multi-row safe: work on sets (`GROUP BY stay_id ... HAVING`), no scalar variables read from `inserted` except to build the message with `TOP (1)` (M1 pattern).
 - Reject path: `ROLLBACK TRANSACTION;` then `RAISERROR`, then `RETURN` (sql-conventions; rollback first so it runs even under the caller's TRY/CATCH).
 - Consequence to explain: the first person put into a room must be an adult (or insert the whole room in one statement).
@@ -65,14 +67,15 @@ All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, 
 
 ## 3. Queries viii-xiv (`M2_queries.sql`)
 
-Plain SQL only: SELECT, JOIN, GROUP BY, subqueries, window functions. No procedure or trigger calls inside a query (17 Nov tips 05:39). Parameters `DECLARE`d at the top of each block; "today" is `@as_of DATE = '2026-10-19'`. Copy M1's block-comment layout. Expected results below are on 01+02+03 data.
+Plain SELECT and JOIN (with GROUP BY, subqueries; ROLLUP/CUBE in xii); window functions are allowed but not required, the lecturer only said "select, join" (22 Oct 0:56). Calling your function is fine; no procedure or trigger calls inside a query. Parameters `DECLARE`d at the top of each block; "today" is `@as_of DATE = '2026-10-19'`. Copy M1's block-comment layout.
+**Every query must return rows on the base data** (01+02, no volume rows), or the lecturer assumes it is wrong (22 Oct 0:48). The expected results below are on base data; if your query returns nothing, ask Lim for a seed row rather than changing the question.
 
 | # | Question (brief) | Output shape | Tables | Hints | Expected (seed) |
 |---|---|---|---|---|---|
 | viii | Each guest's ID, name, total completed stays; most frequent first | guest_id, full_name, completed_stays; ORDER BY completed_stays DESC, guest_id | GUEST, STAY_OCCUPANT, STAY, RESERVATION | Completed stay = reservation `Checked Out` and the stay has `actual_checkout` (GLOSSARY proposal; Lim to confirm). Count stays the guest slept in (STAY_OCCUPANT), not bookings made. Decide: include guests with 0 (LEFT JOIN) or not; say why. | Guest 1 first with 2 |
 | ix | Names and ages of guests for a given reservation and room | full_name, age (years on check-in date) | STAY_OCCUPANT, GUEST, STAY, ROOM | `@reservation_id`, `@room_no` (or room_id); correct-birthday age, not `DATEDIFF(YEAR)` | 1003 / room 401: Lim Chee Keong 47, Lim Hui Min 15, Lim Jia Le 10 |
 | x | Room assignments where occupants reach max occupancy | reservation_id, stay_id, hotel, room_no, occupants, max_occupancy | STAY, ROOM, STAY_OCCUPANT, HOTEL | `GROUP BY ... HAVING COUNT(*) >= max_occupancy`; decide whether cancelled stays count (recommend active only and say so) | 8 stays: 5001, 5003, 5004, 5005, 5010, 5020, 5021, 5025 |
-| xi | Reservations with at least one child and at least one adult | reservation_id, booker, children, adults | RESERVATION, STAY, STAY_OCCUPANT (age_category) | Conditional counts `SUM(CASE ...)` + `HAVING`, or two `EXISTS`. Child = 2-11 (an infant is not counted as a child; state it). Counted across all rooms of the reservation | 1002, 1003, 1021 |
+| xi | Reservations with at least one child and at least one adult | reservation_id, booker, children, adults | RESERVATION, STAY, STAY_OCCUPANT, GUEST (`fn_AgeCategory`) | Conditional counts `SUM(CASE ...)` + `HAVING`, or two `EXISTS`. Child = 2-11 (an infant is not counted as a child; state it). Counted across all rooms of the reservation | 1002, 1003, 1021 |
 | xii | Adults, children, infants per hotel on a date; breakdown by hotel and age category, hotel subtotals, grand total. **ROLLUP or CUBE** | hotel, age_category, occupants; subtotal and grand total rows labelled with `GROUPING()` (copy M1 query v) | HOTEL, STAY, STAY_OCCUPANT, RESERVATION | A stay covers `@on_date` when `CAST(scheduled_checkin AS DATE) <= @on_date < CAST(scheduled_checkout AS DATE)` and it is active. `GROUP BY ROLLUP (hotel, age_category)`. Teens appear as their own category so totals add up | 2026-03-06: KL Adult 3, Child 1, Teen 1, KL subtotal 5, grand total 5 |
 | xiii | Accessible rooms assigned to guests during a date range | hotel, room_no, reservation_id, guest(s), check-in, check-out | ROOM (`is_accessible = 1`), STAY, RESERVATION, HOTEL | Overlap with the range is half-open (GLOSSARY "Overlap"); active stays only | 2026-01-01..2026-12-31: room 201 Penang (stay 5005), room 102 KL (stay 5010) |
 | xiv | Your own query on guests or occupancy | your choice | | Default from design-review: average occupants per stay by room category vs `max_occupancy` (`AVG`, maybe a window function). Say what decision it supports | |
@@ -87,12 +90,13 @@ Why `.todo.sql`: `scripts/verify.sh` runs every non-stub `M*_*/M*_tests.sql`, an
 |---|---|---|
 | 1, 2 | CK_GUEST_dob | future dob rejected; valid dob accepted |
 | 3 | fn_AgeCategory | 4 birthday boundaries (11 not 12, 1 not 2, 18 on the day, 15 = Teen) |
-| 4 | optimisation | `age_category` backfilled, no NULLs |
+| 4, 12 | CK_GUEST_email | malformed email rejected; NULL email (a child) accepted, and a direct child insert next to an adult accepted |
 | 5, 6 | usp_AddOccupant | child added with OUTPUT `Child`; cancelled stay rejected (`not active`), nothing saved |
 | 7, 11 | trigger | over max occupancy (single and multi-row) rejected |
 | 8, 9, 13 | trigger | last adult removed; teen as only "adult"; child first into an empty room: all rejected (`adult`) |
 | 10 | trigger | guest who turns 18 on check-in day is the adult |
-| 12 | trigger | direct INSERT gets `age_category` |
+
+The optimisation checks (backfill, no NULLs, same rows before/after) are in `M2_optimisation.sql` and run in `GSHG_OPT`, not in the tests file.
 
 ## 5. Viva questions you should be able to answer
 1. Why is the occupancy rule a trigger and not a CHECK constraint? (W6 s22: a CHECK sees only its own row.)
@@ -105,15 +109,24 @@ Why `.todo.sql`: `scripts/verify.sh` runs every non-stub `M*_*/M*_tests.sql`, an
 8. In query xii, what do the NULL rows from ROLLUP mean, and how does `GROUPING()` label them? ROLLUP vs CUBE here?
 9. How did you decide what a "completed stay" is in query viii?
 10. Is a 15-year-old an adult, a child or neither in your design? Where is that written down?
+11. Why is your optimisation in `GSHG_OPT` and not in the demo database? What would change if you applied it to `GSHG`?
+
+### Live-modify drills (the lecturer may ask you to change code in the demo; 22 Oct 0:18, 24 Nov 1:13)
+Rehearse each on your own laptop with the full script set loaded; know the exact line to change and rerun the relevant test.
+1. "Make the adult age 21": change the `Adult` boundary in `fn_AgeCategory`; rerun tests 3, 9, 10 and say which now fail and why.
+2. "Allow one person over `max_occupancy` for a baby cot": change the trigger's `HAVING COUNT(*) > max_occupancy` to ignore infants; rerun test 7.
+3. "Also reject guests with no phone number": add a third CHECK (`phone IS NOT NULL`), see it fail `WITH CHECK` if any seed guest lacks one, and explain `WITH NOCHECK`.
+4. "Show only Kuala Lumpur in query xii" / "add a column for teens in query xi": edit the WHERE or add a `SUM(CASE ...)` and rerun.
 
 ## 6. Definition of done
-- [ ] `M2_objects.sql`: CK_GUEST_dob, fn_AgeCategory, age_category column + backfill, usp_AddOccupant, trg_StayOccupant_Rules; rerunnable; header comments.
+- [ ] `M2_objects.sql`: CK_GUEST_dob, CK_GUEST_email, fn_AgeCategory, usp_AddOccupant, trg_StayOccupant_Rules; rerunnable; header comments; no optimisation DDL.
+- [ ] `M2_optimisation.sql` (`USE GSHG_OPT`): age_category column, backfill, sync trigger, before/after query xii, PASS checks; verify runs it.
 - [ ] `M2_tests.todo.sql` renamed to `M2_tests.sql`; every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
-- [ ] Optimisation evidence saved in `M2_Guests_Occupancy/results/` (before/after reads and plans on volume data).
-- [ ] Queries viii-xiv run on 01+02+03 data; results saved (`results/M2_queries_output.txt`); none calls a procedure or trigger.
+- [ ] Optimisation evidence saved in `M2_Guests_Occupancy/results/` (before/after reads and plans in `GSHG_OPT`).
+- [ ] Queries viii-xiv run on base data (01+02) and **each returns rows**; results saved (`results/M2_queries_output.txt`); none calls a procedure or trigger.
 - [ ] `gshg-sql-review` pass with no Blocking findings.
-- [ ] Report sections (design: constraint, procedure, function, trigger functional descriptions and the optimisation strategy with no SQL; implementation: code, test evidence, queries with results), labelled with your name.
-- [ ] Viva sheet `M2_Guests_Occupancy/M2_viva.md`, rehearsed once aloud.
+- [ ] Report sections (design: constraints, procedure, function, trigger functional descriptions and the optimisation strategy with no SQL; implementation: code as SSMS screenshots, test data before/after, each query with its result grid), labelled with your name (`docs/documentation-style.md`).
+- [ ] Viva sheet `M2_Guests_Occupancy/M2_viva.md` with the live-modify drills, rehearsed once aloud on your own laptop.
 - [ ] Fallback: no commit by 29 Dec -> Lim drafts from this spec (D2); you still own the viva.
 
 ## 7. Open points for Lim
