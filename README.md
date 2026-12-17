@@ -13,16 +13,18 @@ Each member edits **only their own folder**:
 
 We are 4, so M3 (rates and services) is not done (lecturer agreed).
 
-Your folder has three files (plus `M#_report.md` for your report sections, in Markdown):
-- `M#_objects.sql`: your constraint, optimisation, stored procedure (or function) and trigger.
+Hand-in is **10 Jan 2027**; your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
+
+Your folder has three files (plus `M#_report.md` if you draft report sections in Markdown):
+- `M#_objects.sql`: your constraint, optimisation, stored procedure, function and trigger.
 - `M#_queries.sql`: your 7 queries (already listed in the file).
 - `M#_tests.sql`: shows your procedure, trigger and constraint working and rejecting bad data.
 
-What to build for your role: `design/design-review.md` (your M# row in tables 1b and 1c). The design itself is `design/erd.md`.
+What to build for your role: your ticket in `docs/plans/tickets/` (or GitHub issue), and `design/design-review.md` (your M# row in tables 1b and 1c). Shared terms (active stay, no-show, age bands): `GLOSSARY.md`.
 
 ## Read-only for you
 
-Everything outside your folder. If something there is wrong or missing (a table, a column, test data), tell Lim; don't change it yourself.
+Everything outside your folder. If something there is wrong or missing (a table, a column, test data), tell Lim or describe the change in your pull request; Lim updates the shared scripts.
 
 ## How to run (SSMS 22)
 
@@ -31,6 +33,9 @@ Everything outside your folder. If something there is wrong or missing (a table,
 3. Run `M1_Reservations_Availability/M1_objects.sql` (it adds a column your scripts may rely on), then your own `M#_objects.sql`, then your queries and tests. `sql/04_base_tests.sql` tests the base rules.
 
 Rerun steps 1–3 any time to get a clean database. The test data's "today" is 19 Oct 2026: use a `@as_of DATE = '2026-10-19'` parameter, not `GETDATE()`, in date-sensitive queries.
+
+Or run everything and every member's tests in one go (PowerShell, from the repo folder):
+`powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` (add `-Server "localhost\SQLEXPRESS"` for a named instance). It ends with `VERIFY OK` or `VERIFY FAILED` and the failing lines. GitHub runs the same check on every pull request; a red check means a test printed `FAIL` or a script errored.
 
 ## Saving your work (Git)
 
@@ -47,4 +52,5 @@ Before each new piece of work: `git checkout main`, `git pull`, `git checkout m2
 ## Rules
 
 - SQL style: `docs/sql-conventions.md`. Report style: `docs/documentation-style.md`.
-- Using Claude Code? The repo turns on two plugins (`academic-research-skills`, `humanizer`). Accept the folder-trust prompt and they load in your next session; nothing to install.
+- Using an AI assistant? Copilot, Antigravity, Codex and Cursor read `AGENTS.md` and the skills in `.agents/skills/` automatically. Claude Code reads `CLAUDE.md` (which imports `AGENTS.md`) and turns on two plugins (`academic-research-skills`, `humanizer`) after the folder-trust prompt.
+- Whatever drafts your code or text, you must be able to explain every line in the demo: unexplained work scores zero.

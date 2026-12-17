@@ -1,6 +1,6 @@
 ---
 name: citation-researcher
-description: Finds and verifies academic sources for report citation slots ([CITE Cn]). Give it the slot ids, the claim each slot supports, and where to save results. Returns verified APA 7 references; never edits the report.
+description: Citation checker role. Finds and verifies academic sources for report citation slots ([CITE Cn]). Give it the slot ids, the claim each slot supports, and where to save results. Returns verified APA 7 references; never edits the report.
 model: sonnet
 effort: medium
 tools: Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, Skill
