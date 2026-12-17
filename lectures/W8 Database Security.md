@@ -42,9 +42,13 @@
 
 *[image]*
 
+> **Diagram description (added):** Matrix of threats (rows) against effects (columns): theft and fraud, loss of confidentiality, loss of privacy, loss of integrity, loss of availability. E.g. wire tapping and illegal entry hit theft, confidentiality and privacy; program alteration hits theft, integrity and availability.
+
 ## Slide 8: Threats summary
 
 *[image]*
+
+> **Diagram description (added):** Diagram of threat locations in a multi-user environment: hardware, communication networks, DBMS and application software, the database, and the people (users, programmers/operators, DBA) with the threats attached to each.
 
 ## Slide 9: Representation of a typical multi-user computer environment.
 
