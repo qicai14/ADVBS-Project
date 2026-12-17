@@ -1,5 +1,11 @@
 # Design review and member allocation (Part 1: Design)
 
+> **Internal notes, not a deliverable (decision D7).** The report shows only the ERDs, the EER fragment,
+> the short assumptions list and the denormalisation lines from [erd.md](erd.md) (v2, 18 Dec 2026).
+> The tables below still serve as the team's allocation of 1b/1c work. Superseded by v2:
+> the M3 rows (rate overlap and service charging are now base rules in `sql/01_tables.sql`, D4),
+> and the no-show storage (now status `NoShow` plus a NO_SHOW row, D6).
+
 Reviewed 2026-10-19 against the brief and the lecture slides (W1 ERD, W6 triggers, W10 optimisation).
 Revised diagram: [erd.md](erd.md).
 
@@ -55,7 +61,7 @@ inputs, table(s), what it checks/does, error raised).
 | M1 | `CHECK (scheduled_checkout > scheduled_checkin)` on `STAY` | `usp_CreateReservation`: hotel, booker, rate plan, rooms/categories, dates → inserts `RESERVATION` + `STAY` + `STAY_NIGHT` rows in one transaction (status Pending) | `trg_Stay_NoOverlap` (AFTER INSERT, UPDATE on `STAY`): reject a room already in an active stay with overlapping dates, or a room from a different hotel than the reservation |
 | M2 | `CHECK (dob <= GETDATE())` on `GUEST`; composite PK on `STAY_OCCUPANT` stops the same guest twice in a room | `usp_AddOccupant`: stay, guest → checks occupant count and returns age category | `trg_StayOccupant_Rules` (AFTER INSERT, DELETE on `STAY_OCCUPANT`): occupants ≤ `max_occupancy`; at least one adult (18+) per occupied room |
 | M3 | `CHECK (charge_basis IN ('Per person','Per room','Per reservation'))` and `unit_price >= 0` on `SERVICE` | `usp_AddServiceToReservation`: reservation, service, qty, optional stay → computes `charge_amount` from charge basis (× occupants / × rooms / flat) | `trg_RoomRate_NoOverlap` (AFTER INSERT, UPDATE on `ROOM_RATE`): no two rate periods overlap for the same hotel + category + rate plan |
-| M4 | `CHECK (status IN ('Pending','Confirmed','Checked In','Checked Out','Cancelled'))` on `RESERVATION` | `usp_CancelReservation`: reservation, cancel time → if < 48 h before check-in, charge = first night's `rate_charged`; inserts `CANCELLATION`, sets status | `trg_Stay_LogChange` (AFTER UPDATE on `STAY`): when dates or category change, write old/new values and price difference to `RESERVATION_CHANGE` (uses `inserted`/`deleted`) |
+| M4 | `CHECK (status IN ('Pending','Confirmed','Checked In','Checked Out','Cancelled','NoShow'))` on `RESERVATION` (v2: `NoShow` added, D6) | `usp_CancelReservation`: reservation, cancel time → if < 48 h before check-in, charge = first night's `rate_charged`; sets status `Cancelled`, then inserts `CANCELLATION` (v2: the subtype FK needs the status first) | `trg_Stay_LogChange` (AFTER UPDATE on `STAY`): when dates or category change, write old/new values and price difference to `RESERVATION_CHANGE` (uses `inserted`/`deleted`) |
 | M5 | `CHECK (amount > 0 AND pay_type IN ('Payment','Refund'))` on `PAYMENT`; `CHECK (expected_end_date >= start_date)` on `MAINTENANCE` | `usp_CheckOutAndBill`: reservation → sums room, service and extra charges minus discount, inserts `BILL`, sets Checked Out, returns outstanding balance (`OUTPUT` param) | `trg_Stay_BlockMaintenance` (AFTER INSERT, UPDATE on `STAY`): reject assigning a room during an open maintenance period |
 
 Notes:

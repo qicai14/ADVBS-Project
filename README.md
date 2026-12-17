@@ -18,7 +18,7 @@ Your folder has three files (plus `M#_report.md` for your report sections, in Ma
 - `M#_queries.sql`: your 7 queries (already listed in the file).
 - `M#_tests.sql`: shows your procedure, trigger and constraint working and rejecting bad data.
 
-What to build for your role: `design/design-review.md` (your M# row in tables 1b and 1c).
+What to build for your role: `design/design-review.md` (your M# row in tables 1b and 1c). The design itself is `design/erd.md`.
 
 ## Read-only for you
 
@@ -26,11 +26,11 @@ Everything outside your folder. If something there is wrong or missing (a table,
 
 ## How to run (SSMS 22)
 
-1. Open and run `sql/01_tables.sql` (creates the `GSHG` database from scratch).
-2. Run `sql/02_data.sql` (test data; the header lists every test scenario).
-3. Run `M1_Reservations_Availability/M1_objects.sql` (it adds a column your scripts may rely on), then your own `M#_objects.sql`, then your queries and tests.
+1. Open and run `sql/01_tables.sql` (creates the `GSHG` database from scratch, with the group's base rules).
+2. Run `sql/02_data.sql` (scenario test data; the header lists every scenario), then `sql/03_volume_data.sql` (about 2,000 generated past stays for optimisation evidence).
+3. Run `M1_Reservations_Availability/M1_objects.sql` (it adds a column your scripts may rely on), then your own `M#_objects.sql`, then your queries and tests. `sql/04_base_tests.sql` tests the base rules.
 
-Rerun steps 1–3 any time to get a clean database.
+Rerun steps 1–3 any time to get a clean database. The test data's "today" is 19 Oct 2026: use a `@as_of DATE = '2026-10-19'` parameter, not `GETDATE()`, in date-sensitive queries.
 
 ## Saving your work (Git)
 
