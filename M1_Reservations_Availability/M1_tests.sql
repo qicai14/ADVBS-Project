@@ -1,5 +1,5 @@
 /* =====================================================================
-   M1_tests.sql  -  demo of M1's procedure, triggers and constraint
+   M1_tests.sql  -  demo of M1's procedure, triggers, function and constraints
    Owner: M1 Lim Qi Cai - Reservations and room availability
    Run after sql/01_tables.sql, sql/02_data.sql and M1_objects.sql.
    Each test runs in its own transaction and is always rolled back, so
@@ -367,4 +367,52 @@ IF @c = 0 PRINT 'PASS 16c suite under planned renovation is not offered';
 ELSE PRINT 'FAIL 16c got ' + CAST(@c AS VARCHAR(5)) + ' rooms';
 IF @d = N'102' PRINT 'PASS 16d accessible free rooms at KL -> 102';
 ELSE PRINT 'FAIL 16d got ' + ISNULL(@d, 'none');
+GO
+
+/* ---------- Test 17: CK_STAY_checkin_room (second M1 constraint) ----------
+   a) Checking in stay 5020 (room 201 assigned) is accepted.
+   b) Checking in stay 5022 (reservation 1021, no room assigned yet) is
+      rejected: a guest cannot be in-house without a room.
+   c) Removing the room from stay 5010 (guest checked in on 17 Oct 2026)
+      is rejected: the room would look free while it is occupied. */
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET actual_checkin = '2027-02-10 15:00' WHERE stay_id = 5020;
+    IF (SELECT actual_checkin FROM STAY WHERE stay_id = 5020) IS NOT NULL
+        PRINT 'PASS 17a check-in to an assigned room accepted';
+    ELSE
+        PRINT 'FAIL 17a actual_checkin not set';
+END TRY
+BEGIN CATCH
+    PRINT 'FAIL 17a rejected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET actual_checkin = '2027-03-01 15:00' WHERE stay_id = 5022;
+    PRINT 'FAIL 17b check-in without a room was accepted';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%CK_STAY_checkin_room%'
+        PRINT 'PASS 17b CK_STAY_checkin_room rejected check-in without a room';
+    ELSE
+        PRINT 'FAIL 17b unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET room_id = NULL WHERE stay_id = 5010;
+    PRINT 'FAIL 17c room removed from a checked-in stay';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%CK_STAY_checkin_room%'
+        PRINT 'PASS 17c CK_STAY_checkin_room rejected removing the room of an in-house guest';
+    ELSE
+        PRINT 'FAIL 17c unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO

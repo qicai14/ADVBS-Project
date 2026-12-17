@@ -30,6 +30,24 @@ ALTER TABLE STAY WITH CHECK
 GO
 
 /* =====================================================================
+   1b. Constraint (M1): CK_STAY_checkin_room
+   Business rule: a guest can only be checked in to an assigned room
+   ("room assignments"; "a room cannot be assigned to overlapping active
+   stays"). A stay may wait without a room (room_id NULL) while it is a
+   booking, but once actual_checkin is set the guest occupies a real
+   room, and that room_id is what the overlap trigger, fn_AvailableRooms
+   and query i use to mark the room as taken. A checked-in stay with no
+   room would leave that room looking free. It also stops a room being
+   un-assigned from an in-house guest.
+   A CHECK constraint is enough because both columns are on the same row.
+   ===================================================================== */
+
+ALTER TABLE STAY DROP CONSTRAINT IF EXISTS CK_STAY_checkin_room;
+ALTER TABLE STAY WITH CHECK
+    ADD CONSTRAINT CK_STAY_checkin_room CHECK (actual_checkin IS NULL OR room_id IS NOT NULL);
+GO
+
+/* =====================================================================
    2. Optimisation strategy (M1, W10): duplicating FK attributes in 1:*
    RESERVATION 1:* STAY. hotel_id is copied from RESERVATION into STAY so
    queries that filter or group stays by hotel (most-booked category,

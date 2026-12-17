@@ -38,7 +38,7 @@ GO
 /* ---------- 1. BEFORE: normalised, joins RESERVATION for hotel_id ---------- */
 DECLARE @hotel_id INT = 1, @from_date DATE = '2024-01-01', @to_date DATE = '2026-12-31';
 PRINT '--- BEFORE (normalised: joins RESERVATION for hotel_id), 2024-01-01 to 2026-12-31 ---';
-SET STATISTICS IO ON;
+SET STATISTICS IO, TIME ON;
 SELECT TOP (1) WITH TIES rc.category_name, COUNT(*) AS rooms_booked
 FROM   STAY s
 JOIN   RESERVATION r    ON r.reservation_id = s.reservation_id
@@ -48,7 +48,7 @@ WHERE  r.hotel_id = @hotel_id
   AND  CAST(s.scheduled_checkout AS DATE) > @from_date
 GROUP BY rc.category_name
 ORDER BY COUNT(*) DESC;
-SET STATISTICS IO OFF;
+SET STATISTICS IO, TIME OFF;
 GO
 
 /* ---------- 2. Apply the strategy ---------- */
@@ -96,7 +96,7 @@ GO
 /* ---------- 3. AFTER: reads STAY.hotel_id, no join to RESERVATION ---------- */
 DECLARE @hotel_id INT = 1, @from_date DATE = '2024-01-01', @to_date DATE = '2026-12-31';
 PRINT '--- AFTER (reads STAY.hotel_id, M1 W10 copy), same period ---';
-SET STATISTICS IO ON;
+SET STATISTICS IO, TIME ON;
 SELECT TOP (1) WITH TIES rc.category_name, COUNT(*) AS rooms_booked
 FROM   STAY s
 JOIN   ROOM_CATEGORY rc ON rc.category_id = s.category_id
@@ -105,7 +105,7 @@ WHERE  s.hotel_id = @hotel_id
   AND  CAST(s.scheduled_checkout AS DATE) > @from_date
 GROUP BY rc.category_name
 ORDER BY COUNT(*) DESC;
-SET STATISTICS IO OFF;
+SET STATISTICS IO, TIME OFF;
 GO
 
 /* ---------- 4. Checks: same answer, copy in sync ---------- */
