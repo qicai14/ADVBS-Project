@@ -2,55 +2,118 @@
 verify.ps1 - rebuild the GSHG database and run every member's tests (Windows twin of verify.sh).
 Exit 0 only if every script ran without an error and no test printed FAIL.
 
-Local SQL Server (default, Windows login):   .\scripts\verify.ps1
-Named instance:                              .\scripts\verify.ps1 -Server "localhost\SQLEXPRESS"
-SQL Server in Docker (gshg-sql container):   .\scripts\verify.ps1 -Container gshg-sql
+Windows login, default (tries localhost, then .\SQLEXPRESS):   .\scripts\verify.ps1
+Pick the server/instance yourself:                            .\scripts\verify.ps1 -Server "localhost\SQLEXPRESS"
+SQL login instead of Windows login:                           .\scripts\verify.ps1 -SqlAuth -User sa   (asks for the password, or set $env:SQLCMDPASSWORD)
+SQL Server in Docker (gshg-sql container, used by CI):        .\scripts\verify.ps1 -Container gshg-sql
 
-Needs sqlcmd on PATH for local mode (installed with SSMS / SQL Server tools).
+Needs sqlcmd on PATH for local mode. If missing:  winget install sqlcmd   (or install "Microsoft ODBC Driver 18" + "Command Line Utilities for SQL Server").
 If PowerShell blocks the script: powershell -ExecutionPolicy Bypass -File scripts\verify.ps1
 #>
 param(
-    [string]$Server = "localhost",
-    [string]$Container = ""
+    [string]$Server = "",
+    [string]$Container = "",
+    [switch]$SqlAuth,
+    [string]$User = "sa"
 )
 # Continue: Windows PowerShell 5.1 treats sqlcmd stderr as a terminating error under Stop.
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 $LogDir = Join-Path ([IO.Path]::GetTempPath()) "gshg-verify"
-New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+$RunDir = Join-Path $LogDir "run"
+New-Item -ItemType Directory -Force -Path $LogDir, $RunDir | Out-Null
 
 function Fail($msg) { Write-Host "VERIFY FAILED: $msg"; exit 1 }
 
 # ---- 1. Static checks --------------------------------------------------------
+# SQL files are read as UTF-8; a leading BOM (SSMS / VS Code on Windows) is allowed and stripped.
+$Utf8 = New-Object System.Text.UTF8Encoding($false)
+function Read-SqlText([string]$File) {
+    $bytes = [IO.File]::ReadAllBytes($File)
+    $start = 0
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $start = 3 }
+    if ($bytes.Length -ge 2 -and (($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) -or ($bytes[0] -eq 0xFE -and $bytes[1] -eq 0xFF))) {
+        Fail "$File is saved as UTF-16; re-save it as UTF-8 (SSMS: File > Save As > Save with Encoding)"
+    }
+    return $Utf8.GetString($bytes, $start, $bytes.Length - $start)
+}
+
 $sqlFiles = @(Get-ChildItem sql/*.sql) + @(Get-ChildItem sql/opt/*.sql -ErrorAction SilentlyContinue) + @(Get-ChildItem -Path . -Directory -Filter "M*_*" | ForEach-Object { Get-ChildItem $_.FullName -Filter *.sql })
-$nonAscii = $sqlFiles | Where-Object { [IO.File]::ReadAllBytes($_.FullName) | Where-Object { $_ -gt 127 } | Select-Object -First 1 }
-if ($nonAscii) { Fail "non-ASCII characters in: $($nonAscii.Name -join ', ') (docs/sql-conventions.md)" }
+$bad = @()
+foreach ($f in $sqlFiles) {
+    $n = 0
+    foreach ($line in ((Read-SqlText $f.FullName) -split "`r?`n")) {
+        $n++
+        if ($line -match '[^\x00-\x7F]') { $bad += "$($f.Name):${n}: $line" }
+    }
+}
+if ($bad) { Fail ("non-ASCII characters (docs/sql-conventions.md):`n  " + (($bad | Select-Object -First 10) -join "`n  ")) }
 
 # ---- 2. How to reach SQL Server ----------------------------------------------
-function Invoke-Sql([string]$File) {
-    if ($Container) {
-        $cmd = 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -I -h -1 -i /dev/stdin'
-        Get-Content -Raw $File | docker exec -i $Container bash -c $cmd 2>&1 | Out-String
-    } else {
-        & sqlcmd -S $Server -E -C -b -I -h -1 -i $File 2>&1 | Out-String
+if (-not $Container) {
+    if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) {
+        Fail "sqlcmd not found on PATH. Install it with:  winget install sqlcmd   (or the ODBC Driver 18 + Command Line Utilities for SQL Server), then open a NEW terminal."
+    }
+    if ($SqlAuth -and -not $env:SQLCMDPASSWORD) {
+        $sec = Read-Host "SQL login password for $User" -AsSecureString
+        $env:SQLCMDPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
     }
 }
 
-$ready = $false
-for ($i = 0; $i -lt 60; $i++) {
-    $probe = Join-Path $LogDir "probe.sql"
-    Set-Content -Path $probe -Value "SELECT 1"
-    Invoke-Sql $probe | Out-Null
-    if ($LASTEXITCODE -eq 0) { $ready = $true; break }
-    Start-Sleep -Seconds 3
+# Write a BOM-free UTF-8 copy so sqlcmd (-f 65001) never sees a BOM.
+function Get-CleanCopy([string]$File) {
+    $dest = Join-Path $RunDir ((($File -replace '[\\/]', '__')))
+    [IO.File]::WriteAllText($dest, (Read-SqlText $File), $Utf8)
+    return $dest
 }
-if (-not $ready) { Fail "cannot connect to SQL Server ($(if ($Container) { "container $Container" } else { $Server }))" }
+
+function Get-AuthArgs { if ($SqlAuth) { @("-U", $User) } else { @("-E") } }
+
+function Invoke-Sql([string]$File, [string]$Srv = $script:Server, [int]$Timeout = 0) {
+    $clean = Get-CleanCopy $File
+    if ($Container) {
+        $cmd = 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -I -h -1 -f 65001 -i /dev/stdin'
+        Get-Content -Raw $clean | docker exec -i $Container bash -c $cmd 2>&1 | Out-String
+    } else {
+        $a = @("-S", $Srv) + (Get-AuthArgs) + @("-C", "-b", "-I", "-h", "-1", "-f", "65001")
+        if ($Timeout -gt 0) { $a += @("-l", "$Timeout") }
+        $a += @("-i", $clean)
+        & sqlcmd @a 2>&1 | Out-String
+    }
+}
+
+$probe = Join-Path $LogDir "probe.sql"
+[IO.File]::WriteAllText($probe, "SELECT 1", $Utf8)
+$ready = $false
+if ($Container) {
+    for ($i = 0; $i -lt 60; $i++) {
+        Invoke-Sql $probe | Out-Null
+        if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+        Start-Sleep -Seconds 3
+    }
+    if (-not $ready) { Fail "cannot connect to SQL Server in container $Container" }
+} else {
+    $candidates0 = if ($Server) { @($Server) } else { @("localhost", ".\SQLEXPRESS") }
+    $lastOut = ""
+    foreach ($cand in $candidates0) {
+        for ($i = 0; $i -lt 2; $i++) {
+            $lastOut = Invoke-Sql $probe $cand 5
+            if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+            Start-Sleep -Seconds 1
+        }
+        if ($ready) { $Server = $cand; break }
+    }
+    if (-not $ready) {
+        Fail ("cannot connect to SQL Server (tried: $($candidates0 -join ', ')). Last sqlcmd output:`n$lastOut`nTry -Server `".\SQLEXPRESS`" or -Server `"localhost,1433`", check the SQL Server service is running, or use -SqlAuth.")
+    }
+    Write-Host "connected to $Server ($(if ($SqlAuth) { "SQL login $User" } else { 'Windows login' }))"
+}
 
 # ---- 3. Run the scripts in order ---------------------------------------------
 # A member file that holds only comments, USE and GO is a stub and is skipped.
 function Test-Stub([string]$File) {
-    $t = Get-Content -Raw $File
+    $t = Read-SqlText $File
     $t = [regex]::Replace($t, '(?s)/\*.*?\*/', '')
     $t = [regex]::Replace($t, '--[^\r\n]*', '')
     $t = [regex]::Replace($t, '(?i)\bUSE\s+\w+\s*;?', '')
@@ -83,18 +146,19 @@ foreach ($f in $files) {
     $lines = $out -split "`r?`n"
     Set-Content -Path (Join-Path $LogDir ([IO.Path]::GetFileNameWithoutExtension($f) + ".log")) -Value $out
     $pass = @($lines | Where-Object { $_ -match '^PASS' }).Count
-    $fail = @($lines | Where-Object { $_ -match '^FAIL' }).Count
-    $errs = @($lines | Where-Object { $_ -match '^Msg \d+, Level (1[1-9]|2[0-5])' }).Count
+    $fail = @($lines | Where-Object { $_ -match '^\s*FAIL' }).Count
+    $errs = @($lines | Where-Object { $_ -match '(^\s*Msg \d+, Level (1[1-9]|2[0-5])|Sqlcmd: Error|^\s*(sqlcmd|Error): )' }).Count
     $status = "ok"
     if ($rc -ne 0 -or $fail -gt 0 -or $errs -gt 0) { $status = "FAILED" }
     if ($f -like "*_tests.sql" -and $pass -eq 0) { $status = "FAILED (no PASS lines)" }
     Write-Host ("{0,-8} {1,-50} PASS={2} FAIL={3} errors={4}" -f $status, $f, $pass, $fail, $errs)
     if ($status -ne "ok") {
         $failed = $true
-        $lines | Where-Object { $_ -match '^(FAIL|Msg |Sqlcmd: Error)' } | Select-Object -First 10 | ForEach-Object { Write-Host "    $_" }
+        $lines | Where-Object { $_ -match '^\s*(FAIL|Msg |Sqlcmd: Error)' } | Select-Object -First 10 | ForEach-Object { Write-Host "    $_" }
     }
 }
 
+if ($files.Count -eq 0) { Fail "no SQL scripts were run" }
 if ($failed) { Fail "see the lines above; full logs in $LogDir" }
 Write-Host "VERIFY OK: $($files.Count) scripts ran clean."
 exit 0

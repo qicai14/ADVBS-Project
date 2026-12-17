@@ -13,14 +13,14 @@ Each member edits **only their own folder**:
 
 We are 4, so M3 (rates and services) is not done (lecturer agreed).
 
-Hand-in is **10 Jan 2027**; your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
+**Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disputed — Lim to confirm with lecturer.** Your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
 
 Your folder has three files (plus `M#_report.md` if you draft report sections in Markdown):
 - `M#_objects.sql`: your constraint, optimisation, stored procedure, function and trigger.
 - `M#_queries.sql`: your 7 queries (already listed in the file).
 - `M#_tests.sql`: shows your procedure, trigger and constraint working and rejecting bad data.
 
-What to build for your role: your ticket in `docs/plans/tickets/` (or GitHub issue), and `design/design-review.md` (your M# row in tables 1b and 1c). Shared terms (active stay, no-show, age bands): `GLOSSARY.md`.
+What to build for your role: your spec `docs/plans/tickets/M#-spec.md` (or the GitHub issue). Shared terms (active stay, no-show, age bands): `GLOSSARY.md`.
 
 ## Read-only for you
 
@@ -36,6 +36,13 @@ Rerun steps 1–3 any time to get a clean database.
 
 Or run everything and every member's tests in one go (PowerShell, from the repo folder):
 `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` (add `-Server "localhost\SQLEXPRESS"` for a named instance). It ends with `VERIFY OK` or `VERIFY FAILED` and the failing lines. GitHub runs the same check on every pull request; a red check means a test printed `FAIL` or a script errored.
+
+## Run on Windows (SSMS, no Docker)
+
+1. Install sqlcmd if `sqlcmd -?` fails: `winget install sqlcmd`, then open a new terminal.
+2. From the repo folder: `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1`. It tries `localhost`, then `.\SQLEXPRESS`; force one with `-Server "localhost\SQLEXPRESS"`.
+3. Windows login is the default; for a SQL login add `-SqlAuth -User sa` (it asks for the password).
+4. Files may be saved as UTF-8 with or without BOM; non-ASCII characters are reported as `file:line`. It exits non-zero and prints `VERIFY FAILED: ...` on any sqlcmd error, any `FAIL` line, or if no scripts ran.
 
 ## Saving your work (Git)
 
