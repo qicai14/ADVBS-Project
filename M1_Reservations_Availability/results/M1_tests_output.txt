@@ -1,0 +1,22 @@
+Changed database context to 'GSHG'.
+PASS 1  valid 3-room booking: reservation 3950, total RM 3102.00
+PASS 2  overlap rejected, nothing saved: Reservation not created: Room 201 at GSHG Kuala Lumpur is already booked from 2027-02-10 14:00 to 2027-02-14 12:00 (stay 5020).
+PASS 3  overlapping update rejected: Room 201 at GSHG Kuala Lumpur is already booked from 2027-02-10 14:00 to 2027-02-14 12:00 (stay 5020).
+PASS 4  back-to-back stay accepted (reservation 3952)
+PASS 5  overlap with a cancelled stay accepted
+PASS 6  wrong-hotel room rejected: Room 101 (GSHG Singapore) is not a room of GSHG Kuala Lumpur, the hotel of this reservation.
+PASS 7  CK_STAY_dates rejected check-out = check-in
+PASS 8  whole multi-row insert rejected (valid row not kept either)
+PASS 9  overlap inside one booking rejected
+PASS 10 missing rate rejected before any write: No room rate is set for at least one night of this booking.
+PASS 11 procedure input checks (wrong hotel, wrong category, not accessible, same-day stay)
+PASS 12a hotel_id filled automatically on insert
+PASS 12b moving a reservation away from its room's hotel rejected
+PASS 13a overlapping re-activation rejected: Reservation 1014 cannot be re-activated: room 201 at GSHG Singapore is already booked from 2026-07-01 14:00 to 2026-07-03 12:00 (stay 5006).
+PASS 13b re-activation without a clash accepted
+PASS 14 trigger rolled back even though the caller caught the error
+PASS 15 overlap with a no-show stay accepted
+PASS 16a fn_AvailableRooms: KL Deluxe 10-14 Feb 2027 -> 202
+PASS 16b overdue maintenance (as of 1 Nov 2026) blocks room 202
+PASS 16c suite under planned renovation is not offered
+PASS 16d accessible free rooms at KL -> 102

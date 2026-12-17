@@ -4,10 +4,12 @@
    Run after sql/01_tables.sql and sql/02_data.sql, and before the
    M2/M4/M5 objects (this script adds STAY.hotel_id).
    Rerunnable: every object is dropped or CREATE OR ALTERed first.
-   Design: design/design-review.md, row M1 in tables 1b and 1c.
+   Design: design/erd.md v2 (logical ERD, STAY.hotel_id note) and
+   design/design-review.md, row M1 in tables 1b and 1c.
 
    Shared rules used below:
-   - Active stay   = its reservation's status is not 'Cancelled'.
+   - Active stay   = its reservation's status is not 'Cancelled' and not
+                     'NoShow' (a no-show releases the room; D6).
    - Overlap       = a.checkin < b.checkout AND b.checkin < a.checkout
                      (strict, so checking out at 12:00 and the next guest
                      checking in at 14:00 the same day is allowed).
@@ -235,6 +237,15 @@ BEGIN
                            AND d.night_date BETWEEN rr.start_date AND rr.end_date
         WHERE  s.reservation_id = @reservation_id;
 
+        -- Safety net inside the transaction: every night of every stay must have been priced.
+        -- (The check above runs before the transaction; a rate changed in between would
+        -- otherwise drop a night silently, because the INSERT uses an inner join.)
+        IF (SELECT COUNT(*) FROM STAY_NIGHT sn JOIN STAY s ON s.stay_id = sn.stay_id
+            WHERE s.reservation_id = @reservation_id)
+           <> (SELECT SUM(DATEDIFF(DAY, CAST(scheduled_checkin AS DATE), CAST(scheduled_checkout AS DATE)))
+               FROM STAY WHERE reservation_id = @reservation_id)
+            RAISERROR('A night of this booking could not be priced (the rates changed during the booking).', 16, 1);
+
         COMMIT TRANSACTION;
         RETURN 0;
     END TRY
@@ -304,8 +315,8 @@ BEGIN
     JOIN   RESERVATION rs ON rs.reservation_id = s.reservation_id
     JOIN   ROOM rm        ON rm.room_id = i.room_id
     JOIN   HOTEL h        ON h.hotel_id = rm.hotel_id
-    WHERE  ri.status <> N'Cancelled'
-      AND  rs.status <> N'Cancelled'
+    WHERE  ri.status NOT IN (N'Cancelled', N'NoShow')
+      AND  rs.status NOT IN (N'Cancelled', N'NoShow')
       AND  i.scheduled_checkin < s.scheduled_checkout
       AND  s.scheduled_checkin < i.scheduled_checkout;
 
@@ -321,13 +332,16 @@ GO
 
 /* =====================================================================
    5. Trigger (M1): trg_Reservation_NoOverlapOnReactivate
-   Business rule: same as trg_Stay_NoOverlap. A cancelled stay does not
-   hold its room, so another guest may book it. If the cancelled
+   Business rule: same as trg_Stay_NoOverlap. A cancelled or no-show stay
+   does not hold its room, so another guest may book it. If that
    reservation is later set back to Pending, Confirmed or another active
    status, its stays become active again without any STAY row changing,
    so trg_Stay_NoOverlap never fires. This trigger closes that gap.
+   (The CANCELLATION or NO_SHOW subtype row must be deleted first: its
+   FK to RESERVATION (reservation_id, status) blocks the status change.)
    Fires: AFTER UPDATE on RESERVATION, only when status changes, and
-   checks only reservations moving from 'Cancelled' to another status.
+   checks only reservations moving from 'Cancelled' or 'NoShow' to an
+   active status.
    Works on the whole inserted/deleted set; because it is AFTER, two
    reservations re-activated in one statement are checked against each
    other too. Maintenance clashes on re-activation are M5's rule.
@@ -358,9 +372,9 @@ BEGIN
     JOIN   RESERVATION r2 ON r2.reservation_id = s2.reservation_id
     JOIN   ROOM rm        ON rm.room_id = s1.room_id
     JOIN   HOTEL h        ON h.hotel_id = rm.hotel_id
-    WHERE  d.status = N'Cancelled'
-      AND  i.status <> N'Cancelled'
-      AND  r2.status <> N'Cancelled'
+    WHERE  d.status IN (N'Cancelled', N'NoShow')
+      AND  i.status NOT IN (N'Cancelled', N'NoShow')
+      AND  r2.status NOT IN (N'Cancelled', N'NoShow')
       AND  s1.scheduled_checkin < s2.scheduled_checkout
       AND  s2.scheduled_checkin < s1.scheduled_checkout;
 
@@ -372,4 +386,64 @@ BEGIN
         RETURN;
     END;
 END;
+GO
+
+/* =====================================================================
+   6. Function (M1, D12): fn_AvailableRooms
+   Business rule: "Accessible rooms can be requested but may only be
+   assigned to guests when the room is available" and "Rooms taken out
+   of service for maintenance cannot be assigned ... during the
+   maintenance period". The function answers one question: which rooms
+   of a hotel are free for a date range.
+   Inputs : @hotel_id; @category_id (NULL = any category);
+            @checkin_date, @checkout_date (nights checkin..checkout-1);
+            @as_of = the reference date that decides whether an open
+            maintenance job is overdue (pass CAST(GETDATE() AS DATE) for
+            live use; the demo uses 2026-10-19 so results reproduce).
+   Returns: one row per free room (room_id, room_no, category_id,
+            max_occupancy, is_accessible).
+   Free = no overlapping active stay (not Cancelled / NoShow) and no
+   maintenance job overlapping the dates. A job blocks its room from
+   start_date to actual_end_date if finished, else expected_end_date;
+   once expected_end_date is before @as_of with no actual end, the job
+   is overdue and blocks the room with no end date.
+   Why an inline table-valued function: it takes parameters (a view
+   cannot), and unlike a procedure its result can be joined, filtered
+   and counted inside a SELECT (e.g. free rooms per category, or only
+   accessible rooms). Being inline (one SELECT), SQL Server expands it
+   into the calling query, so it is optimised like a view.
+   Same logic as query i, which keeps its own SQL because the brief asks
+   for the query to be shown.
+   ===================================================================== */
+
+CREATE OR ALTER FUNCTION dbo.fn_AvailableRooms
+(
+    @hotel_id       INT,
+    @category_id    INT,
+    @checkin_date   DATE,
+    @checkout_date  DATE,
+    @as_of          DATE
+)
+RETURNS TABLE
+AS
+RETURN
+    SELECT rm.room_id, rm.room_no, rm.category_id, rm.max_occupancy, rm.is_accessible
+    FROM   ROOM rm
+    WHERE  rm.hotel_id = @hotel_id
+      AND  (@category_id IS NULL OR rm.category_id = @category_id)
+      AND  @checkout_date > @checkin_date
+      AND  NOT EXISTS (SELECT 1
+                       FROM   STAY s
+                       JOIN   RESERVATION r ON r.reservation_id = s.reservation_id
+                       WHERE  s.room_id = rm.room_id
+                         AND  r.status NOT IN (N'Cancelled', N'NoShow')
+                         AND  CAST(s.scheduled_checkin AS DATE) < @checkout_date
+                         AND  CAST(s.scheduled_checkout AS DATE) > @checkin_date)
+      AND  NOT EXISTS (SELECT 1
+                       FROM   MAINTENANCE m
+                       WHERE  m.room_id = rm.room_id
+                         AND  m.start_date < @checkout_date
+                         AND  COALESCE(m.actual_end_date,
+                                       CASE WHEN m.expected_end_date < @as_of
+                                            THEN '9999-12-31' ELSE m.expected_end_date END) >= @checkin_date);
 GO

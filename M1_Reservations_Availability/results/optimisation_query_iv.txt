@@ -1,0 +1,32 @@
+Changed database context to 'GSHG'.
+--- BEFORE (normalised: joins RESERVATION for hotel_id) ---
+category_name|rooms_booked
+-------------|------------
+Deluxe|3
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'ROOM_CATEGORY'. Scan count 0, logical reads 16, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'RESERVATION'. Scan count 1, logical reads 16, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'STAY'. Scan count 1, logical reads 27, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+--- AFTER (reads STAY.hotel_id, M1 W10 copy) ---
+category_name|rooms_booked
+-------------|------------
+Deluxe|3
+Table 'ROOM_CATEGORY'. Scan count 0, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'STAY'. Scan count 1, logical reads 27, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+--- Same comparison over the whole history (2024-01-01 to 2026-12-31) ---
+category_name|rooms_booked
+-------------|------------
+Deluxe|282
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'ROOM_CATEGORY'. Scan count 0, logical reads 1690, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'RESERVATION'. Scan count 1, logical reads 16, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'STAY'. Scan count 1, logical reads 27, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+category_name|rooms_booked
+-------------|------------
+Deluxe|282
+Table 'ROOM_CATEGORY'. Scan count 0, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
+Table 'STAY'. Scan count 1, logical reads 27, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0
