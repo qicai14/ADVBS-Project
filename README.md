@@ -13,7 +13,7 @@ Each member edits **only their own folder**:
 
 We are 4, so M3 (rates and services) is not done (lecturer agreed).
 
-**Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disputed — Lim to confirm with lecturer.** Your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
+**Submit 10 Jan 2027 (confirmed by Lim, 18 Dec).** Presentations may start in the week of 4 Jan (15 Oct lecture), so code must be demo-ready by 3 Jan. Your slot should be done by **2 Jan**, with a first commit by **29 Dec** (`docs/decisions.md` D1, D2).
 
 Your folder has these files (`M#` is your slot):
 - `M#_objects.sql`: your constraint, stored procedure, function and trigger. No optimisation here.

@@ -48,7 +48,7 @@ Paraphrased from the recording (`ADVBS-Assignment-Tips-17Nov-Lecture.wav`, whisp
 
 | Time | Tip | Confidence |
 |---|---|---|
-| 00:00-00:05 | "10th of January" said twice, no context (D1; disputed by the 15 Oct recording, which says submit 3 Jan). | Low |
+| 00:00-00:05 | "10th of January" said twice, no context (D1: Lim confirmed 10 Jan hand-in, 18 Dec). | Low |
 | 00:29-01:11 | Design part: show the ERD diagram only. No attribute-by-attribute explanation, no data dictionary, no table of attributes and data types. | High |
 | 01:13-01:44 | Do not show the normalisation process; make sure the ERD is already normalised. Keep a one-line justification for any deliberate denormalisation (brief: 3NF unless justified). | High |
 | 01:49-02:08 | One document per group, compiling everyone's work: ERD first, optimisation later. | High |
@@ -73,5 +73,5 @@ High-confidence points from the ten recorded lectures (24 Sep - 9 Dec) that bear
 - **Implementation part:** screenshot code (not paste; Turnitin), add the SSMS database diagram, show test data and before/after results, label your name (29 Oct 0:07-0:11; 24 Nov 1:04).
 - **Optimisation:** one strategy per member, all different (combine 1:1, duplicate non-key attribute or FK, repeating group of at most two, horizontal or vertical partition, index); built in a separate database to simulate it; prove it is faster and state the trade-off. Needs enough rows to show an effect (29 Oct 0:14, 0:23; 9 Dec 0:07-0:32).
 - **Data:** about 10-15 rows per table (up to 20), varied: cancellations under 48 h, discounts, extra services, no-shows, refunds (15 Oct 1:27; 29 Oct 0:15).
-- **Submission:** one Word (or PDF) document per group plus a zip of all `.sql` files, through Moodle. Submission 3 Jan and presentation weeks of 4 and 11 Jan per 15 Oct 1:13 (conflicts with D1; unresolved).
+- **Submission:** one Word (or PDF) document per group plus a zip of all `.sql` files, through Moodle. Submission 3 Jan and presentation weeks of 4 and 11 Jan per 15 Oct 1:13 (superseded: Lim confirmed 10 Jan hand-in, 18 Dec; presentations may still start the week of 4 Jan).
 - **Vocabulary he marks:** supertype/subtype, discriminator, disjoint/overlap, total/partial, fan trap, chasm trap, bridge entity, AFTER vs INSTEAD OF, shared (read) vs exclusive (write) lock; `SELECT` not "read", never `GRANT ALL`.
