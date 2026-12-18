@@ -3,7 +3,7 @@
 Owner slot: **M4 Melvin**. Folder: `M4_Changes_Cancellations_NoShows/`. Drafted 18 Dec 2026 for Lim to review; posted as an issue from `M4-issue.md` (D10).
 Read first: `AGENTS.md`, `GLOSSARY.md` (cancellation, no-show, active stay), `design/erd.md` section 2 (the EER outcome subtypes), `docs/sql-conventions.md`, the `member-slot` skill, and `M1_Reservations_Availability/` as the worked example.
 
-Dates: first commit by **29 Dec** (D2 fallback cut-off). Slot done by **2 Jan** (D1; hand-in may be 3 Jan, see D1 DISPUTED).
+Dates: first commit by **29 Dec** (D2 fallback cut-off). Slot done by **2 Jan** (D1: hand-in 10 Jan; demo-ready by 3 Jan because presentations may start the week of 4 Jan).
 Your 7 queries are part of the group's **28** (4 members x 7; M3 dropped).
 
 ## 1. Scope from the brief

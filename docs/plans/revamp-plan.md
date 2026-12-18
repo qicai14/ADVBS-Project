@@ -1,6 +1,6 @@
 # ADVBS revamp plan (draft for Lim, 18 Dec 2026)
 
-Status: **planning; decisions recorded 18 Dec (section 7).** Hand-in: **10 Jan 2027** per Lim (the brief still says 3 Jan; get the lecturer's confirmation in writing).
+Status: **planning; decisions recorded 18 Dec (section 7).** Hand-in: **10 Jan 2027**, confirmed by Lim 18 Dec. Slots demo-ready by 3 Jan (presentations may start the week of 4 Jan).
 
 Evidence: five read-only audits from 18 Dec, in the scratchpad: `harness-baseline.md`, `cai-workflow.md`, `assignment-audit.md`, `sql-docs-audit.md`, `skills-report.md`. The 17 Nov lecture tips (`cai-home/reports/academic/ADVBS-lecture-tips-2026-11-17.md`) and the cai-home `ADVBS-revamp.md` rubric map are reused here, not re-derived.
 
@@ -70,7 +70,7 @@ Record answers in `docs/decisions.md` (new). Each entry gives the decision, the 
 ### Phase 5: judge and demo (31 Dec – 2 Jan)
 1. A full judge run against `docs/rubric.md`; fix the top items; then a second judge run.
 2. Viva sheet per member: "explain your trigger, procedure and queries" with the likely questions. Rehearse the demo script once per member.
-3. Hand in on 3 Jan (or the confirmed date).
+3. Hand in on 10 Jan.
 
 ## 4. What I can do on autopilot tonight (until 14:59), needing no further input
 - All of Phase 1 on branch `lim/harness`, opened as a PR for you to review. Nothing is merged.
@@ -92,7 +92,7 @@ Brief `brief/assignment-brief.md:56-68` (weights and requirements); lectures W1,
 ## 7. Decisions (18 Dec, Lim)
 | # | Decision |
 |---|---|
-| D1 | Hand-in is 10 Jan 2027. Schedule: slots done by 2 Jan, report by 6 Jan, judge and rehearsal 7–9 Jan. |
+| D1 | Hand-in is 10 Jan 2027 (confirmed 18 Dec). Schedule: slots done and demo-ready by 2–3 Jan, report by 6 Jan, judge and rehearsal 7–9 Jan. |
 | D2 | Hybrid: each owner builds their own slot from a spec and starter tests. The fallback cut-off is **29 Dec**: no commit by then means Lim (with Claude) drafts it and the owner learns it from a viva sheet. |
 | D3 | Skills live in `.agents/skills`. A script copies them into `.claude/skills` and CI fails if the copies differ. No symlinks. |
 | D4 | The orphaned M3 rules (rate-period overlap, service charging) go into the base script, owned by Lim as group work. |

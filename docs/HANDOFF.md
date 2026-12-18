@@ -16,7 +16,7 @@ Full log of what was done and decided without Lim: `~/Projects/ADVBS/autopilot-l
 3. **#11** (take out of draft last): verify OK; read the three specs; then post the issue drafts yourself (D10).
 
 ## Decisions waiting for Lim (recommended option first)
-1. **Hand-in date 3 vs 10 Jan.** Recommend 3 Jan until the lecturer confirms in writing. Evidence: `docs/lecture-tips.md` conflict 6 (15 Oct 1:13:06-1:14:13 says 3 Jan; "10th" only in garbled audio). Decisions D1.
+1. ~~Hand-in date~~ **Resolved 18 Dec: 10 Jan 2027.** Keep slots demo-ready by 3 Jan, because presentations may start the week of 4 Jan (D1).
 2. **M4 optimisation.** Recommend combining the 1:1 CANCELLATION/NO_SHOW into RESERVATION, in GSHG_OPT only. Alternatives A (repeating groups) and C (clustered index). `M4-spec.md`, section on W10.
 3. **GLOSSARY TODOs** (`GLOSSARY.md` lines 11, 14, 15, plus "Blocked room"): completed stay = Checked Out with actual check-out; cancellation rate = by creation year, share now Cancelled; ages 12-17 = Teen; reword "Blocked room" to match M1.
 4. **M5 PAYMENT partitioning** changes the PAYMENT PK from a member script. Recommend OK, in GSHG_OPT, Lab 9 style year tables. `M5-spec.md`; judge section C.
