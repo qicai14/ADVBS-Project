@@ -1,6 +1,6 @@
 # Status
 
-As of 18 Dec 2026. Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disputed — Lim to confirm with lecturer. Current only: decisions live in `docs/decisions.md`, the plan in `docs/plans/revamp-plan.md`.
+As of 18 Dec 2026. Submit 10 Jan 2027 (confirmed, D1); slots demo-ready by 3 Jan. Current only: decisions live in `docs/decisions.md`, the plan in `docs/plans/revamp-plan.md`.
 
 | Area | State | Next |
 |---|---|---|
@@ -12,7 +12,6 @@ As of 18 Dec 2026. Submit 3 Jan 2027 (15 Oct lecture; brief); D1 '10 Jan' disput
 | Report | OneDrive `.docx` master is a scaffold that still lists M3. | Phase 4 from 24 Dec. |
 
 Open questions (owner: Lim unless noted):
-- Lim to confirm the hand-in date with the lecturer in writing (D1, 3 Jan vs 10 Jan) and what "separate database" means for optimisation (D11).
 - Full names, TP numbers, intake code and lecturer name for the cover page.
 - Lowest SQL Server engine version in the team (`SELECT @@VERSION;`); sets the T-SQL feature floor.
 - Ages 12-17 category (M2), cancellation rate and completed stay definitions (`GLOSSARY.md` TODOs).
