@@ -55,3 +55,4 @@ Smaller: M2 "duplicated attribute" is really derived data (judge C); M4 category
 - Judge pass 2 (`docs/plans/judge-2026-12-18.md`, last section): M1 is about 90%; the group is about 55% until M2/M4/M5 are built. Every remaining top fix needs Lim.
 - The stack merges cleanly: #10 now contains #9, and #11 contains both. Merge #9 → #10 → #11 in order; CI is green on #9 and #10.
 - The autopilot log, with every decision made without Lim, is at `~/Projects/ADVBS/autopilot-log.md` (outside the repo).
+- 13:50 sprint: hand-in 10 Jan confirmed everywhere (demo-ready by 3 Jan). README has a "Start here (teammates)" section, plus `.github/copilot-instructions.md`. `report/ASSEMBLY.md` (assembly checklist mapped to the scaffold without M3) and `report/1-introduction.md` (1.1–1.2) are drafted. Open: renumber or drop 2.2; reflections inside the doc or uploaded separately; file naming.
