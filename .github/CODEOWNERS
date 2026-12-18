@@ -1,9 +1,15 @@
-# Directive files and shared base scripts: changes need Lim Qi Cai's approval.
+# Directive files, shared base scripts and tooling: changes need Lim Qi Cai's approval.
+/AGENTS.md               @qicai14
 /CLAUDE.md               @qicai14
+/GLOSSARY.md             @qicai14
 /README.md               @qicai14
 /docs/                   @qicai14
 /design/                 @qicai14
 /sql/                    @qicai14
+/scripts/                @qicai14
+/.agents/                @qicai14
 /.github/                @qicai14
 /.claude/                @qicai14
+/skills-lock.json        @qicai14
+/docker-compose.yml      @qicai14
 /M1_Reservations_Availability/ @qicai14
