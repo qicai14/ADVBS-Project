@@ -26,6 +26,8 @@
 
 *[image]*
 
+> **Diagram description (added):** Example transactions as pseudo-code: (a) read(staffNo = x, salary); salary = salary*1.1; write(...) (simple update); (b) delete(staffNo = x) then loop over PropertyForRent records reassigning staffNo to newStaffNo (multi-step transaction needing atomicity).
+
 ## Slide 5: Transaction Support
 
 - Can have one of two outcomes:
@@ -257,6 +259,8 @@
 
 *[image]*
 
+> **Diagram description (added):** Timeline of transactions T1..T6 between t0, checkpoint tc and failure tf. T1 and T6 span the failure, T2 and T3 finish before the checkpoint, T4 spans it, T5 starts after it. Used to decide which transactions to redo or undo on recovery.
+
 ## Slide 40: Example
 
 - DBMS starts at time t0, but fails at time tf. Assume data for transactions T2 and T3 have been written to secondary storage.
@@ -292,6 +296,8 @@
 ## Slide 44: Sample Log File
 
 *[image]*
+
+> **Diagram description (added):** Sample log file: columns Tid, Time, Operation (START, UPDATE, INSERT, DELETE, COMMIT, CHECKPOINT), Object, Before image, After image, pPtr and nPtr (previous/next log pointers for the same transaction). Shows T1..T3 interleaved with a CHECKPOINT at 10:19.
 
 ## Slide 45: Checkpointing
 

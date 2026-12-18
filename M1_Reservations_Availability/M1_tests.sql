@@ -1,5 +1,5 @@
 /* =====================================================================
-   M1_tests.sql  -  demo of M1's procedure, triggers and constraint
+   M1_tests.sql  -  demo of M1's procedure, triggers, function and constraints
    Owner: M1 Lim Qi Cai - Reservations and room availability
    Run after sql/01_tables.sql, sql/02_data.sql and M1_objects.sql.
    Each test runs in its own transaction and is always rolled back, so
@@ -273,9 +273,13 @@ GO
       and checked-out reservation 1005 used the same room on 1-3 Jul.
       Setting 1014 back to Confirmed would create an overlap: rejected.
    b) Reservation 1012 (KL room 301, 1-3 May 2026) clashes with nothing,
-      so re-activating it is allowed. */
+      so re-activating it is allowed.
+   Un-cancelling first deletes the CANCELLATION subtype row: its FK to
+   RESERVATION (reservation_id, status) blocks the status change while
+   the row exists (disjoint EER subtype, 01_tables.sql). */
 BEGIN TRANSACTION;
 BEGIN TRY
+    DELETE FROM CANCELLATION WHERE reservation_id = 1014;
     UPDATE RESERVATION SET status = N'Confirmed' WHERE reservation_id = 1014;
     PRINT 'FAIL 13a overlapping re-activation was accepted';
 END TRY
@@ -290,6 +294,7 @@ GO
 
 BEGIN TRANSACTION;
 BEGIN TRY
+    DELETE FROM CANCELLATION WHERE reservation_id = 1012;
     UPDATE RESERVATION SET status = N'Confirmed' WHERE reservation_id = 1012;
     IF (SELECT status FROM RESERVATION WHERE reservation_id = 1012) = N'Confirmed'
         PRINT 'PASS 13b re-activation without a clash accepted';
@@ -321,4 +326,120 @@ IF @@TRANCOUNT = 0 AND (SELECT COUNT(*) FROM STAY) = @before
 ELSE
     PRINT 'FAIL 14 open transactions: ' + CAST(@@TRANCOUNT AS VARCHAR(5));
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- Test 15: a no-show releases the room ----------
+   Reservation 1018 (KL room 202, 20-22 Jun 2026) is a no-show (status
+   NoShow, D6). Like a cancelled stay it no longer holds the room, so
+   another booking on the same nights is accepted. */
+BEGIN TRANSACTION;
+BEGIN TRY
+    DECLARE @rooms dbo.StayRequest, @rid INT;
+    INSERT INTO @rooms (room_id, checkin, checkout) VALUES (4, '2026-06-20 14:00', '2026-06-22 12:00');
+    EXEC usp_CreateReservation 1, 24, 1, @rooms, @rid OUTPUT;
+    IF @rid IS NOT NULL PRINT 'PASS 15 overlap with a no-show stay accepted';
+    ELSE PRINT 'FAIL 15 no reservation id returned';
+END TRY
+BEGIN CATCH
+    PRINT 'FAIL 15 rejected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- Test 16: fn_AvailableRooms (M1 function) ----------
+   a) KL Deluxe, 10-14 Feb 2027, as of 19 Oct 2026: only room 202
+      (201 is held by 1019) - the same answer as query i.
+   b) Same dates as of 1 Nov 2026: room 202's maintenance (expected end
+      30 Oct 2026, still open) is now overdue, so no room is free.
+   c) KL Suite on the same dates: none (planned renovation of 401).
+   d) All KL categories, 10-14 Feb 2027, accessible rooms only: the
+      function is filtered inside a SELECT like a table -> room 102. */
+DECLARE @a NVARCHAR(50), @b INT, @c INT, @d NVARCHAR(50);
+SELECT @a = STRING_AGG(room_no, ',') FROM dbo.fn_AvailableRooms(1, 2, '2027-02-10', '2027-02-14', '2026-10-19');
+SELECT @b = COUNT(*)                 FROM dbo.fn_AvailableRooms(1, 2, '2027-02-10', '2027-02-14', '2026-11-01');
+SELECT @c = COUNT(*)                 FROM dbo.fn_AvailableRooms(1, 4, '2027-02-10', '2027-02-14', '2026-10-19');
+SELECT @d = STRING_AGG(room_no, ',') FROM dbo.fn_AvailableRooms(1, NULL, '2027-02-10', '2027-02-14', '2026-10-19') WHERE is_accessible = 1;
+IF @a = N'202' PRINT 'PASS 16a fn_AvailableRooms: KL Deluxe 10-14 Feb 2027 -> 202';
+ELSE PRINT 'FAIL 16a got ' + ISNULL(@a, 'none');
+IF @b = 0 PRINT 'PASS 16b overdue maintenance (as of 1 Nov 2026) blocks room 202';
+ELSE PRINT 'FAIL 16b got ' + CAST(@b AS VARCHAR(5)) + ' rooms';
+IF @c = 0 PRINT 'PASS 16c suite under planned renovation is not offered';
+ELSE PRINT 'FAIL 16c got ' + CAST(@c AS VARCHAR(5)) + ' rooms';
+IF @d = N'102' PRINT 'PASS 16d accessible free rooms at KL -> 102';
+ELSE PRINT 'FAIL 16d got ' + ISNULL(@d, 'none');
+GO
+
+/* ---------- Test 17: CK_STAY_checkin_room (second M1 constraint) ----------
+   a) Checking in stay 5020 (room 201 assigned) is accepted.
+   b) Checking in stay 5022 (reservation 1021, no room assigned yet) is
+      rejected: a guest cannot be in-house without a room.
+   c) Removing the room from stay 5010 (guest checked in on 17 Oct 2026)
+      is rejected: the room would look free while it is occupied. */
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET actual_checkin = '2027-02-10 15:00' WHERE stay_id = 5020;
+    IF (SELECT actual_checkin FROM STAY WHERE stay_id = 5020) IS NOT NULL
+        PRINT 'PASS 17a check-in to an assigned room accepted';
+    ELSE
+        PRINT 'FAIL 17a actual_checkin not set';
+END TRY
+BEGIN CATCH
+    PRINT 'FAIL 17a rejected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET actual_checkin = '2027-03-01 15:00' WHERE stay_id = 5022;
+    PRINT 'FAIL 17b check-in without a room was accepted';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%CK_STAY_checkin_room%'
+        PRINT 'PASS 17b CK_STAY_checkin_room rejected check-in without a room';
+    ELSE
+        PRINT 'FAIL 17b unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+BEGIN TRANSACTION;
+BEGIN TRY
+    UPDATE STAY SET room_id = NULL WHERE stay_id = 5010;
+    PRINT 'FAIL 17c room removed from a checked-in stay';
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%CK_STAY_checkin_room%'
+        PRINT 'PASS 17c CK_STAY_checkin_room rejected removing the room of an in-house guest';
+    ELSE
+        PRINT 'FAIL 17c unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+GO
+
+/* ---------- Test 18: fn_AvailableRooms agrees with trg_Stay_NoOverlap ----------
+   Stay 5021 (KL room 201) is given a late checkout: 16 Feb 2027 15:00
+   instead of 12:00. A new 14:00 check-in on 16 Feb now overlaps it, so
+   the trigger rejects it; the function must not offer room 201 for the
+   nights 16-18 Feb either (it compares the same datetimes).
+   All changes are rolled back. */
+DECLARE @before INT, @after INT, @trigger_rejected BIT = 0;
+BEGIN TRANSACTION;
+SELECT @before = COUNT(*) FROM dbo.fn_AvailableRooms(1, 2, '2027-02-16', '2027-02-18', '2026-10-19') WHERE room_no = N'201';
+UPDATE STAY SET scheduled_checkout = '2027-02-16 15:00' WHERE stay_id = 5021;
+SELECT @after  = COUNT(*) FROM dbo.fn_AvailableRooms(1, 2, '2027-02-16', '2027-02-18', '2026-10-19') WHERE room_no = N'201';
+BEGIN TRY
+    INSERT INTO STAY (reservation_id, room_id, category_id, scheduled_checkin, scheduled_checkout, accessible_requested)
+    VALUES (1019, 3, 2, '2027-02-16 14:00', '2027-02-18 12:00', 0);
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%already booked%' SET @trigger_rejected = 1;
+    ELSE PRINT 'FAIL 18 unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+IF @before = 1 AND @after = 0 AND @trigger_rejected = 1
+    PRINT 'PASS 18 late checkout: fn_AvailableRooms hides room 201 and the trigger rejects the booking';
+ELSE
+    PRINT 'FAIL 18 before=' + CAST(@before AS VARCHAR(5)) + ' after=' + CAST(@after AS VARCHAR(5))
+        + ' trigger_rejected=' + CAST(@trigger_rejected AS VARCHAR(1));
 GO

@@ -243,8 +243,12 @@
 
 *[image]*
 
+> **Diagram description (added):** Chen notation: entities are rectangles, attributes are ellipses joined by lines (key attribute underlined, multivalued attribute = double ellipse, composite attribute = ellipse with sub-ellipses), relationship is a diamond. Participation shown by line weight: double line = full (total) participation (Automobile), single line = partial (Student); '1' cardinality labels beside the lines (Automobile-drive-Student, 1:1).
+
 ## Slide 30: Example of Crow’s Feet Notation
 
 *[image]*
+
+> **Diagram description (added):** Crow's Feet notation: entities are plain boxes, relationship name written on the line, cardinality read at the line ends: ||  = exactly one (mandatory one), crow's foot = many, circle = optional (zero). Examples: SALES REP 1 serves 0:M CUSTOMER; CUSTOMER 1 places 1:M ORDER; WAREHOUSE 1 stores 0:M PRODUCT; ORDER 1 lists 1:M PRODUCT. Cardinality labels such as 1, 0:M, 1:M are also written beside the line.
 
 ## Slide 31: Q & A
