@@ -2,6 +2,7 @@
    M4_queries.sql  -  Changes, cancellations and no-shows
    Owner: M4 <name> (<TP number>) - Changes, cancellations and no-shows
    Run after sql/01_tables.sql and sql/02_data.sql.
+   Spec: docs/plans/tickets/M4-spec.md (v2 design). Stub only: not implemented yet.
    One block per query; put parameters in DECLARE at the top of each block.
    ===================================================================== */
 

@@ -31,7 +31,7 @@ The constraint `CK_STAY_dates` requires a stay's check-out to come after its che
 
 For the optimisation I duplicated a foreign key attribute in a 1:* relationship, copying `hotel_id` from RESERVATION into STAY. I chose it because STAY is the table my queries and trigger read most, and nearly every one of them filters or groups stays by hotel. ROOM cannot give the hotel for every stay, because a stay can be booked with no room assigned yet. The cost is that STAY is no longer in 3NF and the copy could drift. Two triggers keep it correct: `trg_Stay_SyncHotel` fills the copy on every insert and update of STAY, and `trg_Reservation_SyncStayHotel` updates the stays when a reservation moves hotel. I set `trg_Stay_SyncHotel` to fire first with `sp_settriggerorder`, so the other STAY triggers already see the value.
 
-To check that the change paid off, query iv (most-booked category at a hotel) was run in both forms on a clean rebuild. The normalised version needed 47 logical reads, 36 of them on RESERVATION. The version that reads `STAY.hotel_id` needed 11, with one fewer join in the plan. Both returned the same answer. The test data is small, but the per-stay lookup into RESERVATION, the cost that grows with the number of stays, has gone.
+To check that the change paid off, I simulated it in a separate database, `GSHG_OPT`, a copy of our database with about 2,000 generated past stays, as the lecturer asked. Query iv (most-booked category at a hotel) needed 1,721 logical reads in the normalised form and 31 once it read `STAY.hotel_id`, with one fewer join. Both returned the same answer.
 
 ### Stored procedure
 

@@ -1,0 +1,113 @@
+Changed database context to 'GSHG'.
+hotel|room_no|category|max_occupancy|accessible
+-----|-------|--------|-------------|----------
+GSHG Kuala Lumpur|202|Deluxe|2|No
+
+(1 rows affected)
+reservation_id|guest_name|room_category|room_no|check_in_date|check_out_date
+--------------|----------|-------------|-------|-------------|--------------
+1019|Grace Lee|Deluxe|201|2027-02-10|2027-02-14
+1020|Ahmad Faizal bin Rahman|Deluxe|201|2027-02-14|2027-02-16
+
+(2 rows affected)
+reservation_id|hotel|booked_by|status|status_description
+--------------|-----|---------|------|------------------
+1001|GSHG Kuala Lumpur|Ahmad Faizal bin Rahman|Checked Out|Checked out: the stay is finished
+1002|GSHG Kuala Lumpur|Tan Wei Ming|Checked Out|Checked out: the stay is finished
+1003|GSHG Kuala Lumpur|Lim Chee Keong|Checked Out|Checked out: the stay is finished
+1004|GSHG Penang|Siti Hajar binti Osman|Checked Out|Checked out: the stay is finished
+1005|GSHG Singapore|David Chen|Checked Out|Checked out: the stay is finished
+1006|GSHG Singapore|Sarah Wong|Checked Out|Checked out: the stay is finished
+1007|GSHG Kuala Lumpur|Ahmad Faizal bin Rahman|Checked Out|Checked out: the stay is finished
+1008|GSHG Penang|Kumar Selvam|Checked Out|Checked out: the stay is finished
+1009|GSHG Kuala Lumpur|Ong Mei Ling|Checked In|Checked in: the guest is staying now
+1010|GSHG Singapore|James Taylor|Checked In|Checked in: the guest is staying now
+1011|GSHG Kuala Lumpur|Farah Nabila|Cancelled|Cancelled: the booking was called off
+1012|GSHG Kuala Lumpur|Farah Nabila|Cancelled|Cancelled: the booking was called off
+1013|GSHG Penang|Kenji Sato|Cancelled|Cancelled: the booking was called off
+1014|GSHG Singapore|Emily Clark|Cancelled|Cancelled: the booking was called off
+1015|GSHG Bangkok|Somchai Prasert|Cancelled|Cancelled: the booking was called off
+1016|GSHG Bangkok|Anan Wongsakul|NoShow|No-show: the guest did not arrive by the check-in deadline
+1017|GSHG Bangkok|Somchai Prasert|Checked Out|Checked out: the stay is finished
+1018|GSHG Kuala Lumpur|Hafiz Iskandar|NoShow|No-show: the guest did not arrive by the check-in deadline
+1019|GSHG Kuala Lumpur|Grace Lee|Confirmed|Confirmed: rooms are held for the guest
+1020|GSHG Kuala Lumpur|Ahmad Faizal bin Rahman|Confirmed|Confirmed: rooms are held for the guest
+1021|GSHG Kuala Lumpur|Rajesh Kumar|Pending|Pending: booking received, not yet confirmed
+1022|GSHG Penang|Siti Hajar binti Osman|Confirmed|Confirmed: rooms are held for the guest
+1023|GSHG Singapore|Michael Brown|Confirmed|Confirmed: rooms are held for the guest
+
+(23 rows affected)
+room_category|rooms_booked
+-------------|------------
+Deluxe|3
+
+(1 rows affected)
+hotel|room_category|confirmed_reservations
+-----|-------------|----------------------
+GSHG Kuala Lumpur|Deluxe|2
+GSHG Kuala Lumpur|Hotel subtotal|2
+GSHG Penang|Deluxe|1
+GSHG Penang|Hotel subtotal|1
+GSHG Singapore|Suite|1
+GSHG Singapore|Hotel subtotal|1
+All hotels|Grand total|4
+
+(7 rows affected)
+hotel_id|hotel|city
+--------|-----|----
+4|GSHG Bangkok|Bangkok
+3|GSHG Singapore|Singapore
+
+(2 rows affected)
+hotel|month|room_nights_sold|room_nights_available|occupancy_pct
+-----|-----|----------------|---------------------|-------------
+GSHG Bangkok|2026-01|0|62|.0
+GSHG Bangkok|2026-02|0|56|.0
+GSHG Bangkok|2026-03|0|62|.0
+GSHG Bangkok|2026-04|0|60|.0
+GSHG Bangkok|2026-05|0|62|.0
+GSHG Bangkok|2026-06|0|60|.0
+GSHG Bangkok|2026-07|0|62|.0
+GSHG Bangkok|2026-08|0|62|.0
+GSHG Bangkok|2026-09|0|56|.0
+GSHG Bangkok|2026-10|2|62|3.2
+GSHG Bangkok|2026-11|0|60|.0
+GSHG Bangkok|2026-12|0|62|.0
+GSHG Kuala Lumpur|2026-01|3|186|1.6
+GSHG Kuala Lumpur|2026-02|0|168|.0
+GSHG Kuala Lumpur|2026-03|6|186|3.2
+GSHG Kuala Lumpur|2026-04|0|180|.0
+GSHG Kuala Lumpur|2026-05|0|186|.0
+GSHG Kuala Lumpur|2026-06|0|180|.0
+GSHG Kuala Lumpur|2026-07|0|186|.0
+GSHG Kuala Lumpur|2026-08|0|186|.0
+GSHG Kuala Lumpur|2026-09|2|180|1.1
+GSHG Kuala Lumpur|2026-10|4|165|2.4
+GSHG Kuala Lumpur|2026-11|0|180|.0
+GSHG Kuala Lumpur|2026-12|0|186|.0
+GSHG Penang|2026-01|0|79|.0
+GSHG Penang|2026-02|0|84|.0
+GSHG Penang|2026-03|0|93|.0
+GSHG Penang|2026-04|3|90|3.3
+GSHG Penang|2026-05|0|93|.0
+GSHG Penang|2026-06|0|90|.0
+GSHG Penang|2026-07|0|93|.0
+GSHG Penang|2026-08|0|93|.0
+GSHG Penang|2026-09|2|90|2.2
+GSHG Penang|2026-10|0|93|.0
+GSHG Penang|2026-11|0|90|.0
+GSHG Penang|2026-12|0|93|.0
+GSHG Singapore|2026-01|0|93|.0
+GSHG Singapore|2026-02|0|84|.0
+GSHG Singapore|2026-03|0|93|.0
+GSHG Singapore|2026-04|0|90|.0
+GSHG Singapore|2026-05|0|93|.0
+GSHG Singapore|2026-06|0|90|.0
+GSHG Singapore|2026-07|2|93|2.2
+GSHG Singapore|2026-08|2|93|2.2
+GSHG Singapore|2026-09|0|90|.0
+GSHG Singapore|2026-10|2|93|2.2
+GSHG Singapore|2026-11|0|90|.0
+GSHG Singapore|2026-12|0|93|.0
+
+(48 rows affected)

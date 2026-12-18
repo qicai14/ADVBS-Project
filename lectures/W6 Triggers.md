@@ -130,6 +130,8 @@
 - If one or more rows are deleted with a DELETE statement, the row(s) are held in the deleted table.
 *[image]*
 
+> **Diagram description (added):** Diagram: a DELETE on the Table sends the deleted rows to the logical 'deleted' table (the trigger sees them via DELETED, analogous to INSERTED for inserts).
+
 ## Slide 20: Update Operation
 
 - When an UPDATE statement is executed, the database engine actually deletes the existing row (and holds it in the deleted table) and then adds a new row (and holds it in the inserted table).

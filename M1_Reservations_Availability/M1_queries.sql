@@ -5,15 +5,17 @@
    One block per query; parameters are DECLAREd at the top of each block.
 
    Shared rules:
-   - Active stay: reservation status is not 'Cancelled'.
+   - Active stay: reservation status is not 'Cancelled' and not 'NoShow'.
    - "Confirmed reservation": status = 'Confirmed' only.
    - A stay uses the nights from its check-in date up to (not including)
      its check-out date, so a stay overlaps a period when
      checkin_date < period_end AND checkout_date > period_start.
    - A maintenance job blocks its room from start_date to its effective
      end date (inclusive): actual_end_date when finished; otherwise
-     expected_end_date, or no end at all once that date has passed
-     (overdue work keeps the room out of service).
+     expected_end_date, or no end at all once that date is before the
+     reference date @as_of (overdue work keeps the room out of service).
+   - Date-sensitive queries take @as_of instead of GETDATE(), so their
+     results do not depend on the day they are run.
    ===================================================================== */
 
 USE GSHG;
@@ -24,14 +26,16 @@ GO
       category. Excludes rooms with an overlapping active stay or a
       maintenance period.
    Example: KL Deluxe 10-14 Feb 2027 -> room 201 is held by reservation
-   1019, so only room 202 is listed (202's maintenance ends 30 Oct 2026;
-   if that job is still open after 30 Oct 2026 it is overdue and 202 is
-   excluded too). KL Suite in the same dates -> none (planned renovation).
+   1019, so only room 202 is listed (202's maintenance is expected to end
+   30 Oct 2026, after @as_of, so it is not overdue; with @as_of after
+   30 Oct 2026 the open job is overdue and 202 is excluded too).
+   KL Suite in the same dates -> none (planned renovation).
    --------------------------------------------------------------------- */
 DECLARE @hotel_id INT = 1,
         @checkin_date DATE = '2027-02-10',
         @checkout_date DATE = '2027-02-14',
-        @category NVARCHAR(30) = N'Deluxe';
+        @category NVARCHAR(30) = N'Deluxe',
+        @as_of DATE = '2026-10-19';   -- reference date ("today") of the test data; use CAST(GETDATE() AS DATE) for live use
 
 SELECT h.name AS hotel, rm.room_no, rc.category_name AS category, rm.max_occupancy,
        CASE rm.is_accessible WHEN 1 THEN 'Yes' ELSE 'No' END AS accessible
@@ -44,7 +48,7 @@ WHERE  rm.hotel_id = @hotel_id
                    FROM   STAY s
                    JOIN   RESERVATION r ON r.reservation_id = s.reservation_id
                    WHERE  s.room_id = rm.room_id
-                     AND  r.status <> N'Cancelled'
+                     AND  r.status NOT IN (N'Cancelled', N'NoShow')
                      AND  CAST(s.scheduled_checkin AS DATE) < @checkout_date
                      AND  CAST(s.scheduled_checkout AS DATE) > @checkin_date)
   AND  NOT EXISTS (SELECT 1
@@ -52,7 +56,7 @@ WHERE  rm.hotel_id = @hotel_id
                    WHERE  m.room_id = rm.room_id
                      AND  m.start_date < @checkout_date
                      AND  COALESCE(m.actual_end_date,
-                                   CASE WHEN m.expected_end_date < CAST(GETDATE() AS DATE)
+                                   CASE WHEN m.expected_end_date < @as_of
                                         THEN '9999-12-31' ELSE m.expected_end_date END) >= @checkin_date)
 ORDER BY rm.room_no;
 GO
@@ -83,20 +87,19 @@ GO
 
 /* ---------------------------------------------------------------------
    iii. Every reservation with a textual description of its status.
-        A cancelled reservation with a NO_SHOW row is described as a no-show.
+        A no-show has its own status 'NoShow' (EER subtype NO_SHOW, D6).
    --------------------------------------------------------------------- */
 SELECT r.reservation_id,
        h.name      AS hotel,
        g.full_name AS booked_by,
        r.status,
        CASE
-           WHEN r.status = N'Cancelled' AND EXISTS (SELECT 1 FROM NO_SHOW n WHERE n.reservation_id = r.reservation_id)
-                THEN 'No-show: the guest did not arrive by the check-in deadline'
            WHEN r.status = N'Pending'     THEN 'Pending: booking received, not yet confirmed'
            WHEN r.status = N'Confirmed'   THEN 'Confirmed: rooms are held for the guest'
            WHEN r.status = N'Checked In'  THEN 'Checked in: the guest is staying now'
            WHEN r.status = N'Checked Out' THEN 'Checked out: the stay is finished'
            WHEN r.status = N'Cancelled'   THEN 'Cancelled: the booking was called off'
+           WHEN r.status = N'NoShow'      THEN 'No-show: the guest did not arrive by the check-in deadline'
            ELSE 'Unknown status'
        END AS status_description
 FROM   RESERVATION r
@@ -188,7 +191,8 @@ GO
         room-nights available = rooms x days in month
                                 - days rooms were under maintenance
    --------------------------------------------------------------------- */
-DECLARE @year INT = 2026;
+DECLARE @year INT = 2026,
+        @as_of DATE = '2026-10-19';   -- reference date ("today") of the test data; use CAST(GETDATE() AS DATE) for live use
 
 WITH months AS (
     SELECT DATEFROMPARTS(@year, 1, 1) AS month_start
@@ -202,19 +206,22 @@ hotel_months AS (
              * DATEDIFF(DAY, m.month_start, DATEADD(MONTH, 1, m.month_start)) AS room_days
     FROM HOTEL h CROSS JOIN months m
 ),
+days AS (
+    SELECT DATEFROMPARTS(@year, 1, 1) AS d
+    UNION ALL
+    SELECT DATEADD(DAY, 1, d) FROM days WHERE d < DATEFROMPARTS(@year, 12, 31)
+),
 maintenance_days AS (
-    SELECT hm.hotel_id, hm.month_start,
-           SUM(DATEDIFF(DAY,
-                   CASE WHEN mt.start_date > hm.month_start THEN mt.start_date ELSE hm.month_start END,
-                   CASE WHEN me.end_excl < hm.month_end THEN me.end_excl ELSE hm.month_end END)) AS days_out
-    FROM hotel_months hm
-    JOIN ROOM rm ON rm.hotel_id = hm.hotel_id
-    JOIN MAINTENANCE mt ON mt.room_id = rm.room_id
-    CROSS APPLY (SELECT DATEADD(DAY, 1, COALESCE(mt.actual_end_date,
-                        CASE WHEN mt.expected_end_date < CAST(GETDATE() AS DATE)
-                             THEN '9999-12-30' ELSE mt.expected_end_date END)) AS end_excl) me
-    WHERE mt.start_date < hm.month_end AND me.end_excl > hm.month_start
-    GROUP BY hm.hotel_id, hm.month_start
+    -- one row per room and calendar day under maintenance, so overlapping jobs on a room count once
+    SELECT x.hotel_id, DATEFROMPARTS(YEAR(x.d), MONTH(x.d), 1) AS month_start, COUNT(*) AS days_out
+    FROM (SELECT DISTINCT rm.hotel_id, rm.room_id, dy.d
+          FROM   ROOM rm
+          JOIN   MAINTENANCE mt ON mt.room_id = rm.room_id
+          JOIN   days dy ON dy.d >= mt.start_date
+                        AND dy.d <= COALESCE(mt.actual_end_date,
+                                             CASE WHEN mt.expected_end_date < @as_of
+                                                  THEN '9999-12-31' ELSE mt.expected_end_date END)) x
+    GROUP BY x.hotel_id, DATEFROMPARTS(YEAR(x.d), MONTH(x.d), 1)
 ),
 nights_sold AS (
     SELECT s.hotel_id, DATEFROMPARTS(YEAR(sn.night_date), MONTH(sn.night_date), 1) AS month_start,
@@ -222,7 +229,7 @@ nights_sold AS (
     FROM STAY s
     JOIN STAY_NIGHT sn  ON sn.stay_id = s.stay_id
     JOIN RESERVATION r  ON r.reservation_id = s.reservation_id
-    WHERE r.status <> N'Cancelled'
+    WHERE r.status NOT IN (N'Cancelled', N'NoShow')
       AND sn.night_date >= DATEFROMPARTS(@year, 1, 1)
       AND sn.night_date <  DATEFROMPARTS(@year + 1, 1, 1)   -- range, not YEAR(), so an index could be used
     GROUP BY s.hotel_id, DATEFROMPARTS(YEAR(sn.night_date), MONTH(sn.night_date), 1)
@@ -236,5 +243,6 @@ SELECT hm.name AS hotel,
 FROM hotel_months hm
 LEFT JOIN maintenance_days md ON md.hotel_id = hm.hotel_id AND md.month_start = hm.month_start
 LEFT JOIN nights_sold ns      ON ns.hotel_id = hm.hotel_id AND ns.month_start = hm.month_start
-ORDER BY hm.name, hm.month_start;
+ORDER BY hm.name, hm.month_start
+OPTION (MAXRECURSION 400);
 GO

@@ -56,6 +56,8 @@
 
 *[image]*
 
+> **Diagram description (added):** Result table for the sorted join example (branchNo, staffNo, fName, lName, propertyNo): B003 SG14 David Ford PG16; B003 SG37 Ann Beech PG21 and PG36; B005 SL41 Julie Lee PL94; B007 SA9 Mary Howe PA14.
+
 ## Slide 9: Three Table Join
 
 - For each branch, list staff who manage properties, including city in which branch is located and properties they manage.
@@ -81,6 +83,8 @@
   - ORDER BY s.branchNo, s.staffNo;
 
 ## Slide 12: Multiple Grouping Columns
+
+> **Diagram description (added):** Result of grouping on multiple columns: branchNo, staffNo, myCount (B003/SG14 1, B003/SG37 2, B005/SL41 1, B007/SA9 1).
 
 
 ## Slide 13: Computing a Join

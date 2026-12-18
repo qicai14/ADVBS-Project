@@ -1,0 +1,43 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  skills-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: .claude/skills matches .agents/skills
+        run: scripts/sync-skills.sh --check
+      - name: No merge-conflict markers committed
+        run: |
+          if git grep -nE '^(<<<<<<< |>>>>>>> )' -- . ':!lectures/'; then
+            echo "Conflict markers found (lines above). Resolve the merge before pushing."; exit 1
+          fi
+
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          # Throwaway password for the CI-only container (not the team's .env).
+          MSSQL_SA_PASSWORD: Ci-Only-Pass-2027!
+        ports:
+          - 1433:1433
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild database and run every member's tests (bash)
+        env:
+          GSHG_SQL_CONTAINER: ${{ job.services.mssql.id }}
+        run: scripts/verify.sh
+      - name: Same with the Windows script (pwsh, container mode)
+        shell: pwsh
+        run: ./scripts/verify.ps1 -Container "${{ job.services.mssql.id }}"

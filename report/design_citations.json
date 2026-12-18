@@ -1,0 +1,51 @@
+[
+  {
+    "slot": "C11",
+    "claim": "Connection traps in ER modelling: fan trap and chasm trap.",
+    "sources": [
+      {
+        "apa": "Connolly, T., & Begg, C. (2015). Database systems: A practical approach to design, implementation, and management (6th ed.). Pearson.",
+        "in_text": "(Connolly & Begg, 2015)",
+        "year": 2015,
+        "doi": "ISBN 978-0-13-294326-0",
+        "verified_via": "Open Library ISBN lookup (title, authors, publisher, year), as in M1_citations.json. Not in Crossref.",
+        "older_than_5y_reason": "Module textbook, already cited in the report; the standard definitions of fan and chasm traps come from it.",
+        "vendor_fallback": false,
+        "scholar_link": "https://scholar.google.com/scholar?q=Database+Systems%3A+A+Practical+Approach+to+Design%2C+Implementation%2C+and+Management+Connolly+Begg",
+        "supports": "Defines connection traps: a fan trap is an ambiguous path through two 1:* relationships fanning out from one entity; a chasm trap is a missing path where participation of an entity in a relationship is optional.",
+        "page": "ER modelling chapter (Ch. 12), section 'Problems with ER models' / 'Connection traps' (fan traps, chasm traps). Chapter and section number from memory and course slides; page numbers NOT verified, check the physical copy."
+      }
+    ],
+    "notes": "No recent peer-reviewed source defining connection traps was found: Crossref searches returned only unrelated hits, and I could not confirm that Bagui & Earp (2022) covers them, so it is not offered for C11. Use Connolly & Begg."
+  },
+  {
+    "slot": "C12",
+    "claim": "EER specialisation/generalisation constraints: disjoint vs overlapping, total (mandatory) vs partial (optional) participation.",
+    "sources": [
+      {
+        "apa": "Connolly, T., & Begg, C. (2015). Database systems: A practical approach to design, implementation, and management (6th ed.). Pearson.",
+        "in_text": "(Connolly & Begg, 2015)",
+        "year": 2015,
+        "doi": "ISBN 978-0-13-294326-0",
+        "verified_via": "Open Library ISBN lookup (title, authors, publisher, year), as in M1_citations.json. Not in Crossref.",
+        "older_than_5y_reason": "Module textbook, already cited in the report; the standard definitions of fan and chasm traps come from it.",
+        "vendor_fallback": false,
+        "scholar_link": "https://scholar.google.com/scholar?q=Database+Systems%3A+A+Practical+Approach+to+Design%2C+Implementation%2C+and+Management+Connolly+Begg",
+        "supports": "Textbook treatment of specialisation/generalisation with participation constraint (mandatory/optional) and disjoint constraint (disjoint/nondisjoint).",
+        "page": "Enhanced ER modelling chapter (Ch. 13), constraints on specialisation/generalisation. Chapter number from memory; page numbers NOT verified."
+      },
+      {
+        "apa": "Saha Bagui, S., & Earp, R. W. (2022). The enhanced entity-relationship (EER) model. In Database design using entity-relationship diagrams (3rd ed., pp. 265-298). Auerbach Publications. https://doi.org/10.1201/9781003314455-10",
+        "in_text": "(Saha Bagui & Earp, 2022)",
+        "year": 2022,
+        "doi": "https://doi.org/10.1201/9781003314455-10",
+        "verified_via": "Crossref (title, authors, container, publisher, year 2022, pages 265-298, ISBN 9781003314455 all match). Abstract not available, so coverage of disjoint/overlapping and total/partial is inferred from the chapter title; skim before citing.",
+        "supports": "Chapter on the EER model (specialisation/generalisation, subclasses). Constraint terminology not confirmed from an abstract.",
+        "older_than_5y_reason": null,
+        "vendor_fallback": false,
+        "scholar_link": "https://scholar.google.com/scholar?q=Database+Design+Using+Entity-Relationship+Diagrams+The+Enhanced+Entity-Relationship+%28EER%29+Model+Bagui+Earp"
+      }
+    ],
+    "notes": "Edition (3rd) inferred from the 2022 ISBN; confirm on the book's title page."
+  }
+]

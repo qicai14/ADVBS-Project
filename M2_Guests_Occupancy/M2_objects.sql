@@ -3,17 +3,18 @@
    Owner: M2 <name> (<TP number>) - Guests and room occupancy
    Run after sql/01_tables.sql and sql/02_data.sql.
    Rerunnable: drop or CREATE OR ALTER each object before creating it.
-   Design: design/design-review.md, row M2 in tables 1b and 1c.
+   Spec: docs/plans/tickets/M2-spec.md (v2 design). Stub only: not implemented yet.
+   Optimisation DDL goes in M2_optimisation.sql (GSHG_OPT), not here.
    ===================================================================== */
 
 USE GSHG;
 GO
 
--- 1. Constraint (M2): CHECK (dob <= GETDATE()) on GUEST
+-- 1. Constraints: see the spec, section 2
 
--- 2. Optimisation strategy (M2): Duplicating non-key attributes in 1:* - age_category on STAY_OCCUPANT
+-- 2. Optimisation strategy: see M2_optimisation.sql (GSHG_OPT only)
 
--- 3. Stored procedure / function (M2): usp_AddOccupant (or fn_AgeCategory)
+-- 3. Stored procedure and function: see the spec, section 2
 
--- 4. Trigger (M2): trg_StayOccupant_Rules (AFTER INSERT, DELETE on STAY_OCCUPANT)
+-- 4. Trigger: see the spec, section 2
 

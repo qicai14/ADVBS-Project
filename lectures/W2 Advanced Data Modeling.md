@@ -59,14 +59,20 @@
 - At which branch office does staff number SG37 work?
 *[image]*
 
+> **Diagram description (added):** Semantic net (occurrence diagram) of a fan trap: Staff and Branch entities (SG37, SA9, SL21; B003, B007, B005) linked to Division entities (D1, D2) through Has and Operates relationship occurrences (r1..r6, diamonds). Division 1:* Staff and Division 1:* Branch both hang off Division, so the path Staff to Branch is ambiguous (SG37 could work at B003 or B007).
+
 ## Slide 10: Restructuring ER model to remove Fan Trap
 
 *[image]*
+
+> **Diagram description (added):** Fan trap resolved by restructuring: Division 1..1 Operates 1..* Branch, and Branch 1..1 Has 1..* Staff (UML-style multiplicity labels 1..1, 1..*). Chain the entities in a line instead of fanning out from one entity.
 
 ## Slide 11: Semantic Net of Restructured ER Model with Fan Trap Removed
 
 - SG37 works at branch B003.
 *[image]*
+
+> **Diagram description (added):** Semantic net of the restructured model: D1 operates B003 and B007, D2 operates B005; each Branch has exactly one Staff chain (B003-SG37, B007-SA9, B005-SL21), so each staff member is unambiguously traced to one branch and division.
 
 ## Slide 12: An Example of a Chasm Trap
 
@@ -79,13 +85,19 @@
 - At which branch office is property PA14 available?
 *[image]*
 
+> **Diagram description (added):** Semantic net of a chasm trap: Branch Has Staff, Staff Oversees PropertyForRent. PropertyPA14 has no staff overseeing it (optional participation), so the branch cannot be derived for that property (branch path is broken).
+
 ## Slide 14: ER Model restructured to remove Chasm Trap
 
 *[image]*
 
+> **Diagram description (added):** Chasm trap resolved by adding a direct Branch 1..1 Offers 1..* PropertyForRent relationship, alongside Branch 1..1 Has 1..* Staff and Staff 0..1 Oversees 0..* PropertyForRent.
+
 ## Slide 15: Semantic Net of Restructured ER Model with Chasm Trap Removed
 
 *[image]*
+
+> **Diagram description (added):** Semantic net of the restructured model with the Offers relationship: every property is connected to a branch directly, even when no staff member oversees it.
 
 ## Slide 16: The Extended Entity Relationship Model
 
@@ -104,6 +116,8 @@
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
 
+> **Diagram description (added):** Textbook figure 6.1 (Rob & Coronel): EMPLOYEE table where unique attributes (EMP_LICENSE, EMP_RATINGS, EMP_MED_TYPE) are NULL for most rows. Motivation for supertype/subtype split.
+
 ## Slide 19: Specialization Hierarchy
 
 - Depicts arrangement of higher-level entity supertypes (parent entities) and lower-level entity subtypes (child entities)
@@ -114,6 +128,8 @@
 ## Slide 20: Specialization Hierarchy (continued)
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
+
+> **Diagram description (added):** Figure 6.2, EER notation for a specialization hierarchy (Rob & Coronel, ERD in crow's foot): supertype EMPLOYEE (PK EMP_NUM, shared attributes, EMP_TYPE discriminator) above a circle category symbol containing d (disjoint) or o (overlapping). Line under the circle: single line = partial, double line = total (complete) specialization. Subtypes PILOT, MECHANIC, ACCOUNTANT each have PK,FK1 EMP_NUM (same key as supertype) plus unique attributes; discriminator values 'P','M','A' labelled on the lines. Relationships of the supertype (DEPENDENT 'has') are inherited by all subtypes.
 
 ## Slide 21: Specialization Hierarchy (continued)
 
@@ -130,6 +146,8 @@
 ## Slide 23: Inheritance (continued)
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
+
+> **Diagram description (added):** Figure 6.3: EMPLOYEE table (with EMP_TYPE discriminator P/M/A) and PILOT table sharing EMP_NUM as key; only employees of type P appear in PILOT. This is the supertype/subtype implementation: one table per entity, subtype PK is also an FK to the supertype.
 
 ## Slide 24: Subtype Discriminator
 
@@ -148,9 +166,13 @@
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
 
+> **Diagram description (added):** Figure 6.4: overlapping specialization. PERSON splits (circle 'o', double line = total) into EMPLOYEE and STUDENT; EMPLOYEE splits (o, single line = partial) into ADMINISTRATOR and PROFESSOR; STUDENT splits (d, double line = total) into GRADUATE and UNDERGRAD. Subtype PKs are PK,FK1 inherited from the parent.
+
 ## Slide 27: Disjoint and Overlapping Constraints (continued)
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
+
+> **Diagram description (added):** Table 6.1: discriminator attributes with overlapping subtypes. A separate Y/N discriminator per subtype: Professor Y / Administrator N = Professor only; N/Y = Administrator only; Y/Y = both.
 
 ## Slide 28: Completeness Constraint
 
@@ -160,6 +182,8 @@
 ## Slide 29: Completeness Constraint (continued)
 
 - Database Systems: Design, Implementation, & Management, 7th Edition, Rob & Coronel
+
+> **Diagram description (added):** Table 6.2 constraint scenarios. Partial + disjoint: optional subtypes, discriminator can be null, subtype sets unique. Partial + overlapping: optional subtypes, discriminators can be null, sets not unique. Total + disjoint: every supertype instance in exactly one subtype, discriminator not null. Total + overlapping: in at least one subtype, discriminators not null, sets not unique.
 
 ## Slide 30: Specialization and Generalization
 
