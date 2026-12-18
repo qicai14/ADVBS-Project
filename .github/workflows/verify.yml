@@ -13,6 +13,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: .claude/skills matches .agents/skills
         run: scripts/sync-skills.sh --check
+      - name: No merge-conflict markers committed
+        run: |
+          if git grep -nE '^(<<<<<<< |>>>>>>> )' -- . ':!lectures/'; then
+            echo "Conflict markers found (lines above). Resolve the merge before pushing."; exit 1
+          fi
 
   sql:
     runs-on: ubuntu-latest
