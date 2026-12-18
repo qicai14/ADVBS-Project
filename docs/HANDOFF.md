@@ -12,7 +12,7 @@ Full log of what was done and decided without Lim: `~/Projects/ADVBS/autopilot-l
 
 ## Review and merge order
 1. **#9**: CI green; `scripts/verify.sh` OK; `scripts/sync-skills.sh --check`. Then set `verify / sql` and `verify / skills-sync` as required checks on main.
-2. **#10** (retarget to main after #9 merges): verify OK, `M1_tests.sql` 24 PASS, base tests pass; skim `design/erd.md`; M1 report vs code.
+2. **#10** (retarget to main after #9 merges): verify OK, `M1_tests.sql` 25 PASS, base tests pass; skim `design/erd.md`; M1 report vs code.
 3. **#11** (take out of draft last): verify OK; read the three specs; then post the issue drafts yourself (D10).
 
 ## Decisions waiting for Lim (recommended option first)

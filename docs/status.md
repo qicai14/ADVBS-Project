@@ -4,7 +4,7 @@ As of 18 Dec 2026. Submit 10 Jan 2027 (confirmed, D1); slots demo-ready by 3 Jan
 
 | Area | State | Next |
 |---|---|---|
-| M1 (Lim) | Objects, 24 tests PASS (`scripts/verify.sh`), queries i-vii, optimisation evidence and report synced to v2. PRs #9-#11 open, unmerged. | Merge #9, #10, #11; fill 12 report screenshots. |
+| M1 (Lim) | Objects, 25 tests PASS (`scripts/verify.sh`), queries i-vii, optimisation evidence and report synced to v2. PRs #9-#11 open, unmerged. | Merge #9, #10, #11; fill 12 report screenshots. |
 | M2, M4, M5 | Specs, issue drafts and starter tests (`M#_tests.todo.sql`, skipped by verify) on `lim/slot-specs`. | Lim reviews, picks the M4 optimisation, posts the issues (D10); owners build; fallback cut-off 29 Dec (D2). |
 | Design | v2 in `design/erd.md`: conceptual ERD, EER outcome fragment (CANCELLATION / NO_SHOW disjoint subtypes; a no-show is status `NoShow` plus a NO_SHOW row, never `Cancelled`, D6), logical ERD, traps, assumptions. | Merge #10. |
 | Base scripts | `sql/01_tables.sql`, `02_data.sql`, `04_base_tests.sql` (v2) run clean on SQL Server 2022; every FK has an explicit ON DELETE/ON UPDATE action (base test B8); the former M3 rules are base triggers (D4). Volume data (with cancellations and no-shows) now loads only into the optimisation copy `GSHG_OPT` (`sql/opt/`, D13); verify builds both databases. | Merge #10. |

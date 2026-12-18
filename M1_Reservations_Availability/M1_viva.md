@@ -1,14 +1,14 @@
 # M1 viva and demo sheet (Lim Qi Cai, M1: Reservations and room availability)
 
 Not report text. Snippets 1-5 were run on the Docker build (18 Dec 2026) and gave the expected results below. Line numbers refer to the files as committed on `lim/slot-specs` (18 Dec 2026); re-check them if the files change.
-Files: `M1_objects.sql` (objects), `M1_tests.sql` (24 checks), `M1_queries.sql` (i-vii), `M1_optimisation.sql` (GSHG_OPT), `results/` (saved outputs).
+Files: `M1_objects.sql` (objects), `M1_tests.sql` (25 checks), `M1_queries.sql` (i-vii), `M1_optimisation.sql` (GSHG_OPT), `results/` (saved outputs).
 
 ## 0. Before the demo (on your own laptop)
 
 1. Build everything in this order (or run `scripts/verify.ps1`, which does it and must exit 0):
    `sql/01_tables.sql` -> `sql/02_data.sql` -> `sql/opt/00_create_opt_db.sql` -> `sql/opt/01_volume_data.sql` -> `M1_optimisation.sql` -> `M1_objects.sql` -> other `M#_objects.sql` -> `sql/04_base_tests.sql` -> `M#_tests.sql`.
    GSHG_OPT must be built before `M1_objects.sql` touches GSHG: `00_create_opt_db.sql` refuses if `STAY.hotel_id` already exists (`sql/opt/00_create_opt_db.sql:37-38`).
-2. Run `M1_tests.sql` once: 24 PASS lines, no FAIL (`results/M1_tests_output.txt`).
+2. Run `M1_tests.sql` once: 25 PASS lines, no FAIL (`results/M1_tests_output.txt`).
 3. Open four query tabs: A = demo snippets below (GSHG), B = `M1_queries.sql`, C = `M1_optimisation.sql`, D = `M1_objects.sql` (to point at code).
 4. Turn on Include Actual Execution Plan (Ctrl+M) in tab C only.
 5. Do not book room 202 (KL Deluxe) live. Its maintenance job (expected end 30 Oct 2026, `sql/02_data.sql:475`) is overdue in real time. M1 code uses the fixed `@as_of = 2026-10-19`, but a maintenance trigger that uses `GETDATE()` (M5, if built that way) would reject it.
