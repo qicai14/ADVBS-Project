@@ -23,3 +23,4 @@ PASS 16d accessible free rooms at KL -> 102
 PASS 17a check-in to an assigned room accepted
 PASS 17b CK_STAY_checkin_room rejected check-in without a room
 PASS 17c CK_STAY_checkin_room rejected removing the room of an in-house guest
+PASS 18 late checkout: fn_AvailableRooms hides room 201 and the trigger rejects the booking
