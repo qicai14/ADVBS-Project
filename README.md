@@ -1,5 +1,17 @@
 # GSHG hotel database (ADVBS group assignment)
 
+## Start here (teammates)
+
+1. Install Git, VS Code and SSMS. Clone: `git clone https://github.com/qicai14/ADVBS-Project.git` and open the folder in VS Code.
+2. Make your branch. After Lim merges PRs #9-#11: `git switch -c <name>/m#-slot origin/main` (e.g. `brosnan/m2-slot`). Until then base it on `origin/lim/slot-specs`.
+3. Read your spec `docs/plans/tickets/M#-spec.md` (M2 Brosnan, M4 Melvin, M5 Shawn).
+4. In your `M#_` folder rename `M#_tests.todo.sql` to `M#_tests.sql`, then build your objects in `M#_objects.sql`.
+5. Check your work (SSMS with SQLEXPRESS, Windows login): `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1 -Server "localhost\SQLEXPRESS"`. It rebuilds the database and must end with no FAIL.
+6. Ask Copilot (Agent mode) or Antigravity for help. VS Code Copilot reads the root `AGENTS.md` by default (setting `chat.useAgentsMdFile`; check it is on). In Antigravity, mention the file in your prompt. Example: "Read AGENTS.md and docs/plans/tickets/M2-spec.md, then help me write the constraint in M2_objects.sql; don't edit other folders."
+7. Save: `git add M2_Guests_Occupancy` then `git commit -m "M2: constraint"` then `git push -u origin HEAD`. On GitHub open a pull request into `main`. Never push to `main`.
+8. CI (GitHub Actions) must show a green tick on your PR. If red, open the log, fix, push again. Lim reviews and merges.
+9. Dates: first commit **29 Dec**, demo-ready **3 Jan**, hand-in **10 Jan**.
+
 ## Where you work
 
 Each member edits **only their own folder**:
