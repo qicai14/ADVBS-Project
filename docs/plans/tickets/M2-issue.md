@@ -5,7 +5,7 @@ Blocked by: none (needs `lim/design-v2` and `lim/harness` merged to `main` first
 Touches: `M2_Guests_Occupancy/M2_objects.sql`, `M2_Guests_Occupancy/M2_optimisation.sql`, `M2_Guests_Occupancy/M2_tests.sql` (from `M2_tests.todo.sql`), `M2_Guests_Occupancy/M2_queries.sql`, `M2_Guests_Occupancy/results/`, `M2_Guests_Occupancy/M2_viva.md`
 
 ## What
-Brief: "Each room has a maximum occupancy, and every person staying in a room must be recorded. At least one adult aged 18 or above must be assigned to each occupied room." Build `CK_GUEST_dob` and `CK_GUEST_email` (two constraints), `fn_AgeCategory`, `usp_AddOccupant` and `trg_StayOccupant_Rules` in the base `GSHG`; simulate the `STAY_OCCUPANT.age_category` denormalisation (W10 duplicating non-key attributes) in the separate database `GSHG_OPT` (D13); then queries viii-xiv (7 of the group's 28), each returning rows on the base data. Full spec: `docs/plans/tickets/M2-spec.md`.
+Brief: "Each room has a maximum occupancy, and every person staying in a room must be recorded. At least one adult aged 18 or above must be assigned to each occupied room." Build `CK_GUEST_dob` and `CK_GUEST_email` (two constraints), `fn_AgeCategory`, `usp_AddOccupant` and `trg_StayOccupant_Rules` in the base `GSHG`; simulate the `STAY_OCCUPANT.age_category` denormalisation (W10 precompute derived data, slide 20) in the separate database `GSHG_OPT` (D13); then queries viii-xiv (7 of the group's 28), each returning rows on the base data. Full spec: `docs/plans/tickets/M2-spec.md`.
 
 ## Acceptance tests
 Each is a numbered block in `M2_tests.sql` (start from `M2_tests.todo.sql`) that prints `PASS n` or `FAIL n`; `scripts/verify.sh` must exit 0.
@@ -29,4 +29,4 @@ Each is a numbered block in `M2_tests.sql` (start from `M2_tests.todo.sql`) that
 - [ ] First commit by 29 Dec (D2 fallback), done by 2 Jan.
 
 ## Notes
-Lecture: W5 (procedure), W6 (trigger), W10 s11-12 (optimisation), W1/W2 (age bands are derived, not a subtype). Decisions: D2, D6, D12, D13. Glossary terms used: age band, active stay, completed stay, overlap, as-of date.
+Lecture: W5 (procedure), W6 (trigger), W10 s20, Table 18.1 (optimisation), W1/W2 (age bands are derived, not a subtype). Decisions: D2, D6, D12, D13. Glossary terms used: age band, active stay, completed stay, overlap, as-of date.

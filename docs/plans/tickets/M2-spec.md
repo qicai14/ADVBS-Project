@@ -52,7 +52,7 @@ All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, 
 - Checks, each with its own `RAISERROR(..., 16, 1)` and `RETURN` before any write:
   - stay exists;
   - guest exists;
-  - the stay's reservation is active and not finished (status `Pending`, `Confirmed` or `Checked In`), else message contains **`not active`**;
+  - the stay's reservation is open (status `Pending`, `Confirmed` or `Checked In`; this is stricter than the GLOSSARY "active stay", because a finished stay takes no new occupants), else message contains **`not active`**;
   - guest is not already in that room (message contains `already`).
 - Then, in one transaction: insert into `STAY_OCCUPANT`; set `@age_category = dbo.fn_AgeCategory(dob, CAST(scheduled_checkin AS DATE))`. Capacity and adult rules are left to the trigger so they hold on every path.
 - Tables: reads `STAY`, `RESERVATION`, `GUEST`; writes `STAY_OCCUPANT`.
@@ -66,6 +66,8 @@ All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, 
 - Not covered (say so in the viva): moving a stay to a smaller room via `STAY.room_id` is not re-checked by this trigger.
 
 ## 3. Queries viii-xiv (`M2_queries.sql`)
+
+In every query below, "active" means the GLOSSARY definition (`r.status NOT IN (N'Cancelled', N'NoShow')`), so Checked Out stays count. The procedure's list in 2.4 is a different, stricter rule called "open".
 
 Plain SELECT and JOIN (with GROUP BY, subqueries; ROLLUP/CUBE in xii); window functions are allowed but not required, the lecturer only said "select, join" (22 Oct 0:56). Calling your function is fine; no procedure or trigger calls inside a query. Parameters `DECLARE`d at the top of each block; "today" is `@as_of DATE = '2026-10-19'`. Copy M1's block-comment layout.
 **Every query must return rows on the base data** (01+02, no volume rows), or the lecturer assumes it is wrong (22 Oct 0:48). The expected results below are on base data; if your query returns nothing, ask Lim for a seed row rather than changing the question.
