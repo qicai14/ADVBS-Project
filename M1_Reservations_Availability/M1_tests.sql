@@ -416,3 +416,30 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+
+/* ---------- Test 18: fn_AvailableRooms agrees with trg_Stay_NoOverlap ----------
+   Stay 5021 (KL room 201) is given a late checkout: 16 Feb 2027 15:00
+   instead of 12:00. A new 14:00 check-in on 16 Feb now overlaps it, so
+   the trigger rejects it; the function must not offer room 201 for the
+   nights 16-18 Feb either (it compares the same datetimes).
+   All changes are rolled back. */
+DECLARE @before INT, @after INT, @trigger_rejected BIT = 0;
+BEGIN TRANSACTION;
+SELECT @before = COUNT(*) FROM dbo.fn_AvailableRooms(1, 2, '2027-02-16', '2027-02-18', '2026-10-19') WHERE room_no = N'201';
+UPDATE STAY SET scheduled_checkout = '2027-02-16 15:00' WHERE stay_id = 5021;
+SELECT @after  = COUNT(*) FROM dbo.fn_AvailableRooms(1, 2, '2027-02-16', '2027-02-18', '2026-10-19') WHERE room_no = N'201';
+BEGIN TRY
+    INSERT INTO STAY (reservation_id, room_id, category_id, scheduled_checkin, scheduled_checkout, accessible_requested)
+    VALUES (1019, 3, 2, '2027-02-16 14:00', '2027-02-18 12:00', 0);
+END TRY
+BEGIN CATCH
+    IF ERROR_MESSAGE() LIKE '%already booked%' SET @trigger_rejected = 1;
+    ELSE PRINT 'FAIL 18 unexpected: ' + ERROR_MESSAGE();
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+IF @before = 1 AND @after = 0 AND @trigger_rejected = 1
+    PRINT 'PASS 18 late checkout: fn_AvailableRooms hides room 201 and the trigger rejects the booking';
+ELSE
+    PRINT 'FAIL 18 before=' + CAST(@before AS VARCHAR(5)) + ' after=' + CAST(@after AS VARCHAR(5))
+        + ' trigger_rejected=' + CAST(@trigger_rejected AS VARCHAR(1));
+GO

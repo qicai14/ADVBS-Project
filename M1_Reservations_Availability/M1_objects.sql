@@ -425,7 +425,10 @@ GO
             live use; the demo uses 2026-10-19 so results reproduce).
    Returns: one row per free room (room_id, room_no, category_id,
             max_occupancy, is_accessible).
-   Free = no overlapping active stay (not Cancelled / NoShow) and no
+   Free = no overlapping active stay (not Cancelled / NoShow), compared
+   as datetimes against a 14:00 check-in / 12:00 check-out request (the
+   same strict rule as trg_Stay_NoOverlap, so a room shown free can be
+   booked at the standard times), and no
    maintenance job overlapping the dates. A job blocks its room from
    start_date to actual_end_date if finished, else expected_end_date;
    once expected_end_date is before @as_of with no actual end, the job
@@ -460,8 +463,12 @@ RETURN
                        JOIN   RESERVATION r ON r.reservation_id = s.reservation_id
                        WHERE  s.room_id = rm.room_id
                          AND  r.status NOT IN (N'Cancelled', N'NoShow')
-                         AND  CAST(s.scheduled_checkin AS DATE) < @checkout_date
-                         AND  CAST(s.scheduled_checkout AS DATE) > @checkin_date)
+                         -- Same strict datetime test as trg_Stay_NoOverlap: the
+                         -- request runs from 14:00 on @checkin_date to 12:00 on
+                         -- @checkout_date (the standard times in STAY), so a late
+                         -- checkout or early check-in blocks the room here too.
+                         AND  s.scheduled_checkin  < DATEADD(HOUR, 12, CAST(@checkout_date AS DATETIME2(0)))
+                         AND  s.scheduled_checkout > DATEADD(HOUR, 14, CAST(@checkin_date  AS DATETIME2(0))))
       AND  NOT EXISTS (SELECT 1
                        FROM   MAINTENANCE m
                        WHERE  m.room_id = rm.room_id
