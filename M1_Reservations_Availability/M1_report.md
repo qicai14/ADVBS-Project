@@ -11,7 +11,7 @@ M1 sections for the group report, numbered as in the scaffold. Code is shown as 
 5. Section 3.4: tests 7, 12a, 17a, 17b and 17c with their Messages output (GSHG).
 6. Section 3.4: `trg_Stay_NoOverlap` through the Rule 2 block in `M1_objects.sql` (GSHG).
 7. Section 3.4: test 3 typed without TRY/CATCH (Msg 50000 and Msg 3609), then test 4 accepted (GSHG).
-8. Section 3.4: full `M1_tests.sql` Messages output, 24 PASS lines (GSHG).
+8. Section 3.4: full `M1_tests.sql` Messages output, 25 PASS lines (GSHG).
 9. Section 3.5: `dbo.StayRequest` type, procedure signature, one input check and the TRY/transaction block of `usp_CreateReservation` (GSHG).
 10. Section 3.5: test 1 call with its output, plus SELECTs of the new RESERVATION, STAY and STAY_NIGHT rows before the rollback (GSHG).
 11. Section 3.5: `fn_AvailableRooms` definition and test 16 output (GSHG).
@@ -166,7 +166,7 @@ Accepted (test 4): a new booking of room 201 from 14:00 on 16 Feb 2027, two hour
 
 ### Test summary
 
-`M1_tests.sql` runs 24 checks. Each runs in its own transaction, which is always rolled back so the shared test data does not change, and prints PASS or FAIL. Prices use the Kuala Lumpur Flexible rates from 1 July 2026: Standard RM 275.00, Deluxe RM 418.00 and Family RM 572.00 per night. All 24 passed (`results/M1_tests_output.txt`).
+`M1_tests.sql` runs 25 checks. Each runs in its own transaction, which is always rolled back so the shared test data does not change, and prints PASS or FAIL. Prices use the Kuala Lumpur Flexible rates from 1 July 2026: Standard RM 275.00, Deluxe RM 418.00 and Family RM 572.00 per night. All 25 passed (`results/M1_tests_output.txt`).
 
 *Table 3.4.1: M1 test results.*
 
@@ -196,7 +196,7 @@ Accepted (test 4): a new booking of room 201 from 14:00 on 16 Feb 2027, two hour
 
 Tests 2, 8, 10 and 14 also compare row counts before and after, which shows that nothing was saved.
 
-[SCREENSHOT: full M1_tests.sql output in GSHG, SSMS Messages tab, 24 PASS lines]
+[SCREENSHOT: full M1_tests.sql output in GSHG, SSMS Messages tab, 25 PASS lines]
 
 ## 3.5 T-SQL Features (Stored Procedure and Function) - M1 (Lim Qi Cai)
 
@@ -370,7 +370,7 @@ M1's objects support booking one or more rooms in a single atomic call, stop dou
 The full M1 code is submitted as four files, run after `sql/01_tables.sql` and `sql/02_data.sql`:
 
 - `M1_Reservations_Availability/M1_objects.sql` (GSHG): `CK_STAY_dates`, `CK_STAY_checkin_room`, the `STAY.hotel_id` column with its backfill and sync triggers, the `dbo.StayRequest` type, `usp_CreateReservation`, `trg_Stay_NoOverlap`, `trg_Reservation_NoOverlapOnReactivate` and `fn_AvailableRooms`.
-- `M1_Reservations_Availability/M1_tests.sql` (GSHG): the 24 checks summarised in Table 3.4.1.
+- `M1_Reservations_Availability/M1_tests.sql` (GSHG): the 25 checks summarised in Table 3.4.1.
 - `M1_Reservations_Availability/M1_queries.sql` (GSHG): queries i to vii.
 - `M1_Reservations_Availability/M1_optimisation.sql` (GSHG_OPT, after `sql/opt/00_create_opt_db.sql` and `sql/opt/01_volume_data.sql`): the before and after measurement in Table 3.3.1.
 
