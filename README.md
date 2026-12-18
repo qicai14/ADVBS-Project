@@ -3,9 +3,9 @@
 ## Start here (teammates)
 
 1. Install Git, VS Code and SSMS. Clone: `git clone https://github.com/qicai14/ADVBS-Project.git` and open the folder in VS Code.
-2. Make your branch. After Lim merges PRs #9-#11: `git switch -c <name>/m#-slot origin/main` (e.g. `brosnan/m2-slot`). Until then base it on `origin/lim/slot-specs`.
+2. Make your branch. After Lim merges PRs #9-#11: `git switch -c <name>/m#-slot origin/main` (e.g. `brosnan/m2-slot`). If `origin/main` has no `docs/plans/tickets/M2-spec.md` yet, base it on `origin/lim/slot-specs` instead.
 3. Read your spec `docs/plans/tickets/M#-spec.md` (M2 Brosnan, M4 Melvin, M5 Shawn).
-4. In your `M#_` folder rename `M#_tests.todo.sql` to `M#_tests.sql`, then build your objects in `M#_objects.sql`.
+4. In your `M#_` folder replace the stub with the todo file: `git mv -f M#_tests.todo.sql M#_tests.sql` (the stub `M#_tests.sql` already exists, so a plain rename fails; do it only once your objects exist), then build your objects in `M#_objects.sql`.
 5. Check your work (SSMS with SQLEXPRESS, Windows login): `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1 -Server "localhost\SQLEXPRESS"`. It rebuilds the database and must end with no FAIL.
 6. Ask Copilot (Agent mode) or Antigravity for help. VS Code Copilot reads the root `AGENTS.md` by default (setting `chat.useAgentsMdFile`; check it is on). In Antigravity, mention the file in your prompt. Example: "Read AGENTS.md and docs/plans/tickets/M2-spec.md, then help me write the constraint in M2_objects.sql; don't edit other folders."
 7. Save: `git add M2_Guests_Occupancy` then `git commit -m "M2: constraint"` then `git push -u origin HEAD`. On GitHub open a pull request into `main`. Never push to `main`.
@@ -62,15 +62,13 @@ Or run everything and every member's tests in one go (PowerShell, from the repo 
 
 ## Saving your work (Git)
 
-Nobody commits or pushes to `main` (it is protected, Lim included). Work on your own branch and merge through a pull request:
+Nobody commits or pushes to `main` (it is protected, Lim included). Work on the branch you made in step 2 and merge through a pull request:
 
-1. `git checkout main` then `git pull` (get the latest).
-2. `git checkout -b m2-guests` (your own branch, once; use your slot and area).
-3. Commit only files in your folder, then `git push -u origin m2-guests`.
-4. On GitHub, open a pull request into `main`.
-5. Lim reviews and approves. Merge only when GitHub says there are no conflicts; if it shows conflicts, ask Lim.
+1. Commit only files in your folder, then `git push -u origin HEAD`.
+2. On GitHub, open a pull request into `main`.
+3. Lim reviews and approves. Merge only when GitHub says there are no conflicts; if it shows conflicts, ask Lim.
 
-Before each new piece of work: `git checkout main`, `git pull`, `git checkout m2-guests`, `git merge main`.
+To get the latest: `git fetch` then `git merge origin/main` on your branch.
 
 ## Rules
 
