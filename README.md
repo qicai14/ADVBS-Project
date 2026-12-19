@@ -34,7 +34,7 @@ Your folder has these files (`M#` is your slot):
 - `M#_optimisation.sql`: your optimisation strategy, run in the separate database GSHG_OPT.
 - `results/`: saved output of your queries and optimisation runs.
 - `M#_viva.md`: your viva sheet.
-- `M#_report.md`: your report sections in Markdown.
+- Your report sections are files in `report/` carrying your slot, e.g. `report/2.5.2-M2-optimisation-strategy.md`; reflection in `report/reflections/M#-reflection.md`.
 
 What to build for your role: your spec `docs/plans/tickets/M#-spec.md` (or the GitHub issue). Shared terms (active stay, no-show, age bands): `GLOSSARY.md`.
 

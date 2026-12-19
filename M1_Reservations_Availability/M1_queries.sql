@@ -21,6 +21,7 @@
 USE GSHG;
 GO
 
+-- region: q1
 /* ---------------------------------------------------------------------
    i. Available rooms for a hotel, check-in date, check-out date and room
       category. Excludes rooms with an overlapping active stay or a
@@ -60,7 +61,9 @@ WHERE  rm.hotel_id = @hotel_id
                                         THEN '9999-12-31' ELSE m.expected_end_date END) >= @checkin_date)
 ORDER BY rm.room_no;
 GO
+-- endregion: q1
 
+-- region: q2
 /* ---------------------------------------------------------------------
    ii. Reservation ID, guest name, room category, check-in and check-out
        dates for all confirmed reservations at a hotel (one row per room;
@@ -84,7 +87,9 @@ WHERE  r.hotel_id = @hotel_id
   AND  r.status = N'Confirmed'
 ORDER BY check_in_date, r.reservation_id;
 GO
+-- endregion: q2
 
+-- region: q3
 /* ---------------------------------------------------------------------
    iii. Every reservation with a textual description of its status.
         A no-show has its own status 'NoShow' (EER subtype NO_SHOW, D6).
@@ -107,7 +112,9 @@ JOIN   HOTEL h ON h.hotel_id = r.hotel_id
 JOIN   GUEST g ON g.guest_id = r.booker_id
 ORDER BY r.reservation_id;
 GO
+-- endregion: q3
 
+-- region: q4
 /* ---------------------------------------------------------------------
    iv. Room category most frequently booked at a hotel during a date range.
        Counts every room booked (stay) whose nights fall in the range,
@@ -142,7 +149,9 @@ ORDER BY COUNT(*) DESC;
 -- GROUP BY rc.category_name
 -- ORDER BY COUNT(*) DESC;
 GO
+-- endregion: q4
 
+-- region: q5
 /* ---------------------------------------------------------------------
    v. Number of confirmed reservations by hotel and room category, with
       hotel subtotals and a grand total (ROLLUP).
@@ -162,7 +171,9 @@ WHERE  r.status = N'Confirmed'
 GROUP BY ROLLUP (h.name, rc.category_name)
 ORDER BY GROUPING(h.name), h.name, GROUPING(rc.category_name), rc.category_name;
 GO
+-- endregion: q5
 
+-- region: q6
 /* ---------------------------------------------------------------------
    vi. Hotels with no confirmed reservations for a month: no confirmed
        stay has a night in that month.
@@ -182,7 +193,9 @@ WHERE  NOT EXISTS (SELECT 1
                      AND  CAST(s.scheduled_checkout AS DATE) > @month_start)
 ORDER BY h.name;
 GO
+-- endregion: q6
 
+-- region: q7
 /* ---------------------------------------------------------------------
    vii. Additional query (reservation demand): occupancy rate by hotel and
         month for a year.
@@ -246,3 +259,4 @@ LEFT JOIN nights_sold ns      ON ns.hotel_id = hm.hotel_id AND ns.month_start = 
 ORDER BY hm.name, hm.month_start
 OPTION (MAXRECURSION 400);
 GO
+-- endregion: q7

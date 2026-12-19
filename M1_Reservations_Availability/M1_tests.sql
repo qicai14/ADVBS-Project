@@ -13,6 +13,7 @@ GO
 SET NOCOUNT ON;
 GO
 
+-- region: test-proc
 /* ---------- Test 1: valid 3-room booking in one call ----------
    Room 101 (Standard, 2 nights) + room 301 (Family, 3 nights) + an
    unassigned Deluxe room (2 nights). Expect: reservation Pending,
@@ -47,6 +48,7 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+-- endregion: test-proc
 
 /* ---------- Test 2: overlapping booking rejected (procedure path) ----------
    Room 201 at KL is held by reservation 1019 from 10 to 14 Feb 2027.
@@ -69,6 +71,7 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
+-- region: test-trigger
 /* ---------- Test 3: overlapping date change rejected (trigger on UPDATE) ----------
    Moving reservation 1020 (room 201, 14-16 Feb 2027) to start on 13 Feb
    would overlap 1019. */
@@ -102,6 +105,7 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+-- endregion: test-trigger
 
 /* ---------- Test 5: overlap with a CANCELLED stay accepted ----------
    Room 201 at Singapore (room_id 11) has cancelled reservation 1014 on
@@ -136,6 +140,7 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
+-- region: test-constraints
 /* ---------- Test 7: check-out not after check-in rejected (constraint) ---------- */
 BEGIN TRANSACTION;
 BEGIN TRY
@@ -151,6 +156,7 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+-- endregion: test-constraints
 
 /* ---------- Test 8: one bad row rejects the whole statement ----------
    Two stays inserted in ONE statement: room 101 is free, room 201
@@ -235,6 +241,7 @@ IF @passes = 4 PRINT 'PASS 11 procedure input checks (wrong hotel, wrong categor
 ELSE PRINT 'FAIL 11 only ' + CAST(@passes AS VARCHAR(2)) + ' of 4 input checks fired';
 GO
 
+-- region: test-constraints-2
 /* ---------- Test 12: hotel_id copy kept in sync (W10 optimisation) ----------
    a) A stay inserted without hotel_id gets it from its reservation.
    b) Moving reservation 1019 to another hotel is rejected, because its
@@ -253,6 +260,7 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+-- endregion: test-constraints-2
 
 BEGIN TRANSACTION;
 BEGIN TRY
@@ -346,6 +354,7 @@ END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
 
+-- region: test-fn
 /* ---------- Test 16: fn_AvailableRooms (M1 function) ----------
    a) KL Deluxe, 10-14 Feb 2027, as of 19 Oct 2026: only room 202
       (201 is held by 1019) - the same answer as query i.
@@ -368,7 +377,9 @@ ELSE PRINT 'FAIL 16c got ' + CAST(@c AS VARCHAR(5)) + ' rooms';
 IF @d = N'102' PRINT 'PASS 16d accessible free rooms at KL -> 102';
 ELSE PRINT 'FAIL 16d got ' + ISNULL(@d, 'none');
 GO
+-- endregion: test-fn
 
+-- region: test-constraints-3
 /* ---------- Test 17: CK_STAY_checkin_room (second M1 constraint) ----------
    a) Checking in stay 5020 (room 201 assigned) is accepted.
    b) Checking in stay 5022 (reservation 1021, no room assigned yet) is
@@ -416,6 +427,7 @@ BEGIN CATCH
 END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 GO
+-- endregion: test-constraints-3
 
 /* ---------- Test 18: fn_AvailableRooms agrees with trg_Stay_NoOverlap ----------
    Stay 5021 (KL room 201) is given a late checkout: 16 Feb 2027 15:00

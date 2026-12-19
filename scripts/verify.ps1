@@ -159,7 +159,31 @@ foreach ($f in $files) {
     }
 }
 
+# Every query returns rows: each query in M#_queries.sql sits between
+# "-- region: qN" and "-- endregion: qN" (same regions as capture-results.sh).
+$totalQ = 0
+foreach ($qf in @(Get-ChildItem -Path M*_*/M*_queries.sql -ErrorAction SilentlyContinue | Sort-Object FullName)) {
+    $rel = (Resolve-Path -Relative $qf.FullName) -replace "^\.[\\/]", "" -replace "\\", "/"
+    if (Test-Stub $qf.FullName) { Write-Host "skip  $rel (stub)"; continue }
+    $text = Read-SqlText $qf.FullName
+    $ms = [regex]::Matches($text, '(?ms)^--\s*region:\s*(q\d+)\s*$(.*?)^--\s*endregion:\s*\1\s*$')
+    if ($ms.Count -eq 0) { Write-Host "FAILED   $rel: no '-- region: qN' markers"; $failed = $true; continue }
+    $empty = @()
+    foreach ($m in $ms) {
+        $q = $m.Groups[1].Value
+        $tmp = Join-Path $LogDir "query-$q.sql"
+        [IO.File]::WriteAllText($tmp, "USE GSHG;`nSET NOCOUNT OFF;`n" + $m.Groups[2].Value + "`n", $Utf8)
+        $out = Invoke-Sql $tmp
+        $rows = @(($out -split "`r?`n") | ForEach-Object { if ($_ -match '^\((\d+) rows? affected\)$') { [int]$Matches[1] } })
+        if ($LASTEXITCODE -ne 0 -or $rows.Count -eq 0 -or $rows[-1] -eq 0) { $empty += $q }
+    }
+    $totalQ += $ms.Count
+    if ($empty.Count -gt 0) { Write-Host ("{0,-8} {1,-50} queries={2} empty or failed: {3}" -f "FAILED", $rel, $ms.Count, ($empty -join " ")); $failed = $true }
+    else { Write-Host ("{0,-8} {1,-50} queries={2} all return rows" -f "ok", $rel, $ms.Count) }
+}
+Write-Host "Queries checked: $totalQ"
+
 if ($files.Count -eq 0) { Fail "no SQL scripts were run" }
 if ($failed) { Fail "see the lines above; full logs in $LogDir" }
-Write-Host "VERIFY OK: $($files.Count) scripts ran clean."
+Write-Host "VERIFY OK: $($files.Count) scripts ran clean, $totalQ queries return rows."
 exit 0

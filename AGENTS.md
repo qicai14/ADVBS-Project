@@ -4,7 +4,7 @@ Microsoft SQL Server / T-SQL only. **Submit 10 Jan 2027 (settled: announced by t
 Group of 4 on a brief written for 5: M1 Lim Qi Cai, M2 Brosnan, M4 Melvin, M5 Shawn. M3 is dropped (lecturer agreed).
 Teammates work on Windows with SSMS and use any assistant (Copilot, Antigravity, Codex, Claude Code); this file is the shared rule set for all of them.
 
-The brief (`brief/assignment-brief.md`, from `brief/*.docx`) wins over every other file. Our readings of it, each with its evidence: `docs/decisions.md`. Marking criteria: `docs/rubric.md`. The lecture slides (`lectures/W<n> *.md`; image-only slides are empty, so open the `.pptx`) set the vocabulary the marker expects.
+The brief (`brief/ADVBS_Assignment Question.docx.md`, from `brief/*.docx`) wins over every other file. Our readings of it, each with its evidence: `docs/decisions.md`. Marking criteria: `docs/rubric.md`. The lecture slides (`lectures/W<n> *.md`; image-only slides are empty, so open the `.pptx`) set the vocabulary the marker expects.
 
 ## Verify
 - `scripts/verify.sh` (Mac/Linux, Docker) or `scripts/verify.ps1` (Windows: local SQL Server, or `-Container gshg-sql`).
@@ -18,7 +18,7 @@ The brief (`brief/assignment-brief.md`, from `brief/*.docx`) wins over every oth
 - Writing report prose or citations: `docs/documentation-style.md` and the `report-section` skill.
 - Touching tables, columns or relationships: `design/erd.md` (Mermaid is the source of truth).
 - Using a domain term (active stay, overlap, no-show, completed stay, age band): `GLOSSARY.md`.
-- Starting or ending a session: `docs/status.md` and `docs/HANDOFF.md`. Planning a ticket: `docs/plans/tickets/TEMPLATE.md`.
+- Starting or ending a session: `docs/HANDOFF.md` and `docs/HANDOFF.md`. Planning a ticket: `docs/plans/tickets/TEMPLATE.md`.
 
 ## Ownership
 - Lim Qi Cai owns `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `README.md`, `docs/`, `design/`, `sql/`, `scripts/`, `.agents/`, `.claude/`, `.github/`. Anyone else: write the proposed change in your PR description or tell Lim.

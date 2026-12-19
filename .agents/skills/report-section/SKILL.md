@@ -5,7 +5,7 @@ description: Draft or revise a section of the GSHG group report (design, constra
 
 # Write a report section
 
-The master report is the OneDrive `.docx` (D9). Drafts are Markdown: a member's sections in `M#_*/M#_report.md`, group sections in `report/`. Read `docs/documentation-style.md` and the brief's wording for the section before writing.
+The master report is the OneDrive `.docx` (D9). Drafts are Markdown: every section in `report/` (one file per section, in the order of `report/order.txt`; reflections in `report/reflections/`). Read `docs/documentation-style.md` and the brief's wording for the section before writing.
 
 ## Steps
 1. Gather facts from the repo only: object names, columns, test output from `scripts/verify.sh`, query result grids. A number not in the repo is a question for the owner, not a guess.

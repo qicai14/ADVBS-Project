@@ -18,6 +18,7 @@
 USE GSHG;
 GO
 
+-- region: code-constraints
 /* =====================================================================
    1. Constraint (M1): CK_STAY_dates
    Business rule: a stay must end after it starts. A CHECK constraint is
@@ -46,7 +47,9 @@ ALTER TABLE STAY DROP CONSTRAINT IF EXISTS CK_STAY_checkin_room;
 ALTER TABLE STAY WITH CHECK
     ADD CONSTRAINT CK_STAY_checkin_room CHECK (actual_checkin IS NULL OR room_id IS NOT NULL);
 GO
+-- endregion: code-constraints
 
+-- region: code-hotelid
 /* =====================================================================
    2. Optimisation strategy (M1, W10): duplicating FK attributes in 1:*
    RESERVATION 1:* STAY. hotel_id is copied from RESERVATION into STAY so
@@ -118,7 +121,9 @@ BEGIN
     WHERE  s.hotel_id IS NULL OR s.hotel_id <> i.hotel_id;
 END;
 GO
+-- endregion: code-hotelid
 
+-- region: code-proc
 /* =====================================================================
    3. Stored procedure (M1): usp_CreateReservation
    Business rule: a guest books one or more rooms under one reservation.
@@ -281,7 +286,9 @@ BEGIN
     END CATCH;
 END;
 GO
+-- endregion: code-proc
 
+-- region: code-nooverlap
 /* =====================================================================
    4. Trigger (M1): trg_Stay_NoOverlap
    Business rule: a room cannot be assigned to overlapping active stays,
@@ -352,6 +359,7 @@ BEGIN
     END;
 END;
 GO
+-- endregion: code-nooverlap
 
 /* =====================================================================
    5. Trigger (M1): trg_Reservation_NoOverlapOnReactivate
@@ -411,6 +419,7 @@ BEGIN
 END;
 GO
 
+-- region: code-fn
 /* =====================================================================
    6. Function (M1, D12): fn_AvailableRooms
    Business rule: "Accessible rooms can be requested but may only be
@@ -477,3 +486,4 @@ RETURN
                                        CASE WHEN m.expected_end_date < @as_of
                                             THEN '9999-12-31' ELSE m.expected_end_date END) >= @checkin_date);
 GO
+-- endregion: code-fn

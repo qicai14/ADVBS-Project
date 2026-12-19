@@ -8,7 +8,7 @@ Full log of what was done and decided without Lim: `~/Projects/ADVBS/autopilot-l
 | Harness (PR #9, `lim/harness`) | AGENTS.md, skills, judge agent, verify.sh/.ps1, CI, rubric, `docs/lecture-tips.md`. CI green. verify.ps1 hardened but never run on Windows. |
 | Design v2 + M1 (PR #10, `lim/design-v2`) | Conceptual/EER/logical ERD, base schema v2, GSHG_OPT (D13), M1 on the new base, `M1_report.md` synced to v2 (6,700 words, 18 screenshot placeholders), second constraint, logical reads 1,721 to 31. |
 | Slot specs (draft PR #11, `lim/slot-specs`, contains #9 and #10) | M2/M4/M5 specs, issue drafts, starter tests (`*_tests.todo.sql`), judge pass, `report/2-design.md` (900 words), `M1_viva.md`, citations C11/C12 (pages unverified). |
-| Judge (`docs/plans/judge-2026-12-18.md`) | Design ~67%, M1 ~80% before the later fixes; specs M2 4/5, M4 4/5, M5 3/5, harness 3/5. Not re-run after the fixes. |
+| Judge (`docs/archive/judge-2026-12-18.md`) | Design ~67%, M1 ~80% before the later fixes; specs M2 4/5, M4 4/5, M5 3/5, harness 3/5. Not re-run after the fixes. |
 
 ## Review and merge order
 1. **#9**: CI green; `scripts/verify.sh` OK; `scripts/sync-skills.sh --check`. Then set `verify / sql` and `verify / skills-sync` as required checks on main.
@@ -20,7 +20,7 @@ Full log of what was done and decided without Lim: `~/Projects/ADVBS/autopilot-l
 2. **M4 optimisation.** Recommend combining the 1:1 CANCELLATION/NO_SHOW into RESERVATION, in GSHG_OPT only. Alternatives A (repeating groups) and C (clustered index). `M4-spec.md`, section on W10.
 3. **GLOSSARY TODOs** (`GLOSSARY.md` lines 11, 14, 15, plus "Blocked room"): completed stay = Checked Out with actual check-out; cancellation rate = by creation year, share now Cancelled; ages 12-17 = Teen; reword "Blocked room" to match M1.
 4. **M5 PAYMENT partitioning** changes the PAYMENT PK from a member script. Recommend OK, in GSHG_OPT, Lab 9 style year tables. `M5-spec.md`; judge section C.
-5. **Naming convention rename** (PascalCase/camelCase like the labs). Recommend keep current names; the marking scheme does not mention naming. `docs/plans/naming-convention-note.md`.
+5. **Naming convention rename** (PascalCase/camelCase like the labs). Recommend keep current names; the marking scheme does not mention naming. `docs/archive/naming-convention-note.md`.
 6. **Child-rate reading**: rate covers ages 12+, each child 2-11 pays 50%, infants free. Recommend keep. PR #10 body, open question 1.
 7. **Report numbering of 2.2**: keep the scaffold numbering or renumber after M3 was dropped. Recommend keep and label slots (D7, O10).
 8. **Post the issue drafts** (`docs/plans/tickets/M#-issue.md`) once 3 to 7 are settled, so the specs do not change under the owners.
@@ -52,8 +52,8 @@ Smaller: M2 "duplicated attribute" is really derived data (judge C); M4 category
 > Do not merge, post issues, or touch main; commit with no Claude attribution.
 
 ## Update 18 Dec, end of autopilot
-- Judge pass 2 (`docs/plans/judge-2026-12-18.md`, last section): M1 is about 90%; the group is about 55% until M2/M4/M5 are built. Every remaining top fix needs Lim.
+- Judge pass 2 (`docs/archive/judge-2026-12-18.md`, last section): M1 is about 90%; the group is about 55% until M2/M4/M5 are built. Every remaining top fix needs Lim.
 - The stack merges cleanly: #10 now contains #9, and #11 contains both. Merge #9 → #10 → #11 in order; CI is green on #9 and #10.
 - The autopilot log, with every decision made without Lim, is at `~/Projects/ADVBS/autopilot-log.md` (outside the repo).
 - 13:50 sprint: hand-in 10 Jan confirmed everywhere (demo-ready by 3 Jan). README has a "Start here (teammates)" section, plus `.github/copilot-instructions.md`. `report/ASSEMBLY.md` (assembly checklist mapped to the scaffold without M3) and `report/1-introduction.md` (1.1–1.2) are drafted. Open: renumber or drop 2.2; reflections inside the doc or uploaded separately; file naming.
-- 14:36 Strict review done, B1 fixed (fn_AvailableRooms uses datetime overlap; test 18; M1 has 25 tests). TODO Lim: add a test-18 row to Table 3.4.1 in M1_report.md and re-take that screenshot. Full list in docs/plans/strict-review-2026-12-18.md.
+- 14:36 Strict review done, B1 fixed (fn_AvailableRooms uses datetime overlap; test 18; M1 has 25 tests). TODO Lim: add a test-18 row to Table 3.4.1 in M1_report.md and re-take that screenshot. Full list in docs/archive/strict-review-2026-12-18.md.

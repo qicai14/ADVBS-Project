@@ -11,3 +11,9 @@ Thumbs.db
 # Personal Claude notes and worktrees
 CLAUDE.local.md
 .claude/worktrees/
+
+# Lecture slides and transcripts: copyrighted, kept on disk only (P14)
+lectures/
+
+# Report build output
+build/

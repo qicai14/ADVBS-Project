@@ -1,6 +1,4 @@
-# Group sections: introduction (draft)
-
-Owner: group, compiled by Lim Qi Cai (M1). Markdown draft for import into the OneDrive master report; numbering follows the scaffold `.docx`. Sources: `brief/assignment-brief.md`, `sql/01_tables.sql`, `sql/02_data.sql`, `docs/decisions.md` (O1, D4, D13). Section 1.3 Assumptions is in `report/2-design.md`.
+# 1. Introduction
 
 ## 1.1 Case Study Overview
 
@@ -24,3 +22,21 @@ The objectives are:
 4. seven queries per member, each shown with the rows it returns (section 3.6).
 
 Section 1.3 lists the assumptions behind the design.
+
+
+## 1.3 Assumptions
+
+1. The reference date ("today") of the test data is 19 October 2026. Date-sensitive queries take it as the parameter `@as_of`, so results reproduce.
+2. All money is in Malaysian ringgit (RM), the group's reporting currency; `currency_code` keeps the ISO code MYR.
+3. An active stay is one whose reservation is neither Cancelled nor NoShow. Only active stays, Pending included, hold a room.
+4. A no-show has its own status, NoShow, and a NO_SHOW row. It is not a cancellation.
+5. The nightly rate is per room and covers occupants aged 12 or over. A child aged 2 to 11 on the check-in date adds `child_rate_pct` of the night's rate; an infant under 2 adds nothing.
+6. A guest aged 12 to 17 is neither an adult (18 and over) nor a child, so cannot be the adult a room needs and pays no child supplement.
+7. Ages are not stored but worked out from `GUEST.dob` on the date that matters.
+8. Outstanding balance = bill total (rooms + services + extra items + additional charges - discounts; 0 before check-out) + cancellation charge + no-show charge - payments + refunds. A negative balance is a deposit held.
+9. `noshow_charge_pct` is a percentage of the reservation's booked room charge.
+10. Open maintenance whose expected end date has passed keeps the room out of service until an actual end date is recorded.
+11. A guest is checked in only to an assigned room, and a booking covers at least one full night.
+12. In queries ii, v and vi, "Confirmed" excludes Checked In and Checked Out reservations.
+13. A reservation counts for a period when any of its stays has a night in it.
+14. The guest named on a reservation is the booker.

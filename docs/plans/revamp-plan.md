@@ -33,9 +33,9 @@ Record answers in `docs/decisions.md` (new). Each entry gives the decision, the 
 ### Phase 1: harness revamp (can run on autopilot, about 2–3 h, branch `lim/harness`)
 1. `AGENTS.md` (new, at most 60 lines). It covers: project in two lines, where to read what, run order, the verify command, branch/PR/ownership rules, SQL and report conventions as links, and "the brief wins over any note". Generic role descriptions (finder, writer, citation checker, judge) so non-Claude tools can follow the same flow by hand.
 2. `CLAUDE.md` becomes `@AGENTS.md` plus Claude-only notes: subagent names and models, plugins, and the `attribution` setting in place of the prose rule.
-3. Split `docs/status.md` into `docs/status.md` (current only), `docs/decisions.md` and `GLOSSARY.md`. The glossary holds shared definitions: completed stay, cancellation rate, age bands, no-show, currency.
+3. Split `docs/HANDOFF.md` into `docs/HANDOFF.md` (current only), `docs/decisions.md` and `GLOSSARY.md`. The glossary holds shared definitions: completed stay, cancellation rate, age bands, no-show, currency.
 4. `docs/rubric.md`: the marking scheme copied word for word from the brief, plus the 17 Nov tips as a dated list.
-5. Regenerate `brief/assignment-brief.md` from the `.docx` and diff it against the hand-made copy.
+5. Regenerate `brief/ADVBS_Assignment Question.docx.md` from the `.docx` and diff it against the hand-made copy.
 6. Skills, all in `.agents/skills/` (see D3 for how Claude Code finds them):
    - `gshg-sql-review`: replaces the two generic awesome-copilot skills. Its checks come from the M1 review fixes and the lecture vocabulary.
    - `member-slot`: how to build one slot, from spec through constraint, procedure, trigger, tests, queries and report section, with the definition of done.
@@ -87,7 +87,7 @@ Record answers in `docs/decisions.md` (new). Each entry gives the decision, the 
 - Windows teammates: symlinks in git and `.sh` scripts. That is why there are `.ps1` twins and why D3 matters.
 
 ## 6. Sources
-Brief `brief/assignment-brief.md:56-68` (weights and requirements); lectures W1, W2 and W10; 17 Nov lecture tips; audits listed at the top.
+Brief `brief/ADVBS_Assignment Question.docx.md:56-68` (weights and requirements); lectures W1, W2 and W10; 17 Nov lecture tips; audits listed at the top.
 
 ## 7. Decisions (18 Dec, Lim)
 | # | Decision |
@@ -110,5 +110,5 @@ The APU slides, labs, tutorials and lecture recordings in OneDrive `SCHOOL/Degre
 1. Extract text from the labs (1–10 plus extras, `lab7.sql`, `lab8.sql`, the DreamHome DB) and the tutorials (ERD, EER 1–2, transactions, grant/revoke) into `lectures/labs/` and `lectures/tutorials/`. Note the notation and the SQL idioms the lecturer uses.
 2. Re-read the image-only slides (W1, W2 and W10 especially) from the `.pptx` for ERD notation, EER and denormalisation patterns.
 3. Transcribe the 10 lecture recordings (24 Sep to 9 Dec) and the 17 Nov tips audio. Pull out every assignment tip, with timestamps, into `docs/lecture-tips.md`. This needs a local whisper setup (Lim to approve).
-4. Diff the OneDrive `ADVBS_Assignment Question.docx.md` against `brief/assignment-brief.md`.
+4. Diff the OneDrive `ADVBS_Assignment Question.docx.md` against `brief/ADVBS_Assignment Question.docx.md`.
 5. Write `docs/rubric.md` from all of the above. The judge and every slot spec cite it.
