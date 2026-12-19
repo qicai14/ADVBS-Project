@@ -137,7 +137,7 @@ WHERE is_accessible = 1;                                                        
     W10 "duplicating FK attributes in 1:*": query iv reads STAY without joining RESERVATION (`M1_objects.sql:50-61`). Cost: redundancy and an extra write; two sync triggers keep it equal (`:81-120`). It is nullable because an AFTER trigger fills it just after the insert (`:56-57`). It stays in base GSHG because it is also the direct STAY-HOTEL relationship against the chasm trap (a stay has no room until assigned), and M2/M4/M5 use it. The measurement is done in GSHG_OPT (D13; `M1_optimisation.sql:16-21`).
 
 14. **Most of your gain is ROOM_CATEGORY reads (1,690 -> 4). Why?**
-    Before, the plan joins STAY to RESERVATION and then seeks ROOM_CATEGORY once per matching stay (845 stays). After, every filter column is on STAY, so SQL Server groups STAY by `category_id` first and seeks only the four categories. The gain is the removed join plus the simpler plan it allows. STAY reads go up (15 -> 27) because the new column widens the rows (`results/optimisation_query_iv.txt`; `M1_report.md` Table 3.3.1).
+    Before, the plan joins STAY to RESERVATION and then seeks ROOM_CATEGORY once per matching stay (845 stays). After, every filter column is on STAY, so SQL Server groups STAY by `category_id` first and seeks only the four categories. The gain is the removed join plus the simpler plan it allows. STAY reads go up (15 -> 27) because the new column widens the rows (`results/optimisation_query_iv.txt`; `report/3.3.1-M1-optimisation.md` Table 3.3.1).
 
 15. **Query v: why ROLLUP and not CUBE? Why COUNT(DISTINCT)?**
     ROLLUP gives detail, a subtotal per hotel and a grand total, which is what the brief asks. CUBE would add category totals across all hotels, which it does not ask for. COUNT(DISTINCT) counts a reservation with rooms in two categories once in its hotel subtotal. GROUPING() labels the summary rows and orders them (`M1_queries.sql:146-163`).
@@ -148,7 +148,7 @@ Spare questions:
 - Query vii recursion: the `days` CTE recurses 364 times for a year, above the default limit of 100, hence `OPTION (MAXRECURSION 400)` (`M1_queries.sql:209-213`, `:247`).
 - `CK_STAY_checkin_room`: availability is decided from `STAY.room_id`, so a checked-in stay with no room would leave its room looking free (`M1_objects.sql:33-47`; test 17).
 - FK action of `FK_STAY_HOTEL`: stated as `ON DELETE NO ACTION ON UPDATE NO ACTION` (`M1_objects.sql:70`, same as `M1_optimisation.sql:57-58`): a hotel that has stays cannot be deleted, so history is protected.
-- Concurrency: default READ COMMITTED. The first booking's exclusive lock on its new STAY row is held to commit, so a second overlapping booking waits, then is rejected (two-session test in `M1_report.md`, section 5 input).
+- Concurrency: default READ COMMITTED. The first booking's exclusive lock on its new STAY row is held to commit, so a second overlapping booking waits, then is rejected (two-session test in `report/5-conclusion.md`, M1 input).
 
 ## 2b. Hard follow-ups (strict-review gaps)
 

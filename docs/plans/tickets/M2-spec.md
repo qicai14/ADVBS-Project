@@ -18,7 +18,7 @@ Age bands (GLOSSARY, `design/erd.md` assumptions 5-7). Age = whole years on the 
 |---|---|---|
 | Infant | 0-1 | free unless an extra bed is needed |
 | Child | 2-11 | pays `child_rate_pct` |
-| Teen | 12-17 | not an adult, not a child: cannot be the required adult, pays no supplement. **Your call** (glossary TODO): this spec proposes the label `Teen`; tell Lim if you choose another. |
+| Teen | 12-17 | not an adult, not a child: cannot be the required adult, pays no supplement. Label `Teen` is settled (P6, GLOSSARY). |
 | Adult | 18+ | at least one per occupied room |
 
 Infants count towards `max_occupancy` (every person staying must be recorded; seed stay 5025 is "3/3" with an infant).
@@ -39,9 +39,9 @@ All go in `M2_objects.sql`, rerunnable, each with a header comment: owner slot, 
 - Used by the procedure, the trigger, query xi/xii and the optimisation backfill: one definition of the age bands instead of several copies.
 - Why a function and not a procedure: it returns one value and can be called inside `SELECT`/`UPDATE`/`WHERE`; a procedure cannot.
 
-### 2.3 Optimisation strategy (W10): precomputed derived data, simulated in `GSHG_OPT`
+### 2.3 Optimisation strategy (W10): precompute derived data, simulated in `GSHG_OPT`
 - Where: the separate optimisation database `GSHG_OPT` (D13; lecture 29 Oct: "use a separate database to simulate"), never the base `GSHG`. File `M2_Guests_Occupancy/M2_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M2_objects.sql` holds no optimisation DDL.
-- What: `STAY_OCCUPANT.age_category NVARCHAR(10) NULL` with `CHECK (age_category IN (N'Infant', N'Child', N'Teen', N'Adult'))`, fixed at the stay's check-in date. It is derived from `GUEST.dob` (GUEST 1:* STAY_OCCUPANT) and `STAY.scheduled_checkin`, so query xii reads it directly instead of joining `GUEST` and computing an age per row. The strategy is named exactly as W10 Table 18.1 lists it, "precompute derived data" (`lectures/W10 Optimization Strategy.md:115-117`, slide 20). It is not slide 11 ("duplicating non-key attributes in 1:*", `:63`), because `age_category` is calculated from `dob` and the check-in date, not copied from the parent row.
+- What: `STAY_OCCUPANT.age_category NVARCHAR(10) NULL` with `CHECK (age_category IN (N'Infant', N'Child', N'Teen', N'Adult'))`, fixed at the stay's check-in date. It is derived from `GUEST.dob` (GUEST 1:* STAY_OCCUPANT) and `STAY.scheduled_checkin`, so query xii reads it directly instead of joining `GUEST` and computing an age per row. The technique name, used everywhere in the report and the code comments, is **precompute derived data** (W10 slide 20, Table 18.1: `lectures/W10 Optimization Strategy.md:115-117`). It is not slide 11 ("duplicating non-key attributes in 1:*", `:63`), because `age_category` is calculated from `dob` and the check-in date, not copied from the parent row.
 - Apply step: add the column, backfill with `fn_AgeCategory` (create the function in `GSHG_OPT` too, or inline the age expression), and a small AFTER INSERT trigger on `STAY_OCCUPANT` in `GSHG_OPT` that fills it (the sync cost). Known limit to state in the report: if a stay's check-in date later moves across a birthday (M4's date change) or a dob is corrected, the stored category is stale; say how you would handle it.
 - Trade-off to write up (9 Dec lecture): gain = no GUEST join or per-row age calculation; loss = redundancy, an extra write per occupant, a stale-value risk.
 - Distinct from M1 (duplicating an FK), M4 (combining 1:1) and M5 (partitioning).
@@ -74,7 +74,7 @@ Plain SELECT and JOIN (with GROUP BY, subqueries; ROLLUP/CUBE in xii); window fu
 
 | # | Question (brief) | Output shape | Tables | Hints | Expected (seed) |
 |---|---|---|---|---|---|
-| viii | Each guest's ID, name, total completed stays; most frequent first | guest_id, full_name, completed_stays; ORDER BY completed_stays DESC, guest_id | GUEST, STAY_OCCUPANT, STAY, RESERVATION | Completed stay = reservation `Checked Out` and the stay has `actual_checkout` (GLOSSARY proposal; Lim to confirm). Count stays the guest slept in (STAY_OCCUPANT), not bookings made. Decide: include guests with 0 (LEFT JOIN) or not; say why. | Guest 1 first with 2 |
+| viii | Each guest's ID, name, total completed stays; most frequent first | guest_id, full_name, completed_stays; ORDER BY completed_stays DESC, guest_id | GUEST, STAY_OCCUPANT, STAY, RESERVATION | Completed stay = reservation `Checked Out` and the stay has `actual_checkout` (GLOSSARY, P6). Count stays the guest slept in (STAY_OCCUPANT), not bookings made. Decide: include guests with 0 (LEFT JOIN) or not; say why. | Guest 1 first with 2 |
 | ix | Names and ages of guests for a given reservation and room | full_name, age (years on check-in date) | STAY_OCCUPANT, GUEST, STAY, ROOM | `@reservation_id`, `@room_no` (or room_id); correct-birthday age, not `DATEDIFF(YEAR)` | 1003 / room 401: Lim Chee Keong 47, Lim Hui Min 15, Lim Jia Le 10 |
 | x | Room assignments where occupants reach max occupancy | reservation_id, stay_id, hotel, room_no, occupants, max_occupancy | STAY, ROOM, STAY_OCCUPANT, HOTEL | `GROUP BY ... HAVING COUNT(*) >= max_occupancy`; decide whether cancelled stays count (recommend active only and say so) | 8 stays: 5001, 5003, 5004, 5005, 5010, 5020, 5021, 5025 |
 | xi | Reservations with at least one child and at least one adult | reservation_id, booker, children, adults | RESERVATION, STAY, STAY_OCCUPANT, GUEST (`fn_AgeCategory`) | Conditional counts `SUM(CASE ...)` + `HAVING`, or two `EXISTS`. Child = 2-11 (an infant is not counted as a child; state it). Counted across all rooms of the reservation | 1002, 1003, 1021 |
@@ -127,10 +127,11 @@ Rehearse each on your own laptop with the full script set loaded; know the exact
 - [ ] Optimisation evidence saved in `M2_Guests_Occupancy/results/` (before/after reads and plans in `GSHG_OPT`).
 - [ ] Queries viii-xiv run on base data (01+02) and **each returns rows**; results saved (`results/M2_queries_output.txt`); none calls a procedure or trigger.
 - [ ] `gshg-sql-review` pass with no Blocking findings.
-- [ ] Report sections (design: constraints, procedure, function, trigger functional descriptions and the optimisation strategy with no SQL; implementation: code as SSMS screenshots, test data before/after, each query with its result grid), labelled with your name (`docs/documentation-style.md`).
+- [ ] Report sections, labelled with your name (`docs/documentation-style.md`), written in `report/`: `2.5.2-M2-optimisation-strategy.md`, `2.6.2-M2-design.md`, `3.3.2-M2-optimisation.md`, `3.4.2-M2-constraints-triggers.md`, `3.5.2-M2-tsql-features.md`, `3.6.2-M2-queries.md`, `reflections/M2-reflection.md`. Design sections have no SQL; implementation sections show the code, test data before/after and each query with its result grid.
+- [ ] Every query and test shown in the report is wrapped in `-- region: <item>` and `-- endregion: <item>` comment lines (queries `q8` to `q14` for viii-xiv, tests `t1` to `t13`, and the optimisation run), so `scripts/capture-results.sh` can screenshot it.
+- [ ] Assumptions/limitations in the report, one line each: why `Teen` exists (the brief names only adult, child and infant; ages 12-17 need a category so every occupant has one); why the extra function `fn_AgeCategory` exists (D12).
 - [ ] Viva sheet `M2_Guests_Occupancy/M2_viva.md` with the live-modify drills, rehearsed once aloud on your own laptop.
 - [ ] Fallback: no commit by 29 Dec -> Lim drafts from this spec (D2); you still own the viva.
 
 ## 7. Open points for Lim
-- Confirm "completed stay" (GLOSSARY TODO) before viii is final; M5 uses the same definition.
-- Confirm the `Teen` label for ages 12-17 (or let M2 decide, as the glossary says).
+None. "Completed stay" and the `Teen` label are settled in GLOSSARY (P6).

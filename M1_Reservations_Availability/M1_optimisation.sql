@@ -35,6 +35,7 @@ IF COL_LENGTH('dbo.STAY', 'hotel_id') IS NOT NULL
     ALTER TABLE STAY DROP COLUMN hotel_id;
 GO
 
+-- region: opt-before
 /* ---------- 1. BEFORE: normalised, joins RESERVATION for hotel_id ---------- */
 DECLARE @hotel_id INT = 1, @from_date DATE = '2024-01-01', @to_date DATE = '2026-12-31';
 PRINT '--- BEFORE (normalised: joins RESERVATION for hotel_id), 2024-01-01 to 2026-12-31 ---';
@@ -50,6 +51,7 @@ GROUP BY rc.category_name
 ORDER BY COUNT(*) DESC;
 SET STATISTICS IO, TIME OFF;
 GO
+-- endregion: opt-before
 
 /* ---------- 2. Apply the strategy ---------- */
 ALTER TABLE STAY ADD hotel_id INT NULL;
@@ -93,6 +95,7 @@ BEGIN
 END;
 GO
 
+-- region: opt-after
 /* ---------- 3. AFTER: reads STAY.hotel_id, no join to RESERVATION ---------- */
 DECLARE @hotel_id INT = 1, @from_date DATE = '2024-01-01', @to_date DATE = '2026-12-31';
 PRINT '--- AFTER (reads STAY.hotel_id, M1 W10 copy), same period ---';
@@ -138,3 +141,4 @@ IF NOT EXISTS (SELECT 1 FROM STAY s JOIN RESERVATION r ON r.reservation_id = s.r
     PRINT 'PASS O1c STAY.hotel_id equals RESERVATION.hotel_id on every stay';
 ELSE PRINT 'FAIL O1c STAY.hotel_id out of sync';
 GO
+-- endregion: opt-after

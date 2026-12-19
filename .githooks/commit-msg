@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Local twin of the CI attribution check. Enable once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-attribution.sh" --file "$1"

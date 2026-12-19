@@ -94,5 +94,39 @@ for f in "${files[@]}"; do
   fi
 done
 
+# ---- 4. Every query returns rows ---------------------------------------------
+# Each query in M#_queries.sql sits between "-- region: qN" and "-- endregion: qN"
+# (the same regions scripts/capture-results.sh screenshots). A query that returns
+# no rows reads as wrong to the marker (docs/documentation-style.md), so it fails.
+total_q=0
+for f in M*_*/M*_queries.sql; do
+  [ -f "$f" ] || continue
+  if is_stub "$f"; then say "skip  $f (stub)"; continue; fi
+  names="$(sed -nE 's/^--[[:space:]]*region:[[:space:]]*(q[0-9]+)[[:space:]]*$/\1/p' "$f")"
+  if [ -z "$names" ]; then
+    say "FAILED   $f: no '-- region: qN' markers"; failed=1; continue
+  fi
+  n=0; empty=""
+  for q in $names; do
+    n=$((n + 1))
+    body="$(awk -v q="$q" '$0 ~ "^--[[:space:]]*endregion:[[:space:]]*"q"[[:space:]]*$" {p=0} p {print} $0 ~ "^--[[:space:]]*region:[[:space:]]*"q"[[:space:]]*$" {p=1}' "$f")"
+    out="$(printf 'USE GSHG;\nSET NOCOUNT OFF;\n%s\n' "$body" | sqlcmd 2>&1)" || { empty="$empty $q(error)"; continue; }
+    rows="$(printf '%s\n' "$out" | sed -nE 's/^\(([0-9]+) rows? affected\)$/\1/p' | tail -1)"
+    if [ -z "$rows" ] || [ "$rows" -eq 0 ]; then empty="$empty $q(${rows:-no result})"; fi
+  done
+  total_q=$((total_q + n))
+  if [ -n "$empty" ]; then
+    printf '%-8s %-50s queries=%s empty or failed:%s\n' "FAILED" "$f" "$n" "$empty"; failed=1
+  else
+    printf '%-8s %-50s queries=%s all return rows\n' "ok" "$f" "$n"
+  fi
+done
+say "Queries checked: $total_q"
+
+# ---- 5. Diagram exports current ------------------------------------------------
+if ls design/diagrams/*.drawio >/dev/null 2>&1; then
+  scripts/export-diagrams.sh --check || failed=1
+fi
+
 [ "$failed" -eq 0 ] || die "see the lines above; full logs in $LOG_DIR"
-say "VERIFY OK: ${#files[@]} scripts ran clean."
+say "VERIFY OK: ${#files[@]} scripts ran clean, $total_q queries return rows."

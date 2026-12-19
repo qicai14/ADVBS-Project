@@ -19,25 +19,44 @@ jobs:
             echo "Conflict markers found (lines above). Resolve the merge before pushing."; exit 1
           fi
 
+  rules:
+    # Cai's "always" rules, checked mechanically (decisions P2, AGENTS.md "Ownership").
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No AI attribution in commit messages
+        run: scripts/check-attribution.sh "origin/${{ github.base_ref }}..HEAD"
+      - name: Directive files changed only by Lim Qi Cai
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          protected='^(AGENTS\.md|CLAUDE\.md|GLOSSARY\.md|README\.md|docs/|design/|sql/|scripts/|\.claude/|\.agents/|\.github/|\.githooks/)'
+          changed="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -E "$protected" || true)"
+          if [ -n "$changed" ] && [ "$AUTHOR" != "qicai14" ]; then
+            echo "These files are owned by Lim Qi Cai (AGENTS.md, Ownership). Propose the change in your PR description instead:"
+            echo "$changed"; exit 1
+          fi
+      - name: Diagram exports are current
+        run: scripts/export-diagrams.sh --check
+
   sql:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    services:
-      mssql:
-        image: mcr.microsoft.com/mssql/server:2022-latest
-        env:
-          ACCEPT_EULA: "Y"
-          MSSQL_PID: Developer
-          # Throwaway password for the CI-only container (not the team's .env).
-          MSSQL_SA_PASSWORD: Ci-Only-Pass-2027!
-        ports:
-          - 1433:1433
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild database and run every member's tests (bash)
+      - name: Start SQL Server with a generated SA password
+        run: |
+          pw="Ci-$(openssl rand -hex 16)-Aa1!"
+          echo "::add-mask::$pw"
+          docker run -d --name gshg-ci -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e "MSSQL_SA_PASSWORD=$pw" \
+            mcr.microsoft.com/mssql/server:2022-latest >/dev/null
+      - name: Rebuild database, run every member's tests and queries (bash)
         env:
-          GSHG_SQL_CONTAINER: ${{ job.services.mssql.id }}
+          GSHG_SQL_CONTAINER: gshg-ci
         run: scripts/verify.sh
       - name: Same with the Windows script (pwsh, container mode)
         shell: pwsh
-        run: ./scripts/verify.ps1 -Container "${{ job.services.mssql.id }}"
+        run: ./scripts/verify.ps1 -Container gshg-ci
