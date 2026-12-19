@@ -1,8 +1,8 @@
 # GSHG ERD (v2)
 
 Source of truth for the design. `sql/01_tables.sql` implements section 3 exactly, except STAY.hotel_id, which `M1_objects.sql` adds (copy of RESERVATION.hotel_id, kept in sync by triggers); if the two disagree, fix one of them.
-Export for the report: paste a block into https://mermaid.live, or run `npx -y @mermaid-js/mermaid-cli -i erd.md -o erd.svg`.
-SVG exports of the four figures: `design/erd-v2-*.svg` (regenerate after any edit). The October v1 exports are in `design/legacy/`.
+Diagrams are draw.io files in `design/diagrams/*.drawio` (uncompressed XML, the source of truth, decisions P2). Edit them in draw.io desktop, then run `scripts/export-diagrams.sh`.
+Exports for the report: `design/diagrams/export/<name>.svg` and `.png`, made only by that script. The October v1 exports are in `design/legacy/`.
 
 Lecture basis:
 - W1 (ERD recap): entities and named relationships first, crow's foot (Information Engineering) notation (s19, s30); M:N relationships shown in the conceptual ERD and decomposed into link entities in the next diagram (s21-24).
@@ -14,40 +14,9 @@ Lecture basis:
 
 Entities and relationships only, no attributes. Three-way pricing (hotel x category x date) is held in ROOM_RATE. Every M:N relationship is drawn through its bridge (associative) entity, which sits in the middle and is on the many side of both lines: the lecturer called bare M:N lines "fine but not good" (24 Sep 1:13-1:16). Bridge entities are marked "(bridge)" in the table below the figure.
 
-```mermaid
-erDiagram
-    HOTEL ||--o{ ROOM : has
-    ROOM_CATEGORY ||--o{ ROOM : classifies
-    HOTEL ||--o{ ROOM_RATE : sets
-    ROOM_CATEGORY ||--o{ ROOM_RATE : "is priced by"
-    RATE_PLAN ||--o{ ROOM_RATE : "applies to"
-    GUEST ||--o{ RESERVATION : books
-    HOTEL ||--o{ RESERVATION : receives
-    RATE_PLAN ||--o{ RESERVATION : "prices"
-    RESERVATION ||--|{ STAY : "reserves rooms as"
-    ROOM_CATEGORY ||--o{ STAY : "is requested by"
-    ROOM |o--o{ STAY : "is assigned to"
-    STAY ||--|{ STAY_NIGHT : "is priced per"
-    ROOM_RATE ||--o{ STAY_NIGHT : "prices"
-    STAY ||--o{ STAY_OCCUPANT : houses
-    GUEST ||--o{ STAY_OCCUPANT : "stays as"
-    HOTEL ||--o{ EXTRA_ITEM : stocks
-    STAY ||--o{ STAY_EXTRA : adds
-    EXTRA_ITEM ||--o{ STAY_EXTRA : "is used in"
-    SERVICE_TYPE ||--o{ SERVICE : categorises
-    HOTEL ||--o{ SERVICE : offers
-    RESERVATION ||--o{ RESERVATION_SERVICE : orders
-    SERVICE ||--o{ RESERVATION_SERVICE : "is ordered in"
-    RESERVATION ||--o{ RESERVATION_DISCOUNT : receives
-    DISCOUNT ||--o{ RESERVATION_DISCOUNT : "is given in"
-    RESERVATION ||--o{ ADDITIONAL_CHARGE : incurs
-    STAY ||--o{ RESERVATION_CHANGE : "is changed by"
-    RESERVATION ||--o| CANCELLATION : "ends as"
-    RESERVATION ||--o| NO_SHOW : "ends as"
-    RESERVATION ||--o| BILL : "is billed by"
-    RESERVATION ||--o{ PAYMENT : "is paid by"
-    ROOM ||--o{ MAINTENANCE : undergoes
-```
+![erd-1-conceptual](diagrams/export/erd-1-conceptual.png)
+
+Source: [`diagrams/erd-1-conceptual.drawio`](diagrams/erd-1-conceptual.drawio) (edit this, then run `scripts/export-diagrams.sh`; SVG: `diagrams/export/erd-1-conceptual.svg`).
 
 STAY is one room booked under a reservation ("Guests can book one or more rooms under a single reservation"). The five M:N relationships of the business and the bridge entity that resolves each one (in the logical ERD, STAY_NIGHT records the rate charged per night rather than an FK to ROOM_RATE, because the price must survive a later rate change):
 
@@ -68,42 +37,19 @@ A reservation that does not end in a stay ends in exactly one of two ways, each 
 - **Discriminator:** `RESERVATION.status` ('Cancelled' to CANCELLATION, 'NoShow' to NO_SHOW).
 - **Keys:** each subtype's PK is the supertype's PK, also an FK (PK,FK1), so the relationship is 1:1 (W2 s22).
 
-Figure 2a: EER notation as in the lecture (Mermaid `erDiagram` cannot draw the subtype circle, so this is a flowchart):
+Figure 2a: EER notation as in the lecture (draw.io `erDiagram` cannot draw the subtype circle, so this is a flowchart):
 
-```mermaid
-flowchart TB
-    R["<b>RESERVATION</b><br/>PK reservation_id<br/>FK1 hotel_id<br/>FK2 booker_id<br/>FK3 rate_plan_id<br/>status (subtype discriminator)<br/>created_at"]
-    D(("d"))
-    C["<b>CANCELLATION</b><br/>PK,FK1 reservation_id<br/>cancelled_at<br/>charge_amount"]
-    N["<b>NO_SHOW</b><br/>PK,FK1 reservation_id<br/>recorded_at<br/>charge_amount"]
-    R --- D
-    D ---|"status = 'Cancelled'"| C
-    D ---|"status = 'NoShow'"| N
-```
+![erd-2-eer-outcome](diagrams/export/erd-2-eer-outcome.png)
+
+Source: [`diagrams/erd-2-eer-outcome.drawio`](diagrams/erd-2-eer-outcome.drawio) (edit this, then run `scripts/export-diagrams.sh`; SVG: `diagrams/export/erd-2-eer-outcome.svg`).
 
 The single line between RESERVATION and the `d` circle marks partial completeness; a total specialisation would use a double line.
 
 Figure 2b: the same fragment as crow's foot (each subtype is an optional 1:1 with its supertype):
 
-```mermaid
-erDiagram
-    RESERVATION ||--o| CANCELLATION : "is a (status = Cancelled)"
-    RESERVATION ||--o| NO_SHOW : "is a (status = NoShow)"
-    RESERVATION {
-        int reservation_id PK
-        nvarchar status "discriminator"
-    }
-    CANCELLATION {
-        int reservation_id PK, FK
-        datetime2 cancelled_at
-        decimal charge_amount
-    }
-    NO_SHOW {
-        int reservation_id PK, FK
-        datetime2 recorded_at
-        decimal charge_amount
-    }
-```
+![erd-2b-eer-crowsfoot](diagrams/export/erd-2b-eer-crowsfoot.png)
+
+Source: [`diagrams/erd-2b-eer-crowsfoot.drawio`](diagrams/erd-2b-eer-crowsfoot.drawio) (edit this, then run `scripts/export-diagrams.sh`; SVG: `diagrams/export/erd-2b-eer-crowsfoot.svg`).
 
 How the DDL enforces it: each subtype table has a fixed persisted `status` column ('Cancelled' or 'NoShow') and its FK references `RESERVATION (reservation_id, status)`. A subtype row can exist only while the reservation has the matching status, so one reservation cannot be in both subtypes, and its status cannot change while the subtype row exists.
 
@@ -115,221 +61,9 @@ Other subtypes considered and not used:
 
 Keys: PK, FK and UK (unique). Solid lines are identifying relationships (the child's PK contains the parent's key); dashed lines are non-identifying. Optionality matches the DDL: a NOT NULL FK gives `||` on the parent side, a nullable FK gives `|o`. The child side is `o{` unless a rule guarantees at least one child; the two `|{` cases are enforced by `usp_CreateReservation` (M1), which writes a reservation, its stays and all their nights in one transaction.
 
-```mermaid
-erDiagram
-    HOTEL {
-        int hotel_id PK
-        nvarchar name
-        nvarchar country
-        nvarchar city
-        char currency_code
-        time checkin_deadline "not arrived by then = no-show"
-    }
-    ROOM_CATEGORY {
-        int category_id PK
-        nvarchar category_name UK
-    }
-    ROOM {
-        int room_id PK
-        int hotel_id FK "UK with room_no"
-        int category_id FK
-        nvarchar room_no
-        tinyint max_occupancy "1-10"
-        bit is_accessible
-    }
-    RATE_PLAN {
-        int rate_plan_id PK
-        nvarchar plan_name UK
-        decimal noshow_charge_pct "0-100"
-    }
-    ROOM_RATE {
-        int rate_id PK
-        int hotel_id FK
-        int category_id FK
-        int rate_plan_id FK
-        date start_date
-        date end_date "periods may not overlap"
-        decimal nightly_rate
-        decimal child_rate_pct "0-100"
-    }
-    GUEST {
-        int guest_id PK
-        nvarchar full_name
-        date dob
-        nvarchar email "null for children"
-        nvarchar phone
-    }
-    RESERVATION {
-        int reservation_id PK "UK with status"
-        int hotel_id FK
-        int booker_id FK "GUEST"
-        int rate_plan_id FK
-        nvarchar status "discriminator"
-        datetime2 created_at
-    }
-    STAY {
-        int stay_id PK "UK with reservation_id"
-        int reservation_id FK
-        int room_id FK "null until assigned"
-        int category_id FK "requested category"
-        int hotel_id FK "denormalised copy (M1, W10)"
-        datetime2 scheduled_checkin
-        datetime2 scheduled_checkout
-        datetime2 actual_checkin
-        datetime2 actual_checkout
-        bit accessible_requested
-    }
-    STAY_NIGHT {
-        int stay_id PK, FK
-        date night_date PK
-        decimal rate_charged "rate when booked"
-    }
-    STAY_OCCUPANT {
-        int stay_id PK, FK
-        int guest_id PK, FK
-    }
-    EXTRA_ITEM {
-        int item_id PK
-        int hotel_id FK
-        nvarchar item_name "Extra bed, Baby cot"
-        decimal daily_charge
-        int total_stock
-    }
-    STAY_EXTRA {
-        int stay_extra_id PK
-        int stay_id FK
-        int item_id FK
-        int quantity
-        decimal charge_amount
-    }
-    SERVICE_TYPE {
-        int service_type_id PK
-        nvarchar type_name UK
-    }
-    SERVICE {
-        int service_id PK
-        int hotel_id FK
-        int service_type_id FK
-        nvarchar service_name
-        nvarchar charge_basis "Per person, Per room, Per reservation"
-        decimal unit_price
-    }
-    RESERVATION_SERVICE {
-        int res_service_id PK
-        int reservation_id FK "FK2 with stay_id"
-        int service_id FK
-        int stay_id FK "null for per-reservation"
-        date service_date
-        int quantity
-        decimal charge_amount "computed by trigger"
-    }
-    DISCOUNT {
-        int discount_id PK
-        nvarchar discount_name UK
-        nvarchar discount_type "Percent or Amount"
-        decimal discount_value
-    }
-    RESERVATION_DISCOUNT {
-        int reservation_id PK, FK
-        int discount_id PK, FK
-        decimal discount_amount "RM, fixed when applied"
-        datetime2 applied_at
-    }
-    ADDITIONAL_CHARGE {
-        int additional_charge_id PK
-        int reservation_id FK "FK2 with stay_id"
-        int stay_id FK "nullable"
-        nvarchar description
-        decimal amount
-        datetime2 charged_at
-    }
-    RESERVATION_CHANGE {
-        int change_id PK
-        int stay_id FK
-        int old_category_id FK
-        int new_category_id FK
-        datetime2 old_checkin
-        datetime2 old_checkout
-        datetime2 new_checkin
-        datetime2 new_checkout
-        decimal price_difference
-        datetime2 changed_at
-    }
-    CANCELLATION {
-        int reservation_id PK, FK "with status"
-        nvarchar status "always Cancelled"
-        datetime2 cancelled_at
-        decimal charge_amount
-    }
-    NO_SHOW {
-        int reservation_id PK, FK "with status"
-        nvarchar status "always NoShow"
-        datetime2 recorded_at
-        decimal charge_amount
-    }
-    BILL {
-        int bill_id PK
-        int reservation_id FK, UK
-        decimal room_charge
-        decimal service_charge
-        decimal extra_charge
-        decimal additional_charge
-        decimal discount
-        datetime2 issued_at
-    }
-    PAYMENT {
-        int payment_id PK
-        int reservation_id FK
-        decimal amount
-        nvarchar method
-        nvarchar pay_type "Payment or Refund"
-        datetime2 paid_at
-    }
-    MAINTENANCE {
-        int maintenance_id PK
-        int room_id FK
-        date start_date
-        date expected_end_date
-        date actual_end_date "null = still open"
-        nvarchar reason
-    }
+![erd-3-logical](diagrams/export/erd-3-logical.png)
 
-    HOTEL ||..o{ ROOM : has
-    ROOM_CATEGORY ||..o{ ROOM : classifies
-    HOTEL ||..o{ ROOM_RATE : sets
-    ROOM_CATEGORY ||..o{ ROOM_RATE : "is priced by"
-    RATE_PLAN ||..o{ ROOM_RATE : "applies to"
-    GUEST ||..o{ RESERVATION : books
-    HOTEL ||..o{ RESERVATION : receives
-    RATE_PLAN ||..o{ RESERVATION : prices
-    RESERVATION ||..|{ STAY : contains
-    ROOM |o..o{ STAY : "is assigned to"
-    ROOM_CATEGORY ||..o{ STAY : "is requested by"
-    HOTEL |o..o{ STAY : "copied hotel_id"
-    STAY ||--|{ STAY_NIGHT : "is priced per"
-    STAY ||--o{ STAY_OCCUPANT : houses
-    GUEST ||--o{ STAY_OCCUPANT : "stays as"
-    HOTEL ||..o{ EXTRA_ITEM : stocks
-    STAY ||..o{ STAY_EXTRA : adds
-    EXTRA_ITEM ||..o{ STAY_EXTRA : "is used in"
-    SERVICE_TYPE ||..o{ SERVICE : categorises
-    HOTEL ||..o{ SERVICE : offers
-    RESERVATION ||..o{ RESERVATION_SERVICE : orders
-    SERVICE ||..o{ RESERVATION_SERVICE : "is ordered in"
-    STAY |o..o{ RESERVATION_SERVICE : "is charged to"
-    RESERVATION ||--o{ RESERVATION_DISCOUNT : receives
-    DISCOUNT ||--o{ RESERVATION_DISCOUNT : "is given in"
-    RESERVATION ||..o{ ADDITIONAL_CHARGE : incurs
-    STAY |o..o{ ADDITIONAL_CHARGE : "is raised in"
-    STAY ||..o{ RESERVATION_CHANGE : "is changed by"
-    ROOM_CATEGORY ||..o{ RESERVATION_CHANGE : "old category"
-    ROOM_CATEGORY ||..o{ RESERVATION_CHANGE : "new category"
-    RESERVATION ||--o| CANCELLATION : "is a"
-    RESERVATION ||--o| NO_SHOW : "is a"
-    RESERVATION ||..o| BILL : "is billed by"
-    RESERVATION ||..o{ PAYMENT : "is paid by"
-    ROOM ||..o{ MAINTENANCE : undergoes
-```
+Source: [`diagrams/erd-3-logical.drawio`](diagrams/erd-3-logical.drawio) (edit this, then run `scripts/export-diagrams.sh`; SVG: `diagrams/export/erd-3-logical.svg`).
 
 **Normal form.** Every non-key attribute depends on the whole key and nothing else, so the tables are in 3NF, except where a value is deliberately stored twice:
 

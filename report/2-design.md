@@ -4,11 +4,11 @@
 
 The ERDs use crow's foot notation, read in both directions: a ring is zero, a bar is one and a crow's foot is many.
 
-[FIGURE: `design/erd-v2-1-conceptual.svg`]
+![Figure 1: Conceptual ERD](design/diagrams/export/erd-1-conceptual.png)
 
 *Figure 1: Conceptual ERD for GSHG (entities and named relationships). Each of the five many-to-many relationships is drawn through its bridge entity: STAY_OCCUPANT (guest and stay), STAY_NIGHT (stay and room rate), STAY_EXTRA (stay and extra item), RESERVATION_SERVICE (reservation and service) and RESERVATION_DISCOUNT (reservation and discount). A STAY is one room booked under a reservation. Caveat: in the logical ERD, STAY_NIGHT stores the rate charged per night and has no foreign key to ROOM_RATE, because the price must survive a later rate change.*
 
-[FIGURE: `design/erd-v2-2-eer-outcome.svg`]
+![Figure 2: EER fragment, reservation outcome](design/diagrams/export/erd-2-eer-outcome.png)
 
 *Figure 2: EER fragment for the reservation outcome. CANCELLATION and NO_SHOW are subtypes of RESERVATION. The specialisation is disjoint (d), because a reservation ends as a cancellation or a no-show, never both, and partial (single line), because Pending, Confirmed, Checked In and Checked Out reservations belong to neither subtype. `RESERVATION.status` is the discriminator.*
 
@@ -44,7 +44,7 @@ Each subtype's primary key is also a foreign key to `RESERVATION (reservation_id
 ## 2.3 Logical Design
 
 
-[FIGURE: `design/erd-v2-3-logical.svg`]
+![Figure 3: Logical ERD](design/diagrams/export/erd-3-logical.png)
 
 *Figure 3: Logical ERD for GSHG (24 tables, SQL Server types; PK, FK and UK keys). Solid lines are identifying relationships, dashed lines non-identifying. A nullable foreign key shows "zero or one" on the parent side.*
 

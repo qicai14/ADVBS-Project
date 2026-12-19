@@ -84,7 +84,7 @@ Not recorded: 5 Nov and 12 Nov (no files). Labs 9 and 10 (how optimisation gains
 
 1. ~~Hand-in date~~ Settled: 10 Jan 2027, announced by the lecturer in class (D1, P1).
 2. How optimisation gains must be proved (SET STATISTICS IO/TIME, execution plan, row timing) and whether "separate database" means a full copy: the recordings only say "simulate" and defer to labs 9-10; check those lab files.
-3. Whether the SSMS database diagram is required in addition to the Mermaid ERD (29 Oct says yes).
+3. Whether the SSMS database diagram is required in addition to the draw.io ERD (29 Oct says yes).
 4. Whether window functions in queries are acceptable (he only said select and join).
 5. Whether a GRANT/REVOKE script is expected (taught and examinable, not in the brief).
 6. Confirmation of 28 queries with four members (he said any four of five on 15 Oct, 22 Oct, 24 Nov but never named M3).
