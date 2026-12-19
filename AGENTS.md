@@ -4,7 +4,7 @@ Microsoft SQL Server / T-SQL only. **Submit 10 Jan 2027 (settled: announced by t
 Group of 4 on a brief written for 5: M1 Lim Qi Cai, M2 Brosnan, M4 Melvin, M5 Shawn. M3 is dropped (lecturer agreed).
 Teammates work on Windows with SSMS and use any assistant (Copilot, Antigravity, Codex, Claude Code); this file is the shared rule set for all of them.
 
-The brief (`brief/ADVBS_Assignment Question.docx.md`, from `brief/*.docx`) wins over every other file. Our readings of it, each with its evidence: `docs/decisions.md`. Marking criteria: `docs/rubric.md`. The lecture slides (`lectures/W<n> *.md`; image-only slides are empty, so open the `.pptx`) set the vocabulary the marker expects.
+The brief (`brief/ADVBS_Assignment Question.docx.md`, from `brief/*.docx`) wins over every other file. Our readings of it, each with its evidence: `docs/decisions.md`. Marking criteria: `docs/rubric.md`. The lecture slides (`lectures/W<n> *.md`; image-only slides are empty, so open the `.pptx`) set the vocabulary the marker expects. `lectures/` is on disk only, never in git (copyright, P14): Lim's clone has it; anyone else asks Lim or reads the slides on Moodle.
 
 ## Verify
 - `scripts/verify.sh` (Mac/Linux, Docker) or `scripts/verify.ps1` (Windows: local SQL Server, or `-Container gshg-sql`).
@@ -16,9 +16,11 @@ The brief (`brief/ADVBS_Assignment Question.docx.md`, from `brief/*.docx`) wins 
 - Writing or reviewing any `.sql`: `docs/sql-conventions.md`, then the `gshg-sql-review` skill.
 - Building a member slot (constraint, procedure, function, trigger, tests, queries): the `member-slot` skill.
 - Writing report prose or citations: `docs/documentation-style.md` and the `report-section` skill.
-- Touching tables, columns or relationships: `design/erd.md` (Mermaid is the source of truth).
+- Touching tables, columns or relationships: `design/erd.md` (keys, FK actions, traps, table reasons) and the draw.io diagrams `design/diagrams/*.drawio` (source of truth, uncompressed XML, P2). Edit the `.drawio` (draw.io desktop, or the XML), then run `scripts/export-diagrams.sh`; never edit `design/diagrams/export/`. Verify and CI fail on a stale export.
+- Writing or building the report: `report/` (one file per section, order in `report/order.txt`; your files are `report/*-M#-*.md` and `report/reflections/M#-reflection.md`), then `scripts/build-report.sh` (`--text` for a review draft). Wrap every query and test you show in `-- region: <item>` / `-- endregion: <item>`; `scripts/capture-results.sh` (Mac) screenshots them.
+- Preparing the demo: `docs/demo-runbook.md`.
 - Using a domain term (active stay, overlap, no-show, completed stay, age band): `GLOSSARY.md`.
-- Starting or ending a session: `docs/HANDOFF.md` and `docs/HANDOFF.md`. Planning a ticket: `docs/plans/tickets/TEMPLATE.md`.
+- Starting or ending a session: `docs/HANDOFF.md`. Planning a ticket: `docs/plans/tickets/TEMPLATE.md`.
 
 ## Ownership
 - Lim Qi Cai owns `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `README.md`, `docs/`, `design/`, `sql/`, `scripts/`, `.agents/`, `.claude/`, `.github/`. Anyone else: write the proposed change in your PR description or tell Lim.
@@ -38,4 +40,5 @@ The brief (`brief/ADVBS_Assignment Question.docx.md`, from `brief/*.docx`) wins 
 - `trg_Stay_SyncHotel` (M1) updates STAY, so other AFTER UPDATE triggers on STAY act only when their own columns changed (`IF UPDATE(col)`).
 - Scripts run unchanged in SSMS and in sqlcmd: no file paths, no SQLCMD-mode commands, `GO` batches, ASCII only, `QUOTED_IDENTIFIER ON`.
 - Every member must explain every line of their own work: unexplained triggers and procedures score zero (brief). Drafts made for a member come with a viva sheet.
-- The master report is the OneDrive `.docx`; `submissions/*.docx` is a local working copy and `report/` holds Markdown drafts only.
+- The master report is the OneDrive `.docx`; `report/` is the single source and `build/GSHG-report.docx` (gitignored) is what gets pasted in. `submissions/*.docx` is the scaffold the build takes its styles from.
+- Rules enforced by CI (`verify / rules`): no AI attribution in commit messages (`scripts/check-attribution.sh`; local hook: `git config core.hooksPath .githooks`), and only Lim changes the files under "Ownership".
