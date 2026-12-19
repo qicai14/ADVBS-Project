@@ -43,7 +43,13 @@ All in `M4_objects.sql`, rerunnable, each with a header comment: owner slot, bus
   - `@cancelled_at` is before the first scheduled check-in (after that the guest is a no-show, not a cancellation).
 - In one transaction: `@charge = dbo.fn_CancellationCharge(...)`; `UPDATE RESERVATION SET status = N'Cancelled'`; `INSERT INTO CANCELLATION (reservation_id, cancelled_at, charge_amount)`.
 - Effect worth showing: the cancelled stays stop being active, so M1's `fn_AvailableRooms` lists the room again.
-- Optional, not required: `usp_RecordNoShow` (charge = `noshow_charge_pct` of the booked room charge, only after the hotel's `checkin_deadline` on the check-in date).
+
+### 2.3b Stored procedure, required: `usp_RecordNoShow`
+- A guest who does not arrive by the hotel's check-in deadline is recorded as a no-show (brief). Without this procedure nothing writes the NoShow status and the `NO_SHOW` row (D6).
+- `@reservation_id INT, @recorded_at DATETIME2(0) = NULL` (NULL = `SYSDATETIME()`; tests pass a fixed time), `@charge DECIMAL(10,2) OUTPUT`; returns 0.
+- Checks (`RAISERROR(..., 16, 1)` + `RETURN`): reservation exists; status is `Pending` or `Confirmed`, else message contains **`cannot be a no-show`**; `@recorded_at` is after `HOTEL.checkin_deadline` on the date of the first scheduled check-in (the deadline is a `TIME`; compare with the check-in date plus that time), else message contains **`deadline`**.
+- In one transaction: `@charge` = `ROUND(rate_plan.noshow_charge_pct / 100 * SUM(STAY_NIGHT.rate_charged), 2)` over the reservation's stays (same SQL shape as the `NO_SHOW` insert in `02_data.sql`); `UPDATE RESERVATION SET status = N'NoShow'` first, then `INSERT INTO NO_SHOW (reservation_id, recorded_at, charge_amount)`.
+- Effect worth showing: the stays stop being active, so M1's `fn_AvailableRooms` lists the room again.
 
 ### 2.4 Trigger (W6): `trg_Stay_LogChange` (AFTER UPDATE on `STAY`)
 - Fires on work only when `UPDATE(scheduled_checkin) OR UPDATE(scheduled_checkout) OR UPDATE(category_id)`, and only for rows whose values really differ between `deleted` and `inserted`.
@@ -58,18 +64,16 @@ All in `M4_objects.sql`, rerunnable, each with a header comment: owner slot, bus
 - Tables: reads `inserted`, `deleted`, `RESERVATION`, `ROOM_RATE`; writes `STAY_NIGHT`, `RESERVATION_CHANGE`. This is the W6 "audit" pattern (`labs/lab7.sql` Q2) plus "make changes to other tables" (W6 s21).
 - Why a trigger and not only a procedure: the change is logged whatever path changes the dates (a front-desk UPDATE, a script, another procedure).
 
-## 3. Optimisation strategy (W10): combining 1:1 relationships, simulated in `GSHG_OPT`
+## 3. Optimisation strategy (W10): combining 1:1 relationships, simulated in `GSHG_OPT` (decided, P5)
 
-**Revisited 18 Dec after the lecture recordings.** The optimisation is simulated in the separate database `GSHG_OPT` (D13; lecture 29 Oct: "use a separate database to simulate"), never in the base `GSHG`. That removes the earlier conflict: the October plan (merge the 1:1 outcome tables into RESERVATION) contradicted D6 only while it changed the base schema. In `GSHG_OPT` the base keeps its EER subtypes and the copy shows the denormalised alternative, which is the lecturer's own first technique ("combine 1:1 relationships", 9 Dec 0:07).
-
-**Recommendation: combine CANCELLATION and NO_SHOW into RESERVATION in `GSHG_OPT`** (W10 s9-10, "two relations combined into one"):
+**Decision (P5, Cai, 19 Dec): combine the 1:1 CANCELLATION and NO_SHOW into RESERVATION, in `GSHG_OPT` only.** The base `GSHG` keeps the D6 subtypes. The optimisation is simulated in the separate database `GSHG_OPT` (D13; lecture 29 Oct: "use a separate database to simulate"). This is the lecturer's first technique, "combine 1:1 relationships" (W10 s9-10, "two relations combined into one"; 9 Dec 0:07). Rejected options, one line: a repeating-group count table (needs a second trigger to explain) and a clustered index (not a W10 denormalisation technique).
 - Where: `M4_Changes_Cancellations_NoShows/M4_optimisation.sql`, starting `USE GSHG_OPT;`, shaped like `M1_optimisation.sql`: undo (rerun safety) -> BEFORE query -> apply -> AFTER query -> PASS checks. `M4_objects.sql` holds no optimisation DDL.
 - Apply: add `outcome_at DATETIME2(0) NULL` and `outcome_charge DECIMAL(10,2) NULL` to RESERVATION; fill them from CANCELLATION (`cancelled_at`, `charge_amount`) and NO_SHOW (`recorded_at`, `charge_amount`); add `CHECK ((status IN (N'Cancelled', N'NoShow')) = (outcome_at IS NOT NULL))` written as two `OR` branches. The status stays the discriminator, so disjointness still holds (one row per reservation). Leave the subtype tables in place in the copy (the before query needs them); the after query reads RESERVATION only.
 - Frequent query measured: xxvi (cancellations by hotel and month, ROLLUP) or xxii; BEFORE joins CANCELLATION to RESERVATION, AFTER reads RESERVATION alone. `GSHG_OPT` has generated cancellations (about 10%) and no-shows (about 3%) in 2024-2025 (`sql/opt/01_volume_data.sql`), so pick 2025.
 - Trade-off to write up (9 Dec lecture): gain = one join less on every outcome report; loss = two mostly-NULL columns on every active reservation (wasted space, the NULL issues of 24 Sep), and the subtype's own constraints move into a CHECK. Say why the base design keeps the subtypes anyway (EER, D6).
 - PASS checks in the file: same rows before and after; every Cancelled/NoShow reservation has `outcome_at`, no other does.
 
-Fallback if Melvin has no commit by 29 Dec: same file, Lim drafts it (D2). Repeating groups (a 12-month count table) remains possible but adds a second trigger to explain; the clustered-index option is not one of the W10 denormalisation techniques. Distinct from M1 (duplicating an FK), M2 (duplicating a non-key attribute) and M5 (partitioning).
+Fallback if Melvin has no commit by 29 Dec: same file, Lim drafts it (D2). Distinct from M1 (duplicating an FK), M2 (precompute derived data) and M5 (partitioning).
 
 ## 4. Queries xxii-xxviii (`M4_queries.sql`)
 
@@ -83,12 +87,12 @@ Plain SELECT and JOIN (ROLLUP/CUBE in xxvi); window functions allowed but not re
 | xxiv | Guests who cancelled more than one reservation | guest_id, full_name, cancellations | GUEST, RESERVATION, CANCELLATION | Guest = the booker (`booker_id`); `GROUP BY ... HAVING COUNT(*) > 1` | Guest 18 Farah Nabila, 2 |
 | xxv | No-shows per hotel in a date range, highest first | hotel, no_shows | NO_SHOW, RESERVATION, HOTEL | Filter on `recorded_at` (half-open range); decide whether hotels with 0 appear (LEFT JOIN) and say why; `ORDER BY no_shows DESC, hotel` | 2026: Bangkok 1, Kuala Lumpur 1 |
 | xxvi | Cancellation counts by hotel and month for a year, hotel subtotals, grand total. **ROLLUP or CUBE** (7 marks) | hotel, month, cancellations; subtotal/grand-total rows labelled with `GROUPING()` | CANCELLATION, RESERVATION, HOTEL | Month of `cancelled_at`; `GROUP BY ROLLUP (h.name, MONTH(c.cancelled_at))`; label NULL rows (copy M1 query v); `DATENAME(MONTH, ...)` for readability | 2026: KL Feb 1, Apr 1 (subtotal 2); Penang Jun 1; Singapore Jul 1; Bangkok Sep 1; grand total 5 |
-| xxvii | Hotel with the highest cancellation rate for a year; state how the rate is calculated | hotel, reservations, cancelled, rate_pct | RESERVATION, HOTEL | **Proposed definition (GLOSSARY TODO, Lim to confirm):** reservations created in the year (`created_at`), any status including no-shows; rate = those now `Cancelled` / all of them x 100. Write the formula in the query comment and the report. `TOP (1) WITH TIES ... ORDER BY rate DESC`. Cast to DECIMAL before dividing (integer division gives 0) | 2026: Bangkok 1 of 3 = 33.33% (Penang 25.00, KL 22.22, Singapore 20.00). Note: by first check-in year instead, Bangkok and Penang tie at 33.33% |
+| xxvii | Hotel with the highest cancellation rate for a year; state how the rate is calculated | hotel, reservations, cancelled, rate_pct | RESERVATION, HOTEL | **Definition (GLOSSARY, P6):** reservations created in the year (`created_at`), any status including no-shows; rate = those now `Cancelled` / all of them x 100. Write the formula in the query comment and the report. `TOP (1) WITH TIES ... ORDER BY rate DESC`. Cast to DECIMAL before dividing (integer division gives 0) | 2026: Bangkok 1 of 3 = 33.33% (Penang 25.00, KL 22.22, Singapore 20.00). Note: by first check-in year instead, Bangkok and Penang tie at 33.33% |
 | xxviii | Your own query on changes, cancellations or no-shows | your choice | | Default from design-review: average lead time (hours between `created_at` and `cancelled_at`) and share of late cancellations per hotel. Say what decision it supports (the 48-hour policy) | |
 
 ## 5. Tests (written first)
 
-`M4_Changes_Cancellations_NoShows/M4_tests.todo.sql` holds 15 acceptance tests in M1's format. They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M4_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
+`M4_Changes_Cancellations_NoShows/M4_tests.todo.sql` holds tests 1-15 in M1's format; you add tests 16-17 for `usp_RecordNoShow`, so the total is **17**. They fail now. The `.todo.sql` name keeps them out of `scripts/verify.sh` (which runs only `*_tests.sql`) so CI stays green; `git mv` the file over `M4_tests.sql` in your PR once the objects exist. Do not weaken a test; if the spec is wrong, ask Lim.
 
 | Test | Object | Case |
 |---|---|---|
@@ -101,6 +105,8 @@ Plain SELECT and JOIN (ROLLUP/CUBE in xxvi); window functions allowed but not re
 | 11, 12 | trigger | finished stay (`cannot be changed`) and dates with no rate (`no rate`) rejected |
 | 13 | trigger | two stays changed in one UPDATE give two log rows |
 | 14, 15 | CK_RESERVATION_CHANGE_real | no-op change row rejected; constraint trusted over the seed changes |
+| 16 | usp_RecordNoShow | a Confirmed reservation after the hotel's check-in deadline: status `NoShow`, `NO_SHOW` row, charge = `noshow_charge_pct` of the booked nights, OUTPUT matches (you write it; pick a seed reservation and say which) |
+| 17 | usp_RecordNoShow | before the deadline, and a Checked Out reservation: rejected (`deadline`, `cannot be a no-show`), nothing changed (you write it) |
 
 The optimisation checks are in `M4_optimisation.sql` and run in `GSHG_OPT`, not in the tests file.
 
@@ -125,18 +131,19 @@ Rehearse each on your own laptop with the full script set loaded; know the exact
 5. "Show only 2026 in xxvi" or "use CUBE instead of ROLLUP": change the parameter or the GROUP BY and explain the extra rows.
 
 ## 7. Definition of done
-- [ ] `M4_objects.sql`: CK_RESERVATION_status, CK_RESERVATION_CHANGE_real, fn_CancellationCharge, usp_CancelReservation, trg_Stay_LogChange; rerunnable; header comments; no optimisation DDL.
+- [ ] `M4_objects.sql`: CK_RESERVATION_status, CK_RESERVATION_CHANGE_real, fn_CancellationCharge, usp_CancelReservation, usp_RecordNoShow, trg_Stay_LogChange; rerunnable; header comments; no optimisation DDL.
 - [ ] `M4_optimisation.sql` (`USE GSHG_OPT`): combined outcome columns, before/after, PASS checks; verify runs it.
-- [ ] `M4_tests.todo.sql` renamed to `M4_tests.sql`; every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
+- [ ] `M4_tests.todo.sql` renamed to `M4_tests.sql`, with tests 16-17 added (17 in all); every test PASS; `scripts/verify.sh` (or `.ps1`) prints `VERIFY OK` locally and in CI.
 - [ ] Optimisation evidence saved in `M4_Changes_Cancellations_NoShows/results/`.
 - [ ] Queries xxii-xxviii run on base data and **each returns rows**; results saved; none calls a procedure or trigger.
 - [ ] `gshg-sql-review` pass with no Blocking findings.
-- [ ] Report sections (design without SQL; implementation with code as SSMS screenshots, test data before/after, each query with its result grid), labelled with your name.
+- [ ] Report sections, labelled with your name, written in `report/`: `2.5.4-M4-optimisation-strategy.md`, `2.6.4-M4-design.md`, `3.3.4-M4-optimisation.md`, `3.4.4-M4-constraints-triggers.md`, `3.5.4-M4-tsql-features.md`, `3.6.4-M4-queries.md`, `reflections/M4-reflection.md`. Design sections have no SQL; implementation sections show the code, test data before/after and each query with its result grid.
+- [ ] Every query and test shown in the report is wrapped in `-- region: <item>` and `-- endregion: <item>` comment lines (queries `q22` to `q28` for xxii-xxviii, tests `t1` to `t17`, and the optimisation run), so `scripts/capture-results.sh` can screenshot it.
+- [ ] Assumptions/limitations in the report, one line each: why status `NoShow` exists and is not `Cancelled` (D6: a no-show is not a cancellation); why the extra function `fn_CancellationCharge` exists (D12).
 - [ ] Viva sheet `M4_Changes_Cancellations_NoShows/M4_viva.md` with the live-modify drills, rehearsed once aloud on your own laptop.
 - [ ] Fallback: no commit by 29 Dec -> Lim drafts from this spec (D2).
 
 ## 8. Open points for Lim
-- Confirm the optimisation: combining 1:1 in `GSHG_OPT` (section 3, revised 18 Dec; was option A).
+- Settled: the optimisation is combining 1:1 in `GSHG_OPT` (P5); the cancellation-rate definition is in `GLOSSARY.md` (P6).
 - Done: cancellation and no-show volume is in `sql/opt/01_volume_data.sql` (`GSHG_OPT` only).
-- Confirm the cancellation-rate definition (created-year cohort) in `GLOSSARY.md`.
 - Multi-room late-cancellation charge: earliest single night (as seeded) or each room's first night.
