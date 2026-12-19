@@ -1,59 +1,41 @@
-# Handoff (18 Dec 2026, end of overnight autopilot)
+# Handoff (19 Dec 2026, phase 3 paused at the usage limit)
 
-Full log of what was done and decided without Lim: `~/Projects/ADVBS/autopilot-log.md` (outside the repo). Nothing is merged. Nothing is posted to GitHub issues.
+Phase 3 task: `~/Projects/ADVBS/phase3/phase3-task.md` (fixes from the 19 Dec audit, `docs/plans/audit-2026-12-19.md`). Order A, H, G, B, C, D, I, E, F. This session stopped at 75% of the 5-hour window, as the task requires. Nothing is merged; no issue or comment is posted.
+Decisions: `docs/decisions.md` (Cai's 19 Dec answers P1-P15; choices taken without Cai X1-X10). Old overnight log: `docs/autopilot-log.md`.
 
-## Current state
-| Area | State |
+## State
+| Part | State |
 |---|---|
-| Harness (PR #9, `lim/harness`) | AGENTS.md, skills, judge agent, verify.sh/.ps1, CI, rubric, `docs/lecture-tips.md`. CI green. verify.ps1 hardened but never run on Windows. |
-| Design v2 + M1 (PR #10, `lim/design-v2`) | Conceptual/EER/logical ERD, base schema v2, GSHG_OPT (D13), M1 on the new base, `M1_report.md` synced to v2 (6,700 words, 18 screenshot placeholders), second constraint, logical reads 1,721 to 31. |
-| Slot specs (draft PR #11, `lim/slot-specs`, contains #9 and #10) | M2/M4/M5 specs, issue drafts, starter tests (`*_tests.todo.sql`), judge pass, `report/2-design.md` (900 words), `M1_viva.md`, citations C11/C12 (pages unverified). |
-| Judge (`docs/archive/judge-2026-12-18.md`) | Design ~67%, M1 ~80% before the later fixes; specs M2 4/5, M4 4/5, M5 3/5, harness 3/5. Not re-run after the fixes. |
+| A records | Done. P1-P15 recorded; hand-in 10 Jan settled everywhere; audit and autopilot log in the repo. |
+| H restructure | Done. `report/` is the one source (`report/order.txt`, 40 files, M3 removed); `scripts/build-report.sh` builds `build/GSHG-report.docx` + `build/reflection-M#.docx` (`--text` draft, `--strict` gate); `{{shot:M1-<item>}}` directives and `-- region:` markers in all four M1 `.sql` files; brief is `brief/ADVBS_Assignment Question.docx.md`; reviews in `docs/archive/`; `lectures/` untracked (on disk); duplicate `M#_tests.sql` stubs removed; `docs/status.md` folded in here. |
+| G draw.io | See "G" below for what landed in this session. Still to do if not listed there: remove the Mermaid blocks and `design/erd-v2-*.svg`, link the exports from `design/erd.md` and `report/2-design.md`, update skills (`.agents/skills/*`, then `scripts/sync-skills.sh`). |
+| B M1 fixes | **Not started.** |
+| C spec fixes | Done (P5-P7 stated; `usp_RecordNoShow` required, M4 tests 16-17; M2 technique "precompute derived data"; Teen/NoShow/D12 justification lines). Melvin adds tests 16-17 to `M4_tests.todo.sql`. `M4-spec.md:59` still says "Proposed (Lim to confirm)" for the room-category check. |
+| D harness | Done except two items: rubric verbatim (no LAG line exists in the brief, X9); judge pinned (`docs/judge-prompt.md`, writes only its given path); verify runs every query by region and fails on zero rows (`.sh` tested; `.ps1` written, runs first in CI because pwsh is not on the Mac); demo runbook skeleton; CI `rules` job (attribution, ownership, diagram exports) and `.githooks/commit-msg`; CI SA password generated per run. **Left:** C11/C12 page numbers with `citation-researcher`; point `doc-writer`/`citation-researcher` agents at the new report paths (`.claude/agents/citation-researcher.md:25`). |
+| I screenshots | **Not started.** |
+| E Mac housekeeping | **Not started.** |
+| F verify, judge, reviewer, PR | Draft PR opened (see below); verify green at the last commit except the diagram check while exports were missing. Judge, reviewer and PR bodies of #9-#11 not done. |
 
-## Review and merge order
-1. **#9**: CI green; `scripts/verify.sh` OK; `scripts/sync-skills.sh --check`. Then set `verify / sql` and `verify / skills-sync` as required checks on main.
-2. **#10** (retarget to main after #9 merges): verify OK, `M1_tests.sql` 25 PASS, base tests pass; skim `design/erd.md`; M1 report vs code.
-3. **#11** (take out of draft last): verify OK; read the three specs; then post the issue drafts yourself (D10).
+## Next session: remaining work, in order
+1. **B (M1, audit 4-9):** query i must use the datetime overlap of `fn_AvailableRooms`/`trg_Stay_NoOverlap` (`M1_queries.sql` region q1) + a late-checkout test; make "same logic as query i" true in `M1_objects.sql`, `report/3.5.1-M1-*.md`, `M1_viva.md`. Replace query vii (P12) with a plain SELECT/JOIN/GROUP BY (e.g. demand by weekday or booking lead time) that shows non-trivial rows on seed data; update `report/3.6.1-M1-queries.md`, viva, results. Re-measure query iv with the same join shape before/after, `SET STATISTICS TIME ON`, save both actual plans under `M1_Reservations_Availability/results/`, report per-table reads honestly (`report/3.3.1-M1-optimisation.md`). Move the AFTER vs INSTEAD OF reasons from `M1_viva.md` into `report/2.6.1-M1-design.md`. Table 3.4.1 rows for test 18 and new tests; regenerate viva line references with a script. Reflection `report/reflections/M1-reflection.md`: correct numbers and facts (24 tables, test count, 2 constraints, 4 triggers, not merged, active definition, done vs future, keep `IX_STAY_room_dates` with the reason, P13); keep the `[Lim: ...]` markers; do not write Cai's own account. Backlog from `drafts-for-cai` (X3): tests for two overlapping MAINTENANCE rows and a rate gap; check whether `trg_Stay_SyncHotel` nest-fires `trg_Stay_NoOverlap`.
+2. **I:** `scripts/capture-results.sh` (VS Code + MSSQL extension via AppleScript, `screencapture -l <window id>`, fixed window size/theme; also `sqlcmd` text to `M#_*/results/M#-<item>.txt` from the same run). Regions to capture: M1 q1-q7, code-*, test-*, tests, opt-before, opt-after (list: `grep -h 'region:' M1_*/*.sql`). macOS asks for Screen Recording and Accessibility for the app running the script: ask Cai once to grant them in System Settings; never change them yourself. Fallback: computer-use; never mock a result pane.
+3. **E:** skill-lock entries for the 18 skills in `~/.agents/skills` (cai lock procedure, read `~/Projects/cai-home/AGENTS.md`); `VAULT_DATA=~/vault-data` (create) and `~/.local/bin` on PATH in `~/.zshrc`; rerun `uv run doctor.py` in `~/Projects/cai-home`.
+4. **D leftovers** (above), then **F:** `scripts/verify.sh` green; `cai:judge` (pinned: opus, high, `docs/judge-prompt.md`, output path `docs/plans/judge-2026-12-<dd>.md`) against the brief's marking scheme; `cai:reviewer` on the PR diff (`docs/plans/review-2026-12-<dd>.md`); fix Blocking findings; refresh PR bodies of #9-#11 and the phase 3 PR; final five-field report to Cai, also saved to `~/Projects/ADVBS/phase3/report.md`.
 
-## Decisions waiting for Lim (recommended option first)
-1. ~~Hand-in date~~ **Resolved 18 Dec: 10 Jan 2027.** Keep slots demo-ready by 3 Jan, because presentations may start the week of 4 Jan (D1).
-2. **M4 optimisation.** Recommend combining the 1:1 CANCELLATION/NO_SHOW into RESERVATION, in GSHG_OPT only. Alternatives A (repeating groups) and C (clustered index). `M4-spec.md`, section on W10.
-3. **GLOSSARY TODOs** (`GLOSSARY.md` lines 11, 14, 15, plus "Blocked room"): completed stay = Checked Out with actual check-out; cancellation rate = by creation year, share now Cancelled; ages 12-17 = Teen; reword "Blocked room" to match M1.
-4. **M5 PAYMENT partitioning** changes the PAYMENT PK from a member script. Recommend OK, in GSHG_OPT, Lab 9 style year tables. `M5-spec.md`; judge section C.
-5. **Naming convention rename** (PascalCase/camelCase like the labs). Recommend keep current names; the marking scheme does not mention naming. `docs/archive/naming-convention-note.md`.
-6. **Child-rate reading**: rate covers ages 12+, each child 2-11 pays 50%, infants free. Recommend keep. PR #10 body, open question 1.
-7. **Report numbering of 2.2**: keep the scaffold numbering or renumber after M3 was dropped. Recommend keep and label slots (D7, O10).
-8. **Post the issue drafts** (`docs/plans/tickets/M#-issue.md`) once 3 to 7 are settled, so the specs do not change under the owners.
-Smaller: M2 "duplicated attribute" is really derived data (judge C); M4 category change with an assigned room; a lecturer-confirmed answer on D13 base exception `STAY.hotel_id`.
-
-## Lim's hands-on tasks
-- SSMS screenshots: list of 18 placeholders in `M1_Reservations_Availability/M1_report.md`; plan screenshots for query iv before/after; SSMS database diagram.
-- Run `scripts\verify.ps1` on Windows (add `-Server "localhost\SQLEXPRESS"` if needed).
-- After merge: required checks on main.
-- Rehearse `M1_Reservations_Availability/M1_viva.md` (live-modify drills, recursive CTE, `sp_settriggerorder`, TVP).
-- Import `report/2-design.md` into the OneDrive master; paste ERD SVGs (`design/erd-v2-*.svg`); remove M3 from the scaffold; confirm C11/C12 page numbers.
-
-## Teammates
-- Send M2 (Brosnan), M4 (Melvin), M5 (Shawn) their `docs/plans/tickets/M#-spec.md` and issue. Each renames `M#_tests.todo.sql` to `M#_tests.sql` in their PR.
-- Fallback cut-off **29 Dec**: no commit by then, Lim drafts the slot and the owner learns it from a viva sheet (D2).
-- Known spec nits: M4 says 13 tests, has 15; M5 says 15, has 14 (may be fixed; check).
+## Open for Cai (carried over from `docs/status.md`)
+- Cover page: full names, TP numbers, intake code, lecturer name (`report/0-cover.md`).
+- Lowest SQL Server engine version in the team (`SELECT @@VERSION;`).
+- Posting the M2/M4/M5 issues (`docs/plans/tickets/M#-issue.md`) waits for Cai's separate yes (P11, D10).
+- Delete branch `academics/advbs-m1-polish-m5-options` when ready (X3).
+- Teammates: fallback cut-off 29 Dec (D2); each renames `M#_tests.todo.sql` to `M#_tests.sql` in their PR.
 
 ## Where things live
-- Worktrees: `~/Projects/ADVBS/wt-harness` (#9), `wt-design` (#10), `wt-specs` (#11). Main clone: `ADVBS-Project`.
-- Transcripts (copyrighted, outside repo): `~/Projects/ADVBS/transcripts/`.
-- Plans and judge: `docs/plans/`. Decisions: `docs/decisions.md`. Rubric: `docs/rubric.md`.
-- Containers: harness `gshg-sql`; phase 2 container on port 14334.
+- Branch `lim/phase3` in the main clone (X2), stacked on `lim/slot-specs` (#11). Other worktrees: `~/Projects/ADVBS/wt-harness` (#9), `wt-design` (#10), `wt-specs` (#11).
+- SQL Server: container `gshg-sql` on port 1433 (`scripts/verify.sh`).
+- Lecture slides and transcripts: `lectures/` (on disk, gitignored) and `~/Projects/ADVBS/transcripts/`.
 
-## Kickoff prompt for the next orchestrator session
-> Read docs/HANDOFF.md and ~/Projects/ADVBS/autopilot-log.md on lim/slot-specs.
-> Apply Lim's answers to the numbered decisions: update GLOSSARY.md, docs/decisions.md and the specs on the right branch, then re-merge upward (#9, #10, #11).
-> Run scripts/verify.sh and re-run the judge agent against docs/rubric.md.
-> Refresh the PR bodies, then draft the next report sections with doc-writer.
-> Do not merge, post issues, or touch main; commit with no Claude attribution.
-
-## Update 18 Dec, end of autopilot
-- Judge pass 2 (`docs/archive/judge-2026-12-18.md`, last section): M1 is about 90%; the group is about 55% until M2/M4/M5 are built. Every remaining top fix needs Lim.
-- The stack merges cleanly: #10 now contains #9, and #11 contains both. Merge #9 → #10 → #11 in order; CI is green on #9 and #10.
-- The autopilot log, with every decision made without Lim, is at `~/Projects/ADVBS/autopilot-log.md` (outside the repo).
-- 13:50 sprint: hand-in 10 Jan confirmed everywhere (demo-ready by 3 Jan). README has a "Start here (teammates)" section, plus `.github/copilot-instructions.md`. `report/ASSEMBLY.md` (assembly checklist mapped to the scaffold without M3) and `report/1-introduction.md` (1.1–1.2) are drafted. Open: renumber or drop 2.2; reflections inside the doc or uploaded separately; file naming.
-- 14:36 Strict review done, B1 fixed (fn_AvailableRooms uses datetime overlap; test 18; M1 has 25 tests). TODO Lim: add a test-18 row to Table 3.4.1 in M1_report.md and re-take that screenshot. Full list in docs/archive/strict-review-2026-12-18.md.
+## Kickoff prompt for the next session
+> Read docs/HANDOFF.md on branch lim/phase3 and ~/Projects/ADVBS/phase3/phase3-task.md (the task; its "Do not" list still applies).
+> Continue phase 3 from "Next session: remaining work": B, then I, E, the D leftovers, then F.
+> Check usage before each fan-out; at 75% of the 5-hour window start nothing new and rewrite docs/HANDOFF.md.
+> Do not merge, push to main, post issues or comments, or add AI attribution. Scores only from cai:judge.
