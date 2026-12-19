@@ -22,4 +22,4 @@ For each slot in your brief:
 Write results as JSON to the file the brief names, one object per slot:
 `{"slot": "C1", "claim": "...", "sources": [{"apa": "<APA 7 reference>", "in_text": "(Author, Year)", "year": 2023, "doi": "https://doi.org/...", "verified_via": "Crossref", "supports": "<one line: which part of the claim, from the abstract>", "older_than_5y_reason": null, "vendor_fallback": false, "scholar_link": "..."}], "notes": "..."}`
 
-Do not edit `M1_report.md` or any other repo file except the JSON file named in the brief. Reply in under 10 lines: file path, sources found per slot (count and years), any slot left unfilled, any exception to the 5-year rule.
+Do not edit `report/` or any other repo file except the JSON file named in the brief. Reply in under 10 lines: file path, sources found per slot (count and years), any slot left unfilled, any exception to the 5-year rule.
