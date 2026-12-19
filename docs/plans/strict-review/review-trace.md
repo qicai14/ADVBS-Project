@@ -14,7 +14,7 @@ Sources read: brief, docs/rubric.md, docs/lecture-tips.md, sql/, M#_* folders, r
 | B5-M5 | Individual personal reflection | brief:13 | M5 | none | Missing | Individual marks; cannot be written before work exists |
 | B6 | Workload matrix signed by ALL members | brief:15 | Group | ASSEMBLY.md checklist only | Missing | No matrix content; needs 4 signatures; M3 column to delete |
 | B7 | Softcopy of documentation and application | brief:17 | Group | submissions/ (scaffold docx only); ASSEMBLY.md zip list | Partial | Zip not assembled; naming rule unasked |
-| B8 | Submission 3 Jan 2027 | brief:19 | Group | docs/decisions.md D1 (10 Jan confirmed 18 Dec) | Partial | Brief and lecturer recordings say 3 Jan; 10 Jan rests on Lim's confirmation, no written source |
+| B8 | Submission 3 Jan 2027 | brief:19 | Group | docs/decisions.md D1 (10 Jan confirmed 18 Dec) | Done | Settled: 10 Jan announced by the lecturer in class (P1) |
 | B9 | Presentation, all members attend | brief:21 | Group | M1_viva.md; M#-spec viva sections | Partial | Only M1 viva sheet exists; no rehearsal evidence; schedule unknown |
 | C1 | No room assigned to overlapping active stays | brief:32 | M1 | M1_objects.sql:300 trg_Stay_NoOverlap, :376; M1_tests.sql (24 PASS) | Done |  |
 | C2 | Each occupied room has >=1 adult (18+); child <12 reduced rate; infant <2 free | brief:28 | M2 | M2-spec 2.2/2.5 (fn_AgeCategory, trg_StayOccupant_Rules); 01_tables vw_StayNightCharge:422 | Specced only | Rule lives only in M2 trigger; ages 12-17 category undecided |
@@ -129,7 +129,7 @@ Total rows: 99. Queries: M1 7/7 Done; M2, M4, M5 21/21 Specced only (stubs, no S
 4. Workload matrix and four signatures missing (brief:15); reflections missing for M2/M4/M5 and placement unresolved.
 5. Report sections for M2/M4/M5 (design: constraint, SP, trigger, optimisation; implementation) not drafted; master .docx still lists M3.
 6. Optimisation for M2/M4/M5 absent; M4 strategy undecided (options A-C), and any base-table change breaks the "separate database" rule and ERD-matches-system rule.
-7. Submission date: brief and recordings say 3 Jan; the 10 Jan hand-in rests on Lim's report of a confirmation with no written source; get it in writing.
+7. Submission date: settled, 10 Jan 2027 (D1, P1).
 8. Business rules with no enforcement: accessible-room assignment, maintenance block (M5 trigger specced only), 48h cancellation charge, adult-per-room; marker will test them live.
 9. Former M3 base triggers (rate overlap, service charge, extra-bed stock) have no named explainer; a member must own them for the viva.
 10. Viva readiness: only M1 has a viva sheet and live-modify drills; lecturer runs each member's own laptop and asks for code changes; M1 optimisation gain also needs honest trade-off wording (STAY reads 31 to 27 only).

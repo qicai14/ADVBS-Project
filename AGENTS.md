@@ -1,6 +1,6 @@
 # GSHG hotel reservation database (APU CT004-3-3 Advanced Database Systems, group assignment)
 
-Microsoft SQL Server / T-SQL only. **Submit 10 Jan 2027 (confirmed by Lim, 18 Dec).** Presentations may start in the week of 4 Jan (15 Oct lecture), so code must be demo-ready by 3 Jan. (`docs/decisions.md` D1)
+Microsoft SQL Server / T-SQL only. **Submit 10 Jan 2027 (settled: announced by the lecturer in class; D1, P1).** Presentations may start in the week of 4 Jan (15 Oct lecture), so code must be demo-ready by 3 Jan. (`docs/decisions.md` D1)
 Group of 4 on a brief written for 5: M1 Lim Qi Cai, M2 Brosnan, M4 Melvin, M5 Shawn. M3 is dropped (lecturer agreed).
 Teammates work on Windows with SSMS and use any assistant (Copilot, Antigravity, Codex, Claude Code); this file is the shared rule set for all of them.
 

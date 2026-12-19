@@ -14,6 +14,6 @@ Full reports are in `docs/plans/strict-review/`: viva examiner, requirement trac
 | 7 | The M2 issue names a different W10 technique from the spec; GLOSSARY age bands contradict the spec's Infant/Child/Teen; README branch steps contradict each other | Medium | review-dryrun 3–5 | Align the wording |
 | 8 | Viva topics with no answer: 64-row night generator vs the 60-night cap, `@@ROWCOUNT` vs `inserted`, nested triggers, deadlocks, composite-FK cascade alternative, an audit log of rejected bookings; the AFTER vs INSTEAD OF argument is weak | Medium (viva) | review-viva top 10 | Add these to `M1_viva.md` |
 | 9 | 60-night, category and accessibility rules live only in the procedure; maintenance clash unenforced until M5's trigger exists | Low | review-attack B3–B8 | Say so in the report's limitations |
-| 10 | The 10 Jan hand-in has no written source (the brief says 3 Jan) | Low | review-trace | Lim keeps the lecturer's confirmation in writing |
+| 10 | Hand-in date | - | review-trace | Settled: 10 Jan, announced by the lecturer in class (D1, P1) |
 
 M1 traceability: 15 of 15 done. M2, M4, M5: about 12 specced only and 3 missing each. Group: 9 done, 13 partial, 2 missing.
